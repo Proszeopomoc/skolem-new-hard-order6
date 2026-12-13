@@ -69,3 +69,6 @@ lower bound.
 The known explicit EffectiveABC upper bound remains
 2^(2^(3*2^27960000)), as independently checked in DOAM CI
 49153795939. This draft does not improve it unconditionally.
+
+## Subsequent polynomial bound
+The new PolynomialEscapeCore.lean proves close_with_polynomial with standard Lean axioms only. See POLYNOMIAL_ESCAPE.md. This still needs an actual Vojta cut. DOAM commit ec5335509b4eca11e6a4e4e48f2572d1dd4ad666.

@@ -43,3 +43,6 @@ not a substitute for kernel verification.
 See ../vojta-specialization/ for the candidate typed input and
 remaining geometric obligations. No new effective upper cutoff
 or global zero exclusion is claimed.
+
+## Subsequent verified composition
+The prior draft is superseded by ArchiveBoundCore.lean (standard axioms only) and ConcreteArchiveNative.lean (compiler-trusted finite checks). See CONCRETE_ARCHIVE.md for exact verification status. DOAM commit 1c5ef27499925fafc26e18e9fb3b6209c57b2280.

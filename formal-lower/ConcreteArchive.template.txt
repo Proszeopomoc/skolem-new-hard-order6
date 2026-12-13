@@ -1,0 +1,57 @@
+import ConcreteBridgeCore
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+set_option exponentiation.threshold 40000
+namespace DOAMConcreteArchive
+open GlobalSeparation DOAMArchiveBound DOAMArchiveCRT DOAMConcreteBridge
+
+def r : Nat := @R@
+def M : Nat := @M@
+def I : Int := @I@
+def J : Int := @J@
+def lower : Nat := r+256*M
+
+theorem data : ArchiveData r M := by
+  constructor <;> native_decide
+
+theorem ordinary2 : (2:Int)^4096∣hard r := by
+  apply ordinary_check
+  native_decide
+
+theorem ordinary3 : (3:Int)^2048∣hard r := by
+  apply ordinary_check
+  native_decide
+
+theorem ordinary7 : (7:Int)^2048∣hard r := by
+  apply ordinary_check
+  native_decide
+
+theorem root5 : (5:Int)^4096∣I*I+1 := by native_decide
+theorem base5 : (5:Int)∣I-2 := by native_decide
+theorem value5 : (5:Int)^4096∣split5 I r := by
+  apply scalar5_check
+  native_decide
+
+theorem root13 : (13:Int)^4096∣J*J+1 := by native_decide
+theorem base13 : (13:Int)∣J-5 := by native_decide
+theorem value13 : (13:Int)^4096∣split13 J r := by
+  apply scalar13_check
+  native_decide
+
+theorem checks : ArchivedChecks r I J :=
+  ⟨ordinary2,ordinary3,ordinary7,root5,base5,value5,root13,base13,value13⟩
+
+theorem lower_exact : lower=@LOWER@ := by native_decide
+theorem lower_bits : 2^37767≤lower ∧ lower<2^37768 := by native_decide
+
+theorem no_zero_below (n : Nat) (hn : n<lower) : hard n≠0 := by
+  intro hz
+  have H := certified_lower r M data I J checks n hz
+  exact Nat.not_lt_of_ge H hn
+
+end DOAMConcreteArchive
+#print axioms DOAMConcreteArchive.data
+#print axioms DOAMConcreteArchive.checks
+#print axioms DOAMConcreteArchive.lower_exact
+#print axioms DOAMConcreteArchive.lower_bits
+#print axioms DOAMConcreteArchive.no_zero_below
