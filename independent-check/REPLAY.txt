@@ -1,0 +1,12 @@
+Original mixed Newton certificate replay on DESKTOP-688UDEC, 2026-12-13.
+Python 3.12; python-flint 0.9.0 installed into a separate D:\SKOLEM_NEW_HARD_DEPS directory.
+Run on a separate copy of the archived audit tree, not the committed files.
+MIXED LIFT 1464 PASS
+MIXED LIFT 2048 PASS
+root_residue match=True
+extended_crt_residue match=True
+extended_crt_modulus match=True
+new_lower_exponent match=True
+new_lower_decimal_digits match=True
+REPLAY PASS
+Exit 0. New independent checker additionally verifies the final arithmetic certificate without requiring the earlier Newton lifts.

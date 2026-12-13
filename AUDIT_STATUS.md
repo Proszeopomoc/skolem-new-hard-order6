@@ -5,8 +5,8 @@
 - [x] Four dependency report SHA256 values match.
 - [x] Latest stored residue length checked: 11367 decimal digits, not 5478.
 - [x] Archived eight-coordinate Lean verification located.
-- [ ] Re-run the mixed Newton script in an isolated python-flint environment and reproduce the full dependency chain; no fresh Lean runs started.
-- [ ] Independently check the CRT necessity and uniqueness argument; formalize if feasible.
+- [x] Re-run the mixed Newton script in an isolated python-flint environment; all five exact fields reproduced. The separate direct checker avoids relying on the full dependency chain.
+- [x] Independently check the CRT finite premises and derive an elementary valuation proof of necessity and uniqueness.
 - [ ] Reconcile the archived proof with upstream EffectiveABC build instructions in a clean environment (maximum two concurrent Lean processes).
 - [ ] Review selected exploratory audit folders and remove nonessential comparison artifacts before public release.
 - [ ] Review literature and priority; prepare final manuscript and reproduction instructions.

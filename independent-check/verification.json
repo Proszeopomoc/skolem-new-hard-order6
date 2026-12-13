@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "flint": "0.9.0",
+  "prefix_exact_through": 4095,
+  "gate_modulus": 48,
+  "gate_residue": 4,
+  "crt_modulus_factorization": true,
+  "least_residue_digits": 11367,
+  "least_residue_log2_floor": 37759,
+  "checks": [
+    {
+      "prime": 2,
+      "precision": 4096,
+      "period_lift_seed": true,
+      "residue_zero": true
+    },
+    {
+      "prime": 3,
+      "precision": 2048,
+      "period_lift_seed": true,
+      "residue_zero": true
+    },
+    {
+      "prime": 5,
+      "precision": 4096,
+      "period_lift_seed": true,
+      "residue_zero": true
+    },
+    {
+      "prime": 7,
+      "precision": 2048,
+      "period_lift_seed": true,
+      "residue_zero": true
+    },
+    {
+      "prime": 13,
+      "precision": 4096,
+      "period_lift_seed": true,
+      "residue_zero": true
+    }
+  ],
+  "scope": "finite exact premises of the independent elementary proof; not Lean reflection"
+}

@@ -1,0 +1,13 @@
+# Independent elementary proof of the archived lower bound
+
+Let r and M be the exact residue and modulus in the mixed Newton report. The finite checker verifies M=2^4096*3^2048*5^4096*7^2048*13^4096, 0<r<M, and r=4 (mod 48).
+
+Write F(n)=u(n). The exact six-term state repeats after 48 steps modulo 48, and only index 4 in that period has F(n)=0 modulo 48. Hence all zeros have n=4 (mod 48). Exact recurrence evaluation rules out n<4096. The Gaussian expression has the stated initial values and characteristic polynomial (X-1)^2(X^2-16X+65)(X^2+8X+65).
+
+For p=2,3,7 use the full Gaussian formula G_p(n)=F(n). For p=5,13 choose the lifted square root i of -1 modulo p^e, beginning respectively at 2 or 5. At p=5 discard the terms with bases 8+i and -4+7i; at p=13 discard those with bases 8+i and -4-7i. All discarded bases are divisible by p and thus their nth powers are zero modulo p^e for n>=4096>=e. The surviving expression is G_p(n)=n+34*a^n+c*b^n, with the two surviving unit bases and their coefficient as specified in the checker. A zero of F therefore gives G_p(n)=0 modulo p^e at all five prime powers.
+
+For any of the surviving bases z (Gaussian for p=2,3,7, scalar for 5,13), the checker verifies z^48=1 modulo p^(v_p(48)+1). Suppose h>0 is a multiple of 48, and write h=48*t. In a commutative ring, if w=1 modulo p^s, s>=1, then w^p=1 modulo p^(s+1) by the binomial theorem; iteration and raising to the remaining integer exponent imply z^h=1 modulo p^(v_p(h)+1). In the Gaussian ring, divisibility here means both coordinates are divisible by that power. Consequently for m,n>=0 in the gate with n=m+h, the exponential correction in G_p(n)-G_p(m) is divisible by p^(v_p(h)+1). The linear term is exactly h. If v_p(h)<e then G_p(n)-G_p(m) is nonzero modulo p^e. Thus two zeros of G_p modulo p^e on the gate must be congruent modulo p^e. This also proves that the modular powers used in the checker may reduce their exponent modulo 48*p^e.
+
+The checker directly verifies G_p(r)=0 modulo p^e for every listed prime power. Therefore every actual zero n>=4096 must satisfy n=r modulo each p^e and hence n=r modulo M. Since 0<r<M, every nonnegative zero is at least r. The proof does not need the intermediate Newton lifts, the phase scan, or empirical zero searches at huge indices. The finite computations plus this elementary argument certify the lower bound. No claim is made that r is a zero, or that the remaining progression contains no zero. The finite premises are machine-checked by Python/FLINT; this independent argument has not yet been formalized in Lean.
+
+Run from repository root: python independent-check/verify_lower_bound.py (Python 3.12 and python-flint).
