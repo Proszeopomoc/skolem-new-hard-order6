@@ -75,3 +75,6 @@ The new PolynomialEscapeCore.lean proves close_with_polynomial with standard Lea
 
 ## Step 7 verified conditional closure
 See STEP7_CLOSURE.md, ClosingCore.lean and NormClosingCore.lean. The new bounded upstream probe is experimental; its input is not yet a geometric certificate. No new unconditional upper cutoff. The DOAM source commit is c4e10870a92c31faeeefe25e9b18f451ee883b3b .
+
+## Quadratic orbit and place bridge
+See VOJTA_ORBIT_BRIDGE.md. VojtaOrbitCore.lean is kernel-checked; VojtaPlaceBridge.lean is a candidate pending the pinned Mathlib check. Finite input typecheck passed; actual geometric encoding and valid cut remain missing. DOAM commit e59a015b0e6e83575d43dfa2dd10c8e120fd90cc.
