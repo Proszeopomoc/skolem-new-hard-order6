@@ -72,3 +72,6 @@ The known explicit EffectiveABC upper bound remains
 
 ## Subsequent polynomial bound
 The new PolynomialEscapeCore.lean proves close_with_polynomial with standard Lean axioms only. See POLYNOMIAL_ESCAPE.md. This still needs an actual Vojta cut. DOAM commit ec5335509b4eca11e6a4e4e48f2572d1dd4ad666.
+
+## Step 7 verified conditional closure
+See STEP7_CLOSURE.md, ClosingCore.lean and NormClosingCore.lean. The new bounded upstream probe is experimental; its input is not yet a geometric certificate. No new unconditional upper cutoff. The DOAM source commit is c4e10870a92c31faeeefe25e9b18f451ee883b3b .
