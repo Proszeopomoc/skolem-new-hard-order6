@@ -1,0 +1,1548 @@
+{
+  "status": "PASS",
+  "verified": 256,
+  "periods": {
+    "11": 264,
+    "17": 272,
+    "19": 2280
+  },
+  "scope": "independent ordinary recurrence modular witnesses for each of the 256 candidates",
+  "rows": [
+    {
+      "j": 0,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 1,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 2,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 3,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 4,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 5,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 6,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 7,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 8,
+      "prime": 17,
+      "period": 272,
+      "residue": 9
+    },
+    {
+      "j": 9,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 10,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 11,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 12,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 13,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 14,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 15,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 16,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 17,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 18,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 19,
+      "prime": 17,
+      "period": 272,
+      "residue": 3
+    },
+    {
+      "j": 20,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 21,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 22,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 23,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 24,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 25,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 26,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 27,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 28,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 29,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 30,
+      "prime": 17,
+      "period": 272,
+      "residue": 14
+    },
+    {
+      "j": 31,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 32,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 33,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 34,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 35,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 36,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 37,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 38,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 39,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 40,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 41,
+      "prime": 17,
+      "period": 272,
+      "residue": 8
+    },
+    {
+      "j": 42,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 43,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 44,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 45,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 46,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 47,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 48,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 49,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 50,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 51,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 52,
+      "prime": 17,
+      "period": 272,
+      "residue": 2
+    },
+    {
+      "j": 53,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 54,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 55,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 56,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 57,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 58,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 59,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 60,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 61,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 62,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 63,
+      "prime": 17,
+      "period": 272,
+      "residue": 13
+    },
+    {
+      "j": 64,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 65,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 66,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 67,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 68,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 69,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 70,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 71,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 72,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 73,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 74,
+      "prime": 17,
+      "period": 272,
+      "residue": 7
+    },
+    {
+      "j": 75,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 76,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 77,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 78,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 79,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 80,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 81,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 82,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 83,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 84,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 85,
+      "prime": 17,
+      "period": 272,
+      "residue": 1
+    },
+    {
+      "j": 86,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 87,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 88,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 89,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 90,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 91,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 92,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 93,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 94,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 95,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 96,
+      "prime": 17,
+      "period": 272,
+      "residue": 12
+    },
+    {
+      "j": 97,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 98,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 99,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 100,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 101,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 102,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 103,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 104,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 105,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 106,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 107,
+      "prime": 17,
+      "period": 272,
+      "residue": 6
+    },
+    {
+      "j": 108,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 109,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 110,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 111,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 112,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 113,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 114,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 115,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 116,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 117,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 118,
+      "prime": 19,
+      "period": 2280,
+      "residue": 5
+    },
+    {
+      "j": 119,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 120,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 121,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 122,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 123,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 124,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 125,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 126,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 127,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 128,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 129,
+      "prime": 17,
+      "period": 272,
+      "residue": 11
+    },
+    {
+      "j": 130,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 131,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 132,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 133,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 134,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 135,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 136,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 137,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 138,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 139,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 140,
+      "prime": 17,
+      "period": 272,
+      "residue": 5
+    },
+    {
+      "j": 141,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 142,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 143,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 144,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 145,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 146,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 147,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 148,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 149,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 150,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 151,
+      "prime": 17,
+      "period": 272,
+      "residue": 16
+    },
+    {
+      "j": 152,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 153,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 154,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 155,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 156,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 157,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 158,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 159,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 160,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 161,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 162,
+      "prime": 17,
+      "period": 272,
+      "residue": 10
+    },
+    {
+      "j": 163,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 164,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 165,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 166,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 167,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 168,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 169,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 170,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 171,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 172,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 173,
+      "prime": 17,
+      "period": 272,
+      "residue": 4
+    },
+    {
+      "j": 174,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 175,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 176,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 177,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 178,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 179,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 180,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 181,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 182,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 183,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 184,
+      "prime": 17,
+      "period": 272,
+      "residue": 15
+    },
+    {
+      "j": 185,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 186,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 187,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 188,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 189,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 190,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 191,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 192,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 193,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 194,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 195,
+      "prime": 17,
+      "period": 272,
+      "residue": 9
+    },
+    {
+      "j": 196,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 197,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 198,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 199,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 200,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 201,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 202,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 203,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 204,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 205,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 206,
+      "prime": 17,
+      "period": 272,
+      "residue": 3
+    },
+    {
+      "j": 207,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 208,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 209,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 210,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 211,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 212,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 213,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 214,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 215,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 216,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 217,
+      "prime": 17,
+      "period": 272,
+      "residue": 14
+    },
+    {
+      "j": 218,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 219,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 220,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 221,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 222,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 223,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 224,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 225,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 226,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 227,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 228,
+      "prime": 17,
+      "period": 272,
+      "residue": 8
+    },
+    {
+      "j": 229,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 230,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 231,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 232,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 233,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 234,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 235,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 236,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 237,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 238,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 239,
+      "prime": 17,
+      "period": 272,
+      "residue": 2
+    },
+    {
+      "j": 240,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 241,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 242,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 243,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 244,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    },
+    {
+      "j": 245,
+      "prime": 11,
+      "period": 264,
+      "residue": 10
+    },
+    {
+      "j": 246,
+      "prime": 11,
+      "period": 264,
+      "residue": 8
+    },
+    {
+      "j": 247,
+      "prime": 11,
+      "period": 264,
+      "residue": 6
+    },
+    {
+      "j": 248,
+      "prime": 11,
+      "period": 264,
+      "residue": 4
+    },
+    {
+      "j": 249,
+      "prime": 11,
+      "period": 264,
+      "residue": 2
+    },
+    {
+      "j": 250,
+      "prime": 17,
+      "period": 272,
+      "residue": 13
+    },
+    {
+      "j": 251,
+      "prime": 11,
+      "period": 264,
+      "residue": 9
+    },
+    {
+      "j": 252,
+      "prime": 11,
+      "period": 264,
+      "residue": 7
+    },
+    {
+      "j": 253,
+      "prime": 11,
+      "period": 264,
+      "residue": 5
+    },
+    {
+      "j": 254,
+      "prime": 11,
+      "period": 264,
+      "residue": 3
+    },
+    {
+      "j": 255,
+      "prime": 11,
+      "period": 264,
+      "residue": 1
+    }
+  ]
+}

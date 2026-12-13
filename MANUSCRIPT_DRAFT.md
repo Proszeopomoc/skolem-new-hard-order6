@@ -17,3 +17,7 @@ We investigate the non-simple order-six linear recurrence designated New Hard by
 7. Limitations: no global solution or general decision procedure claimed.
 
 References: https://skolem.mpi-sws.org/ ; https://math.mit.edu/~drew/abc/ ; upstream OpenAI EffectiveABC pinned commit 0a7d702ba75d. Full bibliographic review is pending.
+
+## Combined vector / CRT update (2026-12-13)
+
+All first 256 candidates of the certified latest CRT class have been excluded. New exact lower cutoff r+256M: 11370 digits, floor(log2)=37767, ratio 258.412710358 to the old cutoff. 170 negative Jacobi witnesses, 86 direct residues; a separate original-recurrence verifier independently checks all 256 exclusions. See vector-crt/README.md and report.json. The new finite certificate is not yet reflected in Lean. Global nonvanishing remains open.

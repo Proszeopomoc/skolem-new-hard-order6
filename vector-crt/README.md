@@ -1,0 +1,15 @@
+# Combined CRT / Gaussian vector exclusion
+
+Source recurrence is unchanged. The independent lower-bound proof gives n=r+jM for every possible zero, j>=0. We use the exact same r and M from the archived mixed Newton report.
+
+At an even index n=2k set a=(2-i)^n, b=(3+2i)^n, D=34a+(4-i)conj(a), C=34b+(4+i)conj(b). The real parts of Db and Ca both equal (u(n)-n)/2. At a zero they are -k. Thus k^2+w1^2=13^n N(D) and k^2+w2^2=5^n N(C). For any odd m>1 dividing k and coprime to 65, each norm must be a square modulo m: the multipliers 13^n=(13^k)^2 and 5^n=(5^k)^2 are invertible squares. A Jacobi symbol -1 for either norm is a sufficient exclusion. +1 or 0 does not imply a square or a zero.
+
+For a prime p not dividing 65, Gaussian powers modulo p have a period dividing p^2-1: the ring is either the quadratic finite field or a product of two fields and the bases are units. Thus a small prime divisor p of k suffices for the vector test. The same test also excludes every j congruent to its witness modulo p*(p^2-1)/gcd(M,p*(p^2-1)); then the index divisibility and both phases agree. We have not proved these classes cover every j.
+
+The full odd cofactor test at j=0 gives Jacobi1=+1 and Jacobi2=-1. Further tests use prime divisors <=100000. Where neither vector test produces an exclusion, the algorithm uses nonzero residues of the original sequence at small fixed primes. Exactly 170 rows use a negative Jacobi witness and 86 use a direct witness; these are method counts, not disjoint mathematical abilities. All 256 rows j=0,...,255 are excluded, so any zero must have n>=r+256M. The new lower bound has 11370 digits, floor(log2)=37767. It is approximately 258.412710358 times the old lower bound. No claim is made about j=256, which was not tested.
+
+An independent scalar verifier uses the original six-term recurrence, checking full state return at small primes, then confirms every exclusion without the Gaussian vector formula. This means the finite bound can also be certified by ordinary modular arithmetic; it is not evidence that the vector method is stronger than all classical CRT methods. Its distinctive contribution here is exact norm witnesses and reusable classes.
+
+Run: python independent-check/verify_lower_bound.py; python vector-crt/combine.py; python vector-crt/verify_scalar.py. Python 3.12; python-flint 0.9.0. Report.json stores exact integer witnesses and original source SHA256. The scalar verifier has no third-party dependency.
+
+Pinned original Lean sources and descriptions: DOAM b624049bb685e823271ca9c2124f4955429bb3b8, CI success 49152284844; https://github.com/Proszeopomoc/doam-engine/actions/runs/49152284844 . Both imported HardABCBridge source blob hashes match the existing staged dependency a59e92582ef34e292207e264230b7c111f937387. The new 256-index finite certificate and class-cover argument have not been formalized in Lean; the archived Lean files prove the general vector/projective necessary conditions, not this new numerical bound.
