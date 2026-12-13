@@ -1,0 +1,34 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_sha256": "42ccb18cfabf6494df1b8703b701ae50a2d89d9e7af839703fa00bcb07b82cfd",
+  "adjacent_observations": [
+    "M=(S(n+1)+65*S(n-1))/4",
+    "J=(65*S(n-1)-S(n+1))/4"
+  ],
+  "zero_equation": {
+    "Q": "65^n",
+    "A": "166464*Q-(M-2*n)^2",
+    "B": "2448*Q-(M+4*n)^2",
+    "equation": "(144*J^2-A-49*B)^2=196*A*B"
+  },
+  "exact_conditions": "A,B nonnegative squares of multiples of 12; M-2n and -M-4n multiples of 12; recover y,w via J=y+7w; compare actual phases.",
+  "second_observation_bound": "136*n+34*abs(M)>=(13/5)^(n/2)/2 at zero",
+  "zero_necessary_large_observations": "abs(M)>(13/5)^(n/2)/136 for n>=64; abs(J)>4*65^(n/2)",
+  "perturbation": "F(t)+lambda(t)=0, F=68cos(theta)+8cos(psi)-2sin(psi), lambda=(4+48t)/65^((4+48t)/2)",
+  "local_displacement": "lambda(t)/24 < |t-t0| < lambda(t)/19, with t0 nearest unshifted crossing, in the same near-zero window",
+  "exact_orbit_controls": 86,
+  "unique_reconstruction_controls": 86,
+  "height_checks": 86,
+  "near_zero_actual_controls": 0,
+  "lower_bound_increased": false,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "Set x+iy=34 A^n,v+iw=(4+i)B^n, Q=65^n,s=x+v=S(n)/2. Exact forward and reverse Gaussian rotation gives S(n+1)=2(8x-y-4v-7w), 65 S(n-1)=2(8x+y-4v+7w). Consequently M=8x-4v, J=y+7w. Solving x=(M+4s)/12,v=(8s-M)/12. At zero s=-n/2, giving x=(M-2n)/12,v=(-M-4n)/12. From circle norms x^2+y^2=1156Q,v^2+w^2=17Q, the displayed A,B equal (12y)^2,(12w)^2. Squaring 144J^2-A-49B=2016yw gives the exact quartic. It encodes the two circular norms and adjacent observations with no trigonometric functions.",
+    "Conversely, for given n,M,J satisfying the stated divisibility and square conditions, the equation ensures some signs y,w with J=y+7w (take signs according to the squared sum; if J=0 the same argument applies). This constructs integer points on the two prescribed norm circles and s=-n/2. It does not by itself ensure that these are the actual Gaussian powers; that phase check remains essential. Thus the equation is necessary for a zero and equivalent to the local integer circle geometry, not an unconditional solution of the original recurrence.",
+    "M is a Gaussian-linear observation with coefficients (136,136,-2(4+i),-2(4-i)), independent of c=(34,34,4+i,4-i), height 136. The prior two-observation theorem gives 136*n+34|M| >= (13/5)^(n/2)/2 at zero. For even n>=64, induction gives 136*n<(13/5)^(n/2)/4, hence |M|>(13/5)^(n/2)/136. Also at zero |x|<5 sqrt(Q) since |v|<=sqrt(17Q) and n<sqrt(Q). Therefore |y|>33 sqrt(Q), |7w|<29 sqrt(Q), so |J|>4 sqrt(Q). Thus the second observation cannot be treated as a small perturbation; the two-observation equation explicitly shows the large scale which remains.",
+    "For real gate interpolation t=(n-4)/48 use the two principal circular frequencies from previous audits. Then F(t)=S_normalized and lambda(t)=n/65^(n/2). At zero F=-lambda. On a near-zero window |F|<=1, earlier derivative proof gives 19<|F'|<24. Since lambda<.001 for n>=4, a nearby unshifted root t0 exists on the same monotone branch (extend to the boundary of the window in the direction reducing |F|), and the mean value theorem gives lambda(t)/24<|t-t0|<lambda(t)/19. This is a geometric perturbation equation; it does not prove separation of t0 from integers. It is an alternative description of the original zero.",
+    "No new scan for possible indices. All controls are exact Gaussian arithmetic on existing samples. The quartic eliminates the angles, not the unknown n or the phase-selection requirement. No effective upper bound, no new lower bound."
+  ],
+  "elapsed_seconds": 0.1330359997227788
+}

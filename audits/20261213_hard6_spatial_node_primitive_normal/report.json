@@ -1,0 +1,31 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_sha256": "33a631637abbcd65fceac1e76d7165b19c4c48d0c5f4eee96197e93d23c96458",
+  "embedding": "P=(a,b,0), Q=(v,0,w), v+iw=(4+i)B^n; projection S=2*(34a+v)",
+  "discrete_angular_momenta": [
+    "P_n cross P_(n+1)=(0,0,65^n)",
+    "Q_n cross Q_(n+1)=(0,-119*65^n,0)"
+  ],
+  "node_vector": "H1 cross H2=(119*65^(2n),0,0)",
+  "primitive_normal": "(b*w,-a*w,-b*v)/g, g=gcd(b,w)",
+  "normal_height_lower": "||N_primitive||_2 >= sqrt(17)*65^(n/2)",
+  "normal_height_infinity_lower": "||N_primitive||_infty >= sqrt(17/2)*65^(n/2)",
+  "gcd_constraints": "gcd(g,2*5*13*17)=1; gcd(g,n)=1 at a zero; every prime p|g has Legendre(17,p)=1",
+  "eliminated_congruence_at_zero": "g divides (n^2-4692*65^n)^2-1257728*65^(2n)",
+  "actual_momentum_controls": 86,
+  "actual_normal_controls": 86,
+  "small_prime_controls": 0,
+  "observed_small_primes": [],
+  "max_observed_g_bits": 1,
+  "lower_bound_increased": false,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "For n=4 mod48 set A^n=a+ib and (4+i)B^n=v+iw, R=65^(n/2). At 90 degrees embed P=(a,b,0), Q=(v,0,w). Use unweighted P so its coordinate pair is primitive; S=2(34a+v). Direct Gaussian multiplication gives the discrete areal momenta H1=P_n cross P_(n+1)=(0,0,R^2), H2=Q_n cross Q_(n+1)=(0,-119R^2,0). Their cross product lies exactly on the node axis, with length 119R^4. These are signed discrete cross products, not physical continuous angular momenta; after rescaling by R^2 they are constant, so they encode scale and orientation rather than a new condition on zero.",
+    "Gaussian unique factorization gives gcd(a,b)=gcd(v,w)=1: A has one prime above each of 5 and13 and no conjugate prime; (4+i)B^n additionally has one prime above17 and no conjugate. None of the rational primes can divide both coordinates. On the gate b and w are nonzero and w is odd (B^n has odd real, even imaginary part). Also gcd(b,65)=1, and 17 cannot divide both w and v; if 17 divides w then it divides v by the norm identity. Thus g=gcd(b,w) is coprime to 2*5*13*17.",
+    "P cross Q=(bw,-aw,-bv), and its content is gcd(bw,aw,bv)=gcd(w,bv)=gcd(w,b)=g, using the two primitive pairs. Every integral normal to the plane spanned by P,Q is an integer multiple of N0=(bw,-aw,-bv)/g. Its norm squared is [a^2 w^2+b^2(v^2+w^2)]/g^2 >=17R^2 because |b|>=g and v^2+w^2=17R^2. The infinity norm follows from its first and third entries. This exponential lower bound holds for every gate index, not just zeros. Unlike the preceding homogeneous relation bound it concerns the 3D plane normal, not a four-coordinate linear form.",
+    "For every odd p dividing g, p is coprime to 65*17 and v^2=17R^2 mod p. Hence 17 is a nonzero quadratic residue mod p. Modulo g, a^2=R^2 and v^2=17R^2. If s=34a+v, then (s^2-1173R^2)^2=4*1156*17 R^4 mod g. If a prime divides both g and s, v=-34a mod p implies p divides 1139=17*67. The earlier complete modular period certificate gives gcd(s,1139)=1. Hence gcd(g,s)=1, and at a zero gcd(g,n)=1. Substituting s=-n/2 and multiplying by 16 yields the displayed eliminated congruence. This gives arithmetic restrictions on the content of the spatial normal, not an upper bound on the normal height.",
+    "The plane normal is a bilinear function of the original coordinates and is not an independent extra observation. In particular no condition in u_n=0 forces it to have small height. A polynomial upper bound for its primitive height at zero would contradict the exponential lower bound, but such an upper bound has not been derived. No new candidate indices were tested for zeros, no lower bound increase, no effective upper bound and no Lean verification."
+  ],
+  "elapsed_seconds": 0.2940167998895049
+}

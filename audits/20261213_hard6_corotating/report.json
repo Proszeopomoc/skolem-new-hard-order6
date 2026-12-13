@@ -1,0 +1,83 @@
+{
+  "exact_rational_certificate": true,
+  "gate": "n=48k+4",
+  "x_speed": -0.5278733138202818,
+  "y_speed": -0.10041782404979337,
+  "relative_speed_lower": 0.606,
+  "relative_speed_upper": 0.657,
+  "absolute_curvature_upper": 0.005,
+  "crossing_spacing_gate_steps": [
+    9.56,
+    10.37
+  ],
+  "zero_near_crossing_bound": "0.1*n/65^(n/2) gate steps",
+  "integer_pair_separation": "Any two distinct nonnegative zeros would differ by at least 480 indices (not a global upper bound; prior at-most-one results may be stronger).",
+  "gap_certificate": [
+    {
+      "gate_step": 1,
+      "index_gap": 48,
+      "excluded": true,
+      "normalized_abs_im": 0.30900396827272353
+    },
+    {
+      "gate_step": 2,
+      "index_gap": 96,
+      "excluded": true,
+      "normalized_abs_im": 0.5877630907924862
+    },
+    {
+      "gate_step": 3,
+      "index_gap": 144,
+      "excluded": true,
+      "normalized_abs_im": 0.8089928420240048
+    },
+    {
+      "gate_step": 4,
+      "index_gap": 192,
+      "excluded": true,
+      "normalized_abs_im": 0.9510395851568364
+    },
+    {
+      "gate_step": 5,
+      "index_gap": 240,
+      "excluded": true,
+      "normalized_abs_im": 0.9999999976550996
+    },
+    {
+      "gate_step": 6,
+      "index_gap": 288,
+      "excluded": true,
+      "normalized_abs_im": 0.9510819076502948
+    },
+    {
+      "gate_step": 7,
+      "index_gap": 336,
+      "excluded": true,
+      "normalized_abs_im": 0.8090733445486298
+    },
+    {
+      "gate_step": 8,
+      "index_gap": 384,
+      "excluded": true,
+      "normalized_abs_im": 0.5878738938817014
+    },
+    {
+      "gate_step": 9,
+      "index_gap": 432,
+      "excluded": true,
+      "normalized_abs_im": 0.30913422668605844
+    },
+    {
+      "gate_step": 10,
+      "index_gap": 480,
+      "excluded": false,
+      "normalized_abs_im": 0.00013696423898906093
+    }
+  ],
+  "numeric_controls": 10001,
+  "numeric_speed_min": 0.6065702798824397,
+  "numeric_speed_max": 0.6560070904959455,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "limitations": "Monotonicity and curvature refer to a real interpolation of sampled gate phases, not the original continuous-time interpolation. They give no effective lower bound on distance of crossing times to integers. Need an additional Diophantine separation result. No novelty claim."
+}

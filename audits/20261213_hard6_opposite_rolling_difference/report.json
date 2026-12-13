@@ -1,0 +1,30 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_report_sha256": "b1855314d4637a3d8b93c83fe4347e9a4f2d8c45a3f06ac60b620668c69c5956",
+  "relative_spin_ratio_bounds": "2/5 < ((L(t)-L(z))/r)/(phi(t)-phi(z)) < 19/20",
+  "fixed_frame_external_difference": "Delta_phi+Delta_L/r",
+  "fixed_frame_internal_difference": "Delta_phi-Delta_L/r",
+  "zero_necessary_external_difference": "0<Delta_ext<5*n/(196*65^(n/2)) radians",
+  "zero_necessary_internal_difference": "Delta_phi/20<Delta_int<3*Delta_phi/5",
+  "zero_necessary_lower_bound": "Delta_int > a*(z-t)/(10*39^2*R^2)",
+  "integer_turn_closure_excluded_for_this_auxiliary_traversal": true,
+  "closure_forced_by_original_zero": false,
+  "actual_orbit_identity_controls": 86,
+  "synthetic_exact_controls": 86,
+  "synthetic_arb_controls": 256,
+  "observed_synthetic_ratio_range": [
+    0.6667187281926366,
+    0.676621470920744
+  ],
+  "lower_bound_increased": false,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "For an unchanged original gate index n=4 mod48, write 34 A^n=x+iy and (4+i) B^n=c+iw. At a hypothetical zero a=|x+c|=n/2, the two heights t,z=|y-w|,|y+w| after sorting satisfy 28R<t<z<39R, z-t<10R, with R=65^(n/2); both guide radii lie between 29R and39R. The inequality t!=z follows from the earlier nonsquare radius-product certificate (Q=9,J=8 mod11). Also a<R/2. For the incircle from the tangent triangle, r=2a^2/(t+z+sqrt(t^2+a^2)+sqrt(z^2+a^2)), giving a^2/(78R)<r<a^2/(56R).",
+    "For intermediate height T in [t,z], set phi(T)=2 atan(a/T), L(T)=sqrt(T^2+a^2)*phi(T). Both are strictly decreasing: phi'=-2a/(T^2+a^2), L'=-2(a-T atan(a/T))/sqrt(T^2+a^2). Their derivative ratio is sqrt(T^2+a^2)*(a-T atan(a/T))/a. Since x-atan(x)=integral_0^x u^2/(1+u^2) du, it lies between x^3/(3(1+x^2)) and x^3/3 for x>0. Thus a^2/(3T sqrt(1+(a/T)^2)) <= L'/phi' <= a^2 sqrt(1+(a/T)^2)/(3T). Here sqrt(1+(a/T)^2)<101/100. Dividing by r, the exact rational bounds in the code give 2/5 < L'/(r*phi') < 19/20. Integration against the positive measure -phi' dT proves the same bounds for Delta_L/(r Delta_phi), where Delta_L=L(t)-L(z)>0 and Delta_phi=phi(t)-phi(z)>0.",
+    "Equal wheels moving in opposite directions, with the same radius r, accumulate net relative spin Delta_L/r. If both roll externally, their fixed-frame signed phase difference is Delta_ext=Delta_phi+Delta_L/r; if both roll internally, it is Delta_int=Delta_phi-Delta_L/r, using the same oriented guide conventions. The two bounds imply 7 Delta_phi/5<Delta_ext<39 Delta_phi/20 and Delta_phi/20<Delta_int<3 Delta_phi/5. Since Delta_phi=integral_t^z 2a/(T^2+a^2) dT and 28R<sqrt(T^2+a^2)<39R, it is between 2a(z-t)/(39R)^2 and 2a(z-t)/(28R)^2. In particular 0<Delta_ext<5n/(196R), which is less than one radian, and Delta_int>a(z-t)/(10*39^2*R^2). Both net phases are nonzero and less than 2pi, so neither is an integer full revolution.",
+    "These conclusions apply to prescribed opposite traversals of two separate circular guides, with no arbitrary connecting path. The original zero condition forces the small chord and the resulting differential spin bounds, but does NOT require the wheel phases to close. Hence the nonzero phase is not a contradiction. Both wheel radii and lengths are determined by the same orbit variables; there is no new independent arithmetic discreteness. No candidate index was excluded, and no new upper or lower index bound is claimed.",
+    "Actual orbit identities and synthetic short-chord rational inequalities are independently checked. Arb interval controls on 256 synthetic normalized configurations verify the analytic phase-difference bounds without mistaking synthetic geometry for actual zeros."
+  ],
+  "elapsed_seconds": 0.05183689994737506
+}

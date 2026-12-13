@@ -1,0 +1,7 @@
+{
+  "modulus_bits": 9402,
+  "unit_residue_verified": true,
+  "proof": "For fixed H and a coprime to H, the prime number theorem for arithmetic progressions implies that for every sufficiently large real X, the interval [X,2X] contains primes p=1 mod H and q=a mod H. They are distinct since a=8 mod13. Then n=4*p*q is c mod M, exceeds every fixed bound as X increases, has no odd prime factors <=50000, has no repeated odd prime factor, and n/4 is neither a square nor a prime power. Both previously derived cofactor inequalities hold for sufficiently large X since p,q are within a factor two. Hence the finite prime-support and fixed CRT filters, even combined with the general cofactor inequality, do not impose an upper bound on the largest prime divisor.",
+  "limitation": "These are not zeros and have not been shown to pass the orbital phase condition modulo their own large prime factors. This proves an insufficiency of the specified filters, not impossibility of a different proof. The prime number theorem in arithmetic progressions is invoked as a standard theorem; no huge primes were actually generated. No Lean verification.",
+  "upper_bound_found": false
+}

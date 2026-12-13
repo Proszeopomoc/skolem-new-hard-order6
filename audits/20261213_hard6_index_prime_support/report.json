@@ -1,0 +1,455 @@
+{
+  "mod5_index": 4,
+  "mod13_index": 6,
+  "mod13_m": 8,
+  "m_square_excluded": true,
+  "m_prime_power_excluded": true,
+  "prime_power_candidate": 57179,
+  "prime_power_candidate_excluded": true,
+  "odd_primes_le_250_excluded": [
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    23,
+    29,
+    31,
+    41,
+    43,
+    47,
+    53,
+    59,
+    61,
+    67,
+    71,
+    73,
+    79,
+    83,
+    89,
+    97,
+    101,
+    103,
+    107,
+    109,
+    113,
+    127,
+    131,
+    137,
+    151,
+    163,
+    167,
+    179,
+    181,
+    191,
+    193,
+    197,
+    199,
+    211,
+    223,
+    227,
+    229,
+    233,
+    239,
+    241
+  ],
+  "odd_primes_le_250_not_excluded": [
+    19,
+    37,
+    139,
+    149,
+    157,
+    173
+  ],
+  "odd_prime_square_divisors_le_250_excluded": true,
+  "phase_checks": 15216,
+  "second_level_checks": 30,
+  "elapsed_seconds": 0.032239099964499474,
+  "records": [
+    {
+      "prime": 7,
+      "phase_period": 1,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 11,
+      "phase_period": 5,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 17,
+      "phase_period": 1,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 19,
+      "phase_period": 15,
+      "first_hits": [
+        100,
+        340,
+        220
+      ],
+      "second_hits": [],
+      "exponent_upper": 1
+    },
+    {
+      "prime": 23,
+      "phase_period": 11,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 29,
+      "phase_period": 7,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 31,
+      "phase_period": 20,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 37,
+      "phase_period": 3,
+      "first_hits": [
+        28
+      ],
+      "second_hits": [],
+      "exponent_upper": 1
+    },
+    {
+      "prime": 41,
+      "phase_period": 5,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 43,
+      "phase_period": 77,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 47,
+      "phase_period": 46,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 53,
+      "phase_period": 13,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 59,
+      "phase_period": 145,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 61,
+      "phase_period": 5,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 67,
+      "phase_period": 187,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 71,
+      "phase_period": 105,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 73,
+      "phase_period": 3,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 79,
+      "phase_period": 130,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 83,
+      "phase_period": 287,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 89,
+      "phase_period": 11,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 97,
+      "phase_period": 2,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 101,
+      "phase_period": 25,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 103,
+      "phase_period": 221,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 107,
+      "phase_period": 477,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 109,
+      "phase_period": 9,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 113,
+      "phase_period": 7,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 127,
+      "phase_period": 336,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 131,
+      "phase_period": 715,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 137,
+      "phase_period": 17,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 139,
+      "phase_period": 805,
+      "first_hits": [
+        340,
+        2020,
+        3700,
+        5380,
+        7060,
+        8740,
+        10420,
+        12100,
+        13780,
+        15460,
+        17140,
+        18820,
+        1180,
+        2860,
+        4540,
+        6220,
+        7900,
+        9580,
+        11260,
+        12940,
+        14620,
+        16300,
+        17980
+      ],
+      "second_hits": [],
+      "exponent_upper": 1
+    },
+    {
+      "prime": 149,
+      "phase_period": 37,
+      "first_hits": [
+        48
+      ],
+      "second_hits": [],
+      "exponent_upper": 1
+    },
+    {
+      "prime": 151,
+      "phase_period": 475,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 157,
+      "phase_period": 13,
+      "first_hits": [
+        28
+      ],
+      "second_hits": [],
+      "exponent_upper": 1
+    },
+    {
+      "prime": 163,
+      "phase_period": 1107,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 167,
+      "phase_period": 581,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 173,
+      "phase_period": 43,
+      "first_hits": [
+        68
+      ],
+      "second_hits": [],
+      "exponent_upper": 1
+    },
+    {
+      "prime": 179,
+      "phase_period": 1335,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 181,
+      "phase_period": 15,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 191,
+      "phase_period": 760,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 193,
+      "phase_period": 4,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 197,
+      "phase_period": 49,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 199,
+      "phase_period": 825,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 211,
+      "phase_period": 1855,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 223,
+      "phase_period": 1036,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 227,
+      "phase_period": 2147,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 229,
+      "phase_period": 19,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 233,
+      "phase_period": 29,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 239,
+      "phase_period": 1190,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    },
+    {
+      "prime": 241,
+      "phase_period": 5,
+      "first_hits": [],
+      "second_hits": [],
+      "exponent_upper": 0
+    }
+  ],
+  "general_cofactor_inequality": "p < 77*65^(2*b) for m=p^a*b, p prime, gcd(p,b)=1",
+  "general_exponent_inequality": "p^(f*v_p(n)) < 77^phi(L), L=p-1 for p=1 mod4 and p^2-1 for p=3 mod4, f=1 or 2; p>=7, p!=13",
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "limitations": "All exclusions are necessary, not sufficient for a zero. General exponent inequality follows from the mathematical argument in the source, not a finite numerical test or Lean proof. Fixed prime bounds and cofactor restrictions do not bound all possible indices. No change to recurrence and no novelty claim."
+}

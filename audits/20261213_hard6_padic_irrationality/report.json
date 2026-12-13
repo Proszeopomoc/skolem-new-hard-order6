@@ -1,0 +1,297 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_report_sha256": "cad4259539261394e6e53c6b2cbd310edbbe38ad2d2725094f94780bbfdba49d",
+  "unconditional_irrationality": [
+    5,
+    13
+  ],
+  "branch_certificates": [
+    {
+      "p": 5,
+      "bases": [
+        [
+          8,
+          -1
+        ],
+        [
+          -4,
+          -7
+        ]
+      ],
+      "coefficient": [
+        4,
+        -1
+      ],
+      "supports": [
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ],
+      "common_prime": [
+        5,
+        3
+      ],
+      "isolating_primes": [
+        [
+          13,
+          5
+        ],
+        [
+          13,
+          8
+        ]
+      ]
+    },
+    {
+      "p": 13,
+      "bases": [
+        [
+          8,
+          -1
+        ],
+        [
+          -4,
+          7
+        ]
+      ],
+      "coefficient": [
+        4,
+        1
+      ],
+      "supports": [
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ]
+      ],
+      "common_prime": [
+        13,
+        8
+      ],
+      "isolating_primes": [
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ]
+      ]
+    }
+  ],
+  "digit_statistics": [
+    {
+      "p": 5,
+      "precision": 4096,
+      "nonzero_digits": 3275,
+      "complete_zero_blocks": 646,
+      "longest_complete_zero_block": 6,
+      "longest_block_positions": [
+        955,
+        960
+      ],
+      "trailing_zeros": 0,
+      "gate_prefixes": 69,
+      "threshold_crossings": 0,
+      "first_nonzero_positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "p": 13,
+      "precision": 4096,
+      "nonzero_digits": 3779,
+      "complete_zero_blocks": 284,
+      "longest_complete_zero_block": 3,
+      "longest_block_positions": [
+        3167,
+        3169
+      ],
+      "trailing_zeros": 0,
+      "gate_prefixes": 84,
+      "threshold_crossings": 0,
+      "first_nonzero_positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "rational_reconstructions": [
+    {
+      "p": 5,
+      "precision": 16,
+      "reconstruction_found": false
+    },
+    {
+      "p": 5,
+      "precision": 32,
+      "reconstruction_found": false
+    },
+    {
+      "p": 5,
+      "precision": 64,
+      "reconstruction_found": false
+    },
+    {
+      "p": 5,
+      "precision": 128,
+      "numerator_bits": 146,
+      "denominator_bits": 148,
+      "verified_agreement": 128,
+      "certified_not_root": true
+    },
+    {
+      "p": 5,
+      "precision": 256,
+      "reconstruction_found": false
+    },
+    {
+      "p": 5,
+      "precision": 512,
+      "reconstruction_found": false
+    },
+    {
+      "p": 5,
+      "precision": 1024,
+      "numerator_bits": 1188,
+      "denominator_bits": 1188,
+      "verified_agreement": 1024,
+      "certified_not_root": true
+    },
+    {
+      "p": 5,
+      "precision": 2048,
+      "numerator_bits": 2377,
+      "denominator_bits": 2377,
+      "verified_agreement": 2048,
+      "certified_not_root": true
+    },
+    {
+      "p": 5,
+      "precision": 4096,
+      "numerator_bits": 4754,
+      "denominator_bits": 4755,
+      "verified_agreement": 4096,
+      "certified_not_root": true
+    },
+    {
+      "p": 13,
+      "precision": 16,
+      "numerator_bits": 30,
+      "denominator_bits": 29,
+      "verified_agreement": 16,
+      "certified_not_root": true
+    },
+    {
+      "p": 13,
+      "precision": 32,
+      "numerator_bits": 56,
+      "denominator_bits": 58,
+      "verified_agreement": 32,
+      "certified_not_root": true
+    },
+    {
+      "p": 13,
+      "precision": 64,
+      "numerator_bits": 117,
+      "denominator_bits": 118,
+      "verified_agreement": 64,
+      "certified_not_root": true
+    },
+    {
+      "p": 13,
+      "precision": 128,
+      "numerator_bits": 235,
+      "denominator_bits": 236,
+      "verified_agreement": 128,
+      "certified_not_root": true
+    },
+    {
+      "p": 13,
+      "precision": 256,
+      "numerator_bits": 470,
+      "denominator_bits": 473,
+      "verified_agreement": 256,
+      "certified_not_root": true
+    },
+    {
+      "p": 13,
+      "precision": 512,
+      "numerator_bits": 947,
+      "denominator_bits": 947,
+      "verified_agreement": 513,
+      "certified_not_root": true
+    },
+    {
+      "p": 13,
+      "precision": 1024,
+      "numerator_bits": 1894,
+      "denominator_bits": 1893,
+      "verified_agreement": 1024,
+      "certified_not_root": true
+    },
+    {
+      "p": 13,
+      "precision": 2048,
+      "reconstruction_found": false
+    },
+    {
+      "p": 13,
+      "precision": 4096,
+      "reconstruction_found": false
+    }
+  ],
+  "conditional_transcendence_assuming_p_adic_Schanuel": [
+    5,
+    13
+  ],
+  "previous_lower_exponent": 34062,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "For p=5 or 13 let G_p(x)=x+34 a^4 exp((x-4)/48 log(a^48))+c b^4 exp((x-4)/48 log(b^48)), where a=conj(A), b=conj(B) or B, and c=4-i or 4+i respectively. All bases are p-adic units under the selected embedding and their 48th powers are 1 mod p, so G_p is analytic on Z_p. The unique root alpha_p is the root from the prior isometry certificate.",
+    "Suppose alpha_p=h/d in lowest terms, d>0, p not dividing d. Let X=a^4 exp((alpha_p-4)/48 log(a^48)), Y=b^4 exp((alpha_p-4)/48 log(b^48)). Then X^(48d)=a^(48h), Y^(48d)=b^(48h), so X,Y are algebraic; alpha_p+34X+cY=0 holds in a number field. At any valuation extending a Gaussian prime, normalized to v(pi)=1 for that prime, v(X)=(h/d)v(a) and v(Y)=(h/d)v(b). These hold regardless of the choice of algebraic roots of unity.",
+    "If h>0 then X,Y are algebraic integers by their monic power equations, hence alpha_p is a rational algebraic integer and d=1. At the common Gaussian prime above p, X and Y have valuation h. Consequently v_p(h)>=h. But p^h>h for every positive integer h, contradiction.",
+    "If h<0 choose an isolating Gaussian prime above the other prime (5 or 13) where exactly one of a,b has valuation 1. Both coefficients 34,c are units there. The two exponential terms have valuations h/d<0 and 0, so v(alpha_p)=h/d must be an integer because alpha_p is rational and the prime is split. Thus d=1, but a negative integer has nonnegative valuation, contradiction. If h=0, X,Y are roots of unity and the complex moduli of 34X and cY are 34 and sqrt17, so their sum cannot vanish. Therefore neither alpha_p is rational.",
+    "Conditional extension: assume the p-adic Schanuel conjecture. The two logarithms L1=log(a^48), L2=log(b^48) are Q-linearly independent because an integer relation exponentiates to a multiplicative relation, and the isolated prime valuations rule it out. Schanuel implies L1,L2 algebraically independent, since exp(L1),exp(L2) are algebraic. If t=(alpha_p-4)/48 were algebraic irrational, then L1,L2,tL1,tL2 would be Q-linearly independent (any relation would yield a linear relation over algebraic numbers between L1 and L2). Applying Schanuel to these four numbers forces transcendence degree >=4. But G_p(alpha_p)=0 is a nontrivial algebraic-coefficient linear relation between exp(tL1),exp(tL2), and t is algebraic; the field has transcendence degree <=3. Contradiction. Together with unconditional irrationality this gives transcendence conditional on Schanuel only.",
+    "Digit statistics are exact on the archived 4096 digits. If the prefix r_j before a nonzero digit at position j is an integer n on the gate, its valuation of contact with the root equals j exactly. For p=13 and n>=52, the previous exact criterion says j>=ceil(5n/6)+2 implies j=n and the original recurrence vanishes. Irrationality guarantees infinitely many nonzero digits but gives no quantitative global bound on gaps between them. The finite rational reconstructions are necessarily not exact roots by the proof above; this does not provide an effective approximation exponent."
+  ],
+  "external_source": "Bacik et al., On the p-adic Skolem Problem, STACS 2026, Conjecture 6 and Lemma 7, https://doi.org/10.4230/LIPIcs.STACS.2026.8",
+  "limitations": "The rational-root exclusion concerns G_p, not the original recurrence u_n. A genuine zero requires finite p-adic contact n (or n+1), not equality alpha_p=n. Irrationality alone does not bound this contact below the needed threshold. Transcendence is conditional and is not asserted unconditionally; it does not yield an effective digit-gap bound either. No new lower index bound, no global upper bound, no Lean verification, no novelty claim.",
+  "elapsed_seconds": 0.10918089980259538
+}

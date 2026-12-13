@@ -1,0 +1,1028 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_report_sha256": "cad4259539261394e6e53c6b2cbd310edbbe38ad2d2725094f94780bbfdba49d",
+  "gamma7_report_sha256": "00ed92c77280a707b1d457898ac485fa1d4602e9165d4ed774823ebd4f8e17ad",
+  "full_root_rationality_equivalence": [
+    2,
+    3,
+    7
+  ],
+  "p3_twist_certificates": [
+    {
+      "m_mod48": 4,
+      "twist_exponent": 0,
+      "residue": 0
+    },
+    {
+      "m_mod48": 10,
+      "twist_exponent": 1,
+      "residue": 12
+    },
+    {
+      "m_mod48": 16,
+      "twist_exponent": 2,
+      "residue": 36
+    },
+    {
+      "m_mod48": 22,
+      "twist_exponent": 3,
+      "residue": 36
+    },
+    {
+      "m_mod48": 28,
+      "twist_exponent": 0,
+      "residue": 24
+    },
+    {
+      "m_mod48": 34,
+      "twist_exponent": 1,
+      "residue": 36
+    },
+    {
+      "m_mod48": 40,
+      "twist_exponent": 2,
+      "residue": 12
+    },
+    {
+      "m_mod48": 46,
+      "twist_exponent": 3,
+      "residue": 12
+    }
+  ],
+  "mixed_base": 2730,
+  "precision": 732,
+  "root_residue": "7321382621006226006403649455890779057575064276952540649936953959720471610316035998236695425626486089860854352079129662051276438718637923991959584789944346649071210833770077400080358404785839049229168669048055784139235591290271005502526915677231614431864874462490561173811029792295495378097413781427613399021546974734800157937917822585682371238117354328142021388100828526116955855840550706637585227024247568998003603304131837506352919733685874479022637465212717903825834864400150777461593934142926301568388080858170550184238287696643869031516679366592962976677147029154343470414425382485235575018661697316897602305140729925544464456094910775457366837747097959363868870018423866494499346621856503367574541077008588341644808092267592996655538727079326895014229948839273481384373765676248145551640801429319972207432315880348630136775559438209386728916881572374909561412378900196004318502166362912072466168400615829201185793059614193901239537042599785952777601351180091269149413479857789634608950854756542993562673700702498436135794375049849780719889058418608232422726284359439845754559718816120395135989938867727146160742129054260946981637129227385619395044992140419994090079151923490364899461477282186418391298833224928766082353295512356100458741823028410171386714556143806101166140309860132118660055890721527050960668390362688642481754235237453788718231624590790939099717723790018668378265143506951970618049069353328662235465080431450851139911692175120222702269433289927554688207173415339431090566040203263810488099735938037482360363433551033898701801065525930499653876846218478107094897518325930486367400463800345885353449016481211856846692235379845121168779757862738818076813678096825799798849118228541534830566738774651314966065011655337834855564813011733613279996475106846598570938974075680198317433404371208588029567380109392675251516582403729607921431642021587538448637502118984021830794185827124872689920635743489709011348114835436120390551903170865748848792244319228618572535552098974493503111324984021619946009157490382889656405035572249962545426061314244289623059436568306528271001949645185871842124137040667666451715446605528802924014643730232473805835232029961298924480854203789226898847030535281907382002343173468328244231212513999389716022684533752840004611648197119955165843150604045787996326758676331169163112786142041339699946410281517755490790139121332106498796302450837977982076990986627256444624224647237514196622731861432339696330646225257313891294052163451767284307760166016508629355227121176084",
+  "sufficient_contact_threshold": "ceil(4*n/15)+1",
+  "exact_zero_equivalence": "On n=4 mod48, n>=4, F(n)=0 iff n congruent rho modulo 2730^(ceil(4*n/15)+1)",
+  "contact_dichotomy": "common contact order < ceil(4*n/15)+1 or exactly n",
+  "nonzero_weighted_contact_bound": "product of p^min(v_p(n-root_p),n) over p=2,3,5,7,13 divides F(n); if F(n)!=0, product <= abs(F(n)) <77*65^(n/2)",
+  "digit_statistics": {
+    "nonzero_digits": 732,
+    "longest_internal_zero_block": 0,
+    "trailing_zeros": 0,
+    "gate_prefixes": 728,
+    "threshold_crossings": 0
+  },
+  "exact_checks": 688,
+  "gate_indices": 86,
+  "controls": [
+    {
+      "n": 4,
+      "threshold": 3,
+      "capped_contacts": [
+        3,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 52,
+      "threshold": 15,
+      "capped_contacts": [
+        5,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 100,
+      "threshold": 28,
+      "capped_contacts": [
+        4,
+        2,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "n": 148,
+      "threshold": 41,
+      "capped_contacts": [
+        7,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 196,
+      "threshold": 54,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 244,
+      "threshold": 67,
+      "capped_contacts": [
+        5,
+        2,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 292,
+      "threshold": 79,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "n": 340,
+      "threshold": 92,
+      "capped_contacts": [
+        6,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 388,
+      "threshold": 105,
+      "capped_contacts": [
+        4,
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 436,
+      "threshold": 118,
+      "capped_contacts": [
+        5,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "n": 484,
+      "threshold": 131,
+      "capped_contacts": [
+        4,
+        1,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 532,
+      "threshold": 143,
+      "capped_contacts": [
+        10,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 580,
+      "threshold": 156,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 628,
+      "threshold": 169,
+      "capped_contacts": [
+        5,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 676,
+      "threshold": 182,
+      "capped_contacts": [
+        4,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 724,
+      "threshold": 195,
+      "capped_contacts": [
+        6,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 772,
+      "threshold": 207,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "n": 820,
+      "threshold": 220,
+      "capped_contacts": [
+        5,
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 868,
+      "threshold": 233,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 916,
+      "threshold": 246,
+      "capped_contacts": [
+        7,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "n": 964,
+      "threshold": 259,
+      "capped_contacts": [
+        4,
+        2,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 1012,
+      "threshold": 271,
+      "capped_contacts": [
+        5,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 1060,
+      "threshold": 284,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 1108,
+      "threshold": 297,
+      "capped_contacts": [
+        6,
+        2,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "n": 1156,
+      "threshold": 310,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 1204,
+      "threshold": 323,
+      "capped_contacts": [
+        5,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 1252,
+      "threshold": 335,
+      "capped_contacts": [
+        4,
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 1300,
+      "threshold": 348,
+      "capped_contacts": [
+        8,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 1348,
+      "threshold": 361,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 1396,
+      "threshold": 374,
+      "capped_contacts": [
+        5,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 1444,
+      "threshold": 387,
+      "capped_contacts": [
+        4,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "n": 1492,
+      "threshold": 399,
+      "capped_contacts": [
+        6,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 1540,
+      "threshold": 412,
+      "capped_contacts": [
+        4,
+        2,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "n": 1588,
+      "threshold": 425,
+      "capped_contacts": [
+        5,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 1636,
+      "threshold": 438,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 1684,
+      "threshold": 451,
+      "capped_contacts": [
+        7,
+        4,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 1732,
+      "threshold": 463,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 1780,
+      "threshold": 476,
+      "capped_contacts": [
+        5,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "n": 1828,
+      "threshold": 489,
+      "capped_contacts": [
+        4,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 1876,
+      "threshold": 502,
+      "capped_contacts": [
+        6,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 1924,
+      "threshold": 515,
+      "capped_contacts": [
+        4,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 1972,
+      "threshold": 527,
+      "capped_contacts": [
+        5,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 2020,
+      "threshold": 540,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 2068,
+      "threshold": 553,
+      "capped_contacts": [
+        9,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 2116,
+      "threshold": 566,
+      "capped_contacts": [
+        4,
+        3,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "n": 2164,
+      "threshold": 579,
+      "capped_contacts": [
+        5,
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "n": 2212,
+      "threshold": 591,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 2260,
+      "threshold": 604,
+      "capped_contacts": [
+        6,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 2308,
+      "threshold": 617,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 2356,
+      "threshold": 630,
+      "capped_contacts": [
+        5,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 2404,
+      "threshold": 643,
+      "capped_contacts": [
+        4,
+        2,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 2452,
+      "threshold": 655,
+      "capped_contacts": [
+        7,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "n": 2500,
+      "threshold": 668,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 2548,
+      "threshold": 681,
+      "capped_contacts": [
+        5,
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 2596,
+      "threshold": 694,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 2644,
+      "threshold": 707,
+      "capped_contacts": [
+        6,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 2692,
+      "threshold": 719,
+      "capped_contacts": [
+        4,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 2740,
+      "threshold": 732,
+      "capped_contacts": [
+        5,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 2788,
+      "threshold": 745,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "n": 2836,
+      "threshold": 758,
+      "capped_contacts": [
+        8,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 2884,
+      "threshold": 771,
+      "capped_contacts": [
+        4,
+        1,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 2932,
+      "threshold": 783,
+      "capped_contacts": [
+        5,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 2980,
+      "threshold": 796,
+      "capped_contacts": [
+        4,
+        5,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 3028,
+      "threshold": 809,
+      "capped_contacts": [
+        6,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 3076,
+      "threshold": 822,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 3124,
+      "threshold": 835,
+      "capped_contacts": [
+        5,
+        2,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "n": 3172,
+      "threshold": 847,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 3220,
+      "threshold": 860,
+      "capped_contacts": [
+        7,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 3268,
+      "threshold": 873,
+      "capped_contacts": [
+        4,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 3316,
+      "threshold": 886,
+      "capped_contacts": [
+        5,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 3364,
+      "threshold": 899,
+      "capped_contacts": [
+        4,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 3412,
+      "threshold": 911,
+      "capped_contacts": [
+        6,
+        3,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "n": 3460,
+      "threshold": 924,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "n": 3508,
+      "threshold": 937,
+      "capped_contacts": [
+        5,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 3556,
+      "threshold": 950,
+      "capped_contacts": [
+        4,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 3604,
+      "threshold": 963,
+      "capped_contacts": [
+        14,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 3652,
+      "threshold": 975,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 3700,
+      "threshold": 988,
+      "capped_contacts": [
+        5,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 3748,
+      "threshold": 1001,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 3796,
+      "threshold": 1014,
+      "capped_contacts": [
+        6,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "n": 3844,
+      "threshold": 1027,
+      "capped_contacts": [
+        4,
+        3,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 3892,
+      "threshold": 1039,
+      "capped_contacts": [
+        5,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 3940,
+      "threshold": 1052,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 3988,
+      "threshold": 1065,
+      "capped_contacts": [
+        7,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "n": 4036,
+      "threshold": 1078,
+      "capped_contacts": [
+        4,
+        1,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "n": 4084,
+      "threshold": 1091,
+      "capped_contacts": [
+        5,
+        1,
+        3,
+        0,
+        0
+      ]
+    }
+  ],
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "elapsed_seconds": 0.07057050010189414,
+  "proof": [
+    "For p=2,3,7 let gamma_p denote the unique full interpolation root in n coordinates, with n=4+48t, t in Z_p. The rational-denominator exclusion in the previous gamma7 audit extends verbatim: for rational x=h/d, each interpolated power X_j has X_j^(48d)=z_j^(48h). The equation forces d supported on 5,13 by valuations outside those primes. If d>1 use cyclotomic K=Q(zeta_(48d)) and a prime over 5 (when 13 divides d) or over 13 (otherwise); its ramification index is not divisible by d, so X_j cannot belong to K. In the Galois splitting field each X_j has zero trace to K because it transforms by a nontrivial character. Tracing the equation gives x=0, contradiction. Thus every rational full root is integral.",
+    "At p=2, an integral x in the interpolation domain satisfies x=4 mod16. The four z_j^16 are 1 mod4. For gate integers n_j tending to x in Z2, n_j-x is divisible by16 and tends to zero p-adically. The powers z_j^(n_j-x) tend to one by the binomial theorem in 1+4 Z2[i], including negative exponents via inversion. Hence the analytic extension at x is the untwisted original exponential sum, with negative integer powers allowed. Nonpositive x cannot be a zero: x=0,-1 are outside 4 mod16, and for x=-j with j>=2, the absolute value of the exponential sum is <77*65^(-j/2)<j. A positive root of F is on the gate by the previous mod48 certificate.",
+    "At p=3, the four Teichmuller units in Q3(i) are zeta,zeta^3,zeta,zeta^3 where zeta mod3=2+i, zeta^2=i. For integral x=m in the domain m=4 mod3, interpolation twists each power by its Teichmuller unit to the power 4-m. If k=4-m is odd, the automorphism zeta->zeta^5 fixing i negates all four terms, forcing m=0, outside the domain. If k even, the twists are i^(k/2) for A,B and the conjugate for their conjugates. Negative m=-j, j>=2 are excluded by the same complex norm bound; m=0,-1 outside the domain. For positive m=4 mod6 the exact eight-class table modulo48 leaves only m=4 mod48, where twists are one. Thus gamma3 is rational iff the original sequence has a positive integer zero. Together with the previous gamma7 argument this gives the three-way equivalence. There is no claim of irrationality.",
+    "Let rho be the compatible CRT root in the inverse limit Z/2730^k Z, whose components are gamma2,gamma3,alpha5,gamma7,alpha13. At every n on the gate the full interpolation isometries imply v_p(F(n))=v_p(n-gamma_p) for p=2,3,7 (infinity for zero). At p=5,13 the nonunit terms are divisible by p^n, so min(v_p(F(n)),n)=min(v_p(n-alpha_p),n). Consequently the product of p^min(v_p(n-root_p),n) divides F(n) and for nonzero F it is bounded by the geometric norm bound. This joint inequality is exact, with no assumption that components are statistically independent.",
+    "For n>=4 set k=ceil(4n/15)+1<=n. Since 2730^8>65^15 and 2730>77, 2730^k>77*65^(n/2)>abs(F(n)). If n matches rho through k digits in base2730, F(n) is divisible by 2730^k, hence F(n)=0. Conversely an actual zero agrees with the full roots at all precisions, and with alpha5 and alpha13 to exact orders n+1 and n respectively. The common contact order is therefore n exactly. This proves the claimed dichotomy and reduces the threshold from the earlier single-prime sufficient bound ceil(5n/6)+2 to ceil(4n/15)+1 in the joint base. Neither root equality across different p-adic fields nor a real distance between them is assumed.",
+    "The mixed-base prefix to 732 digits is obtained from the prior CRT certificate; it is independently checked modulo all five prime powers. The digit data are finite observations. No theorem excluding sufficiently long future digit gaps is supplied by the common contact criterion."
+  ],
+  "limitations": "The simultaneous root condition is an exact equivalence, not proof of a global upper bound. Rationality equivalence is not a proof of irrationality. The split components differ from an actual zero by finite contact even at a genuine zero; their irrationality does not rule it out. Finite tests certify residue identities; new proofs not Lean verified. No novelty claim."
+}

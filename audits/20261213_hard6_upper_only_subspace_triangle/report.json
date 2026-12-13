@@ -1,0 +1,30 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_hashes": {
+    "20261213_hard6_triangle_inverse": "c43ad6b6c9ce0832d04a9bf64b9b3c0fcc30d9a6ae6bdda22e96240f686c5692",
+    "20261213_hard6_lower_bound_dependence": "4c81a21b812e8addd10c3dc801fcee3dd5ea857366ef04ca8f89e5dcf1843c8c"
+  },
+  "unconditional_eventual_separation": "For all sufficiently large n=4 mod48, |S(n)|>65^(n/4); the threshold is not effective from this proof.",
+  "projective_height": "H_K(x)=65^n; h(x)=n*log(65)/2",
+  "subspace_product": "65^(-4*n)*|S(n)|^2/65^n",
+  "gaussian_relation_height_lower_bound": "H >= (13/5)^(n/2)/2",
+  "announced_subspace_exponent": "1673848385898348441744643616757526775075501350353580383014229057851201037860422377619910975486844596083752960000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "announced_exponent_bit_length": 629,
+  "announced_exponent_decimal_digits": 190,
+  "conditional_upper_index": "n < 2^(E+5)",
+  "conditional_exceptional_relation_index_cap": 128002,
+  "previous_lower_bound": "2^37759",
+  "lower_bound_increased": false,
+  "conditional_upper_bound_found": true,
+  "unconditional_effective_upper_bound_found": false,
+  "exact_geometry_checks": 430,
+  "lean_verified": false,
+  "source": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/#VI",
+  "proof": [
+    "Take K=Q(i), x=(A^n,conj(A)^n,B^n,conj(B)^n), n even. Use the usual product-formula absolute values with complex absolute value squared, and finite Gaussian prime values normalized by inverse norm. At infinity the max is 65^n; at each finite place at least one coordinate is a unit. Thus H_K(x)=65^n and h(x)=n log(65)/2. At infinity use the weighted sum S and coordinate forms e2,e3,e4; they are independent. At the four Gaussian primes over 5,13 use all coordinate forms. Each coordinate has a total finite product 65^(-n); hence the normalized product of forms is 65^(-4n)*|S|^2/65^n. When |S|<=65^(n/4), this is at most H_K(x)^(-4-1/2).",
+    "The ordinary S-adic subspace theorem therefore places every such x in finitely many proper K-linear subspaces. For each subspace choose one nonzero homogeneous Gaussian-integer relation, clearing denominators. For any relation with coefficient maximum modulus H, group the terms as C*v+E0*conj(v)=0, C=a*u+d*conj(u), E0=c*u+b*conj(u) for u=U^n, v=V^n. The Gaussian numbers v,conj(v) are coprime. If C is nonzero then conj(v) divides C, giving 13^(n/2)<=2H*5^(n/2). If C=0, E0=0 too, and coprimality of u,conj(u) implies a nonzero coefficient has modulus at least 5^(n/2). In either case H>=0.5*(13/5)^(n/2). Every fixed relation permits only bounded n. A finite union yields the unconditional eventual bound |S|>65^(n/4), but the theorem does not give the needed effective height cap on the selected relations. This is a specialization of the known subspace-theorem growth argument, not a novelty claim.",
+    "Conditional calculation: the December 7 announced EffectiveSubspace statement, as transcribed by Michael Rubinstein, gives a small-height hyperplane once h(x)>2^E*(1+h(L)+log|D_K|+sum log Nv). Here d=2,r=4,R=5, auxiliary n=1, E=160^82*3^14*64. h(L)=log34<4, log|D_K|=log4<2, sum log Nv=2log5+2log13<10. Therefore n>=2^(E+5) satisfies the height condition. It would produce a relation y of projective height h(y)<=4^4*25*(1+h(L))<32000. Since Z[i] is a PID, take primitive Gaussian integer coefficients. Their finite-place max norms equal one, so h(y)=log H. With log2>1/2, H<2^64000. The elementary Gaussian lower bound then forces n<128002, a contradiction at n>=2^(E+5). At a zero S=-n, and n<65^(n/4) for all n>=4, so the conditional upper bound follows.",
+    "The conditional upper bound is astronomically larger than the current lower bound. It does not settle the original sequence. The cited announced statement was released with a proof placeholder; this calculation does not assume its validity as an established result. To finish by this route requires a verified effective theorem with a much smaller threshold, or a new problem-specific height cap."
+  ],
+  "limitations": "No unconditional effective upper bound and no new exclusion. The conditional calculation uses a publicly announced but unproved-in-the-release statement. No Lean formalization; finite controls check arithmetic identities, not the subspace theorem."
+}

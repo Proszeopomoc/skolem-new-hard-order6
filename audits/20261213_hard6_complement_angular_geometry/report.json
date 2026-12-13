@@ -1,0 +1,72 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_report_sha256": "3a010bf28bf3dba463d4662dd4b3499a0dea70e26e665b4a4a06dccd86b5138b",
+  "complement_bits": 37752,
+  "representative_bits": 37760,
+  "period_bits": 37760,
+  "complement_fraction": 0.005488114227627877,
+  "complement_small_factors": [
+    [
+      2,
+      2
+    ],
+    [
+      167,
+      1
+    ]
+  ],
+  "remaining_cofactor_bits": 37743,
+  "small_factor_search_limit": 10000,
+  "reflected_modular_checks": [
+    {
+      "p": 2,
+      "precision": 4096,
+      "reflected_numerator_zero": true
+    },
+    {
+      "p": 3,
+      "precision": 2048,
+      "reflected_numerator_zero": true
+    },
+    {
+      "p": 7,
+      "precision": 2048,
+      "reflected_numerator_zero": true
+    },
+    {
+      "p": 5,
+      "precision": 4096,
+      "reflected_unit_numerator_zero": true
+    },
+    {
+      "p": 13,
+      "precision": 4096,
+      "reflected_unit_numerator_zero": true
+    }
+  ],
+  "negative_numerator_nonzero_global": true,
+  "minimum_complement_proved": 2001,
+  "reflected_phase_turns": [
+    0.14946234878460396,
+    0.27468841743138034
+  ],
+  "period_phase_turns": [
+    0.38728703380429635,
+    0.18194742417632936
+  ],
+  "reflected_normalized_exponential_part": "[36.94302238577508366920278622317769132151973576877329240608761676854575291019 +/- 4.28e-75]",
+  "representative_normalized_exponential_part": "[-74.43838276063355603886136294833680999735953924313943300676672093377790933633 +/- 6.31e-75]",
+  "necessary_joint_phase_distance_from_reflection": "[0.0771141874325642392602574487053170566420960348884341739736430433229873491866 +/- 4.31e-77]",
+  "chord_controls": 32,
+  "lower_bound_increased": false,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "The CRT progression is n=r+jM=(j+1)M-d, d=M-r. The normalized negative representative -d is not itself a zero. For p=2,3,7, the rational extension F(-d) has denominator dividing 65^d and numerator N_d=68 Re(A^d)+8 Re(B^d)+2 Im(B^d)-d*65^d. This follows by A^(-d)=conj(A)^d/65^d and B analogously. Since -d and r agree modulo the full precisions and both are on the gate, the full analytic isometries imply the numerator vanishes modulo each prime power. At 5 and 13 the full recurrence is not analytic; only the split unit G_p is, and multiplying G_p(-d) by the unit (ab)^d gives the checked modular numerator. These are reflection identities for the known certificate, not a transfer of nonvanishing from negative to positive indices.",
+    "For any even D>=4, |68 Re(A^D)+8 Re(B^D)+2 Im(B^D)| <77*65^(D/2)<65^D. Thus N_D is strictly negative and |N_D|<(D+1)*65^D. If the complement D of a CRT representative is at most 2000, the same full-prime constraints imply Q=2^4096*3^2048*7^2048 divides N_D, yet 0<|N_D|<Q. This is impossible. The bound D>2000 is far weaker than the known explicit complement and is NOT an upper bound on the positive zero index.",
+    "For normalized real exponential part S(theta,psi)=68 cos(theta)+8 cos(psi)-2 sin(psi), the displacement under phase changes u,v is at most 136|sin(u/2)|+2 sqrt(68)|sin(v/2)|, by the chord identity. Starting from the reflected phase at -d and moving k periods M, the phase displacements in turns are k*da,k*db modulo integers. At a positive zero n=kM-d, |S_n|=n/65^(n/2)<2^-160 by the existing lower bound. The triangle inequality and |sin(pi*x)|<=pi*||x|| imply max(||k*da||,||k*db||)>=(|S(-d)|-2^-160)/(2*pi*(68+sqrt68)). This gives a necessary separation in phase from the negative representative for all k, not an upper bound on k. The normalized orbit phase at -d is evaluated from negative angles; the original negative linear term is not normalized and used as a bounded quantity.",
+    "The phase increments of one CRT period are multiplicatively independent up to roots of unity: at U,V the normalized A^M and B^M have valuation vectors (M/2,M/2),(M/2,-M/2). Thus their k-multiples are equidistributed on the two-torus. A fixed neighborhood around the reflected start is repeatedly entered and repeatedly left; its exclusion cannot rule out every k. Angular speed is useful for exact phase access at very large n and for certified transverse crossings, but no global lower bound on distance of an integer from a moving crossing follows from speed alone. The target remaining is a quantitative inhomogeneous separation theorem or another independent arithmetic obstruction.",
+    "Partial factorization checks all primes <=10000, not primality or factorization of the remaining cofactor. No candidate index is newly certified absent and the prior lower bound is unchanged."
+  ],
+  "elapsed_seconds": 11.386103500146419
+}

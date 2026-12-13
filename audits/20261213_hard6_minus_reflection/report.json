@@ -1,0 +1,469 @@
+{
+  "reverse_negative_integer_zeros_excluded": true,
+  "reverse_mod5": "j=0 mod4",
+  "reverse_mod13": "j=3 mod12",
+  "small_root_exhaustive_controls": 967,
+  "previous_semiprime_min_gap": 396,
+  "new_semiprime_min_gap": 1116,
+  "status_counts": {
+    "magnitude": 32,
+    "midpoint": 4,
+    "nonsquare": 56,
+    "not_excluded": 1
+  },
+  "records": [
+    {
+      "d": 12,
+      "status": "magnitude"
+    },
+    {
+      "d": 24,
+      "status": "magnitude"
+    },
+    {
+      "d": 36,
+      "status": "magnitude"
+    },
+    {
+      "d": 48,
+      "status": "magnitude"
+    },
+    {
+      "d": 60,
+      "status": "magnitude"
+    },
+    {
+      "d": 72,
+      "status": "magnitude"
+    },
+    {
+      "d": 84,
+      "status": "magnitude"
+    },
+    {
+      "d": 96,
+      "status": "magnitude"
+    },
+    {
+      "d": 108,
+      "status": "magnitude"
+    },
+    {
+      "d": 120,
+      "status": "magnitude"
+    },
+    {
+      "d": 132,
+      "status": "magnitude"
+    },
+    {
+      "d": 144,
+      "status": "magnitude"
+    },
+    {
+      "d": 156,
+      "status": "magnitude"
+    },
+    {
+      "d": 168,
+      "status": "magnitude"
+    },
+    {
+      "d": 180,
+      "status": "magnitude"
+    },
+    {
+      "d": 192,
+      "status": "magnitude"
+    },
+    {
+      "d": 204,
+      "status": "magnitude"
+    },
+    {
+      "d": 216,
+      "status": "magnitude"
+    },
+    {
+      "d": 228,
+      "status": "magnitude"
+    },
+    {
+      "d": 240,
+      "status": "magnitude"
+    },
+    {
+      "d": 252,
+      "status": "magnitude"
+    },
+    {
+      "d": 264,
+      "status": "magnitude"
+    },
+    {
+      "d": 276,
+      "status": "magnitude"
+    },
+    {
+      "d": 288,
+      "status": "magnitude"
+    },
+    {
+      "d": 300,
+      "status": "magnitude"
+    },
+    {
+      "d": 312,
+      "status": "magnitude"
+    },
+    {
+      "d": 324,
+      "status": "magnitude"
+    },
+    {
+      "d": 336,
+      "status": "magnitude"
+    },
+    {
+      "d": 348,
+      "status": "magnitude"
+    },
+    {
+      "d": 360,
+      "status": "magnitude"
+    },
+    {
+      "d": 372,
+      "status": "magnitude"
+    },
+    {
+      "d": 384,
+      "status": "magnitude"
+    },
+    {
+      "d": 396,
+      "status": "midpoint",
+      "root_classes": 32,
+      "modulus_bits": 9402,
+      "lower_bits": 9395,
+      "upper_bits": 4762
+    },
+    {
+      "d": 408,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 420,
+      "status": "midpoint",
+      "root_classes": 64,
+      "modulus_bits": 9402,
+      "lower_bits": 9394,
+      "upper_bits": 5052
+    },
+    {
+      "d": 432,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 444,
+      "status": "midpoint",
+      "root_classes": 32,
+      "modulus_bits": 9402,
+      "lower_bits": 9397,
+      "upper_bits": 5342
+    },
+    {
+      "d": 456,
+      "status": "nonsquare",
+      "prime": 13
+    },
+    {
+      "d": 468,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 480,
+      "status": "nonsquare",
+      "prime": 13
+    },
+    {
+      "d": 492,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 504,
+      "status": "nonsquare",
+      "prime": 13
+    },
+    {
+      "d": 516,
+      "status": "nonsquare",
+      "prime": 7
+    },
+    {
+      "d": 528,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 540,
+      "status": "nonsquare",
+      "prime": 7
+    },
+    {
+      "d": 552,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 564,
+      "status": "nonsquare",
+      "prime": 13
+    },
+    {
+      "d": 576,
+      "status": "nonsquare",
+      "prime": 2
+    },
+    {
+      "d": 588,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 600,
+      "status": "nonsquare",
+      "prime": 2
+    },
+    {
+      "d": 612,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 624,
+      "status": "nonsquare",
+      "prime": 13
+    },
+    {
+      "d": 636,
+      "status": "nonsquare",
+      "prime": 13
+    },
+    {
+      "d": 648,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 660,
+      "status": "nonsquare",
+      "prime": 13
+    },
+    {
+      "d": 672,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 684,
+      "status": "nonsquare",
+      "prime": 13
+    },
+    {
+      "d": 696,
+      "status": "nonsquare",
+      "prime": 2
+    },
+    {
+      "d": 708,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 720,
+      "status": "nonsquare",
+      "prime": 13
+    },
+    {
+      "d": 732,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 744,
+      "status": "nonsquare",
+      "prime": 13
+    },
+    {
+      "d": 756,
+      "status": "midpoint",
+      "root_classes": 32,
+      "modulus_bits": 9402,
+      "lower_bits": 9397,
+      "upper_bits": 9094
+    },
+    {
+      "d": 768,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 780,
+      "status": "nonsquare",
+      "prime": 13
+    },
+    {
+      "d": 792,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 804,
+      "status": "nonsquare",
+      "prime": 7
+    },
+    {
+      "d": 816,
+      "status": "nonsquare",
+      "prime": 13
+    },
+    {
+      "d": 828,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 840,
+      "status": "nonsquare",
+      "prime": 13
+    },
+    {
+      "d": 852,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 864,
+      "status": "nonsquare",
+      "prime": 2
+    },
+    {
+      "d": 876,
+      "status": "nonsquare",
+      "prime": 13
+    },
+    {
+      "d": 888,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 900,
+      "status": "nonsquare",
+      "prime": 13
+    },
+    {
+      "d": 912,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 924,
+      "status": "nonsquare",
+      "prime": 13
+    },
+    {
+      "d": 936,
+      "status": "nonsquare",
+      "prime": 13
+    },
+    {
+      "d": 948,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 960,
+      "status": "nonsquare",
+      "prime": 2
+    },
+    {
+      "d": 972,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 984,
+      "status": "nonsquare",
+      "prime": 2
+    },
+    {
+      "d": 996,
+      "status": "nonsquare",
+      "prime": 13
+    },
+    {
+      "d": 1008,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 1020,
+      "status": "nonsquare",
+      "prime": 7
+    },
+    {
+      "d": 1032,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 1044,
+      "status": "nonsquare",
+      "prime": 7
+    },
+    {
+      "d": 1056,
+      "status": "nonsquare",
+      "prime": 13
+    },
+    {
+      "d": 1068,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 1080,
+      "status": "nonsquare",
+      "prime": 13
+    },
+    {
+      "d": 1092,
+      "status": "nonsquare",
+      "prime": 5
+    },
+    {
+      "d": 1104,
+      "status": "nonsquare",
+      "prime": 13
+    },
+    {
+      "d": 1116,
+      "status": "not_excluded",
+      "root_classes": 32,
+      "modulus_bits": 9402,
+      "lower_bits": 9394,
+      "upper_bits": 13434
+    }
+  ],
+  "elapsed_seconds": 0.42859490029513836,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": "For j>0 reverse the Gaussian bases: F(-j)=S(-j)/65^j-j. A zero forces S(-j)=0 mod5 and mod13, impossible by the full finite cycles. This is the natural rational extension, not a second forward zero. For semiprime cofactor m=p*q with d=q-p, earlier proof gives p|Cplus,q|Cminus or vice versa, so p<=max(min(Cplus,Cminus-d),min(Cminus,Cplus-d)). Meanwhile p+d/2 satisfies the square congruence from the stored CRT certificate. Exact prime-power root extraction by Hensel and CRT gives a union of necessary residue classes, and their smallest p>=2 gives a lower bound. For every d before the first survivor, magnitude, nonsquare or incompatible lower/upper bounds exclude the entire gap class. All d are multiples of 12.",
+  "limitations": "No claim that first surviving gap is realizable. No upper bound on d or global index; arbitrary multifactor cofactors not covered. No implication from negative-index nonvanishing to positive-index nonvanishing. New proof not checked in Lean."
+}

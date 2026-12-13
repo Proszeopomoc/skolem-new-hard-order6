@@ -1,0 +1,30 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_report_sha256": "cad4259539261394e6e53c6b2cbd310edbbe38ad2d2725094f94780bbfdba49d",
+  "integer_chord": "Re(A^n)^2 >= 2*65^(n/2)-1 > n^2, even n>=4",
+  "sign_requirement": "At every zero n>=4 even, 68Re(A^n) and 8Re(B^n)-2Im(B^n) have strictly opposite signs",
+  "exact_filter": "(68Re(A^n)+n)^2 <=68*65^n and 68Re(A^n)*(8Re(B^n)-2Im(B^n))<0",
+  "band_rejected_asymptotic_fraction": 0.9226080302091242,
+  "signed_rejected_asymptotic_fraction": 0.9613040151045621,
+  "full_CRT_residue_bits": 34063,
+  "full_CRT_period_bits": 34065,
+  "fixed_tolerance_return": "For every epsilon in (0,1], limiting density of |S_n|/65^(n/2)<epsilon along the full CRT progression lies between 2epsilon/(68*pi) and 2epsilon/(pi*sqrt(4524))",
+  "gate_indices": 86,
+  "unsigned_band_survivors": 0,
+  "shifted_band_survivors": 0,
+  "signed_filter_survivors": 0,
+  "signed_filter_indices": [],
+  "original_zeros": 0,
+  "exact_checks": 516,
+  "elapsed_seconds": 0.05322279967367649,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "For every positive n, under the map Z[i] -> F5 with i=2, A=8+i maps to 0 and its conjugate maps to 1. Thus 2 Re(A^n) maps to 1 and Re(A^n)=3 mod5. For even n, R=65^(n/2) is integer and a^2+b^2=R^2 with a nonzero, hence |b|<=R-1 and a^2>=2R-1>n^2 for n>=4 by induction in steps of two. This is the exact lower bound from the larger circle, not an angular approximation.",
+    "Set X=68a, Y=8z-2w where B^n=z+iw. At a zero Y=-X-n; since |X|>n, X+n has the sign of X, so XY<0. Also Y^2<=68R^2 by Cauchy-Schwarz, hence (X+n)^2<=68R^2. The signed band is necessary globally, independent of finite controls.",
+    "On n=r+Mk, normalized phases (A^n/R, B^n/R) form a rotation on the two-dimensional torus. Its increments are multiplicatively independent: in Q(i), normalized A^M and B^M have valuation vectors (M/2,M/2) and (M/2,-M/2) at U and V. A root of unity has zero valuations, forcing both exponents zero. Weyl equidistribution follows from the geometric sum of each nontrivial Fourier character. This applies to every fixed CRT progression, including the latest 34062-bit lower-bound certificate. In the limit n/R->0, the band |68 cos(theta)|<=sqrt68 has measure 2 asin(1/sqrt68)/pi. For each admitted theta with nonzero cosine, exactly half the second phase circle has the opposite sign. Boundary curves have Haar measure zero; the n/R perturbation tends to zero, so the signed filter survival density is asin(1/sqrt68)/pi. It rejects about 96.13 percent of indices in any fixed progression, not 96 percent of a proof.",
+    "For epsilon in (0,1], condition on the second phase. The first projection 68 cos(theta) has density 1/(pi sqrt(68^2-x^2)). The interval centered at minus the second projection has length 2epsilon and is wholly in (-10,10) since sqrt68+1<10. Thus its measure lies between 2epsilon/(68pi) and 2epsilon/(pi sqrt(4524)); average over second phase. Equidistribution gives these positive limiting densities on the CRT progression. Fixed-thickness geometric filters cannot give a finite upper index. They say nothing about hitting the exponentially shrinking required window n/R.",
+    "The earlier exact 13-adic contact criterion can be intersected with these geometric conditions, but fixed CRT precision still leaves an infinite progression with the same phase density. The unresolved requirement is uniform arithmetic separation in the shrinking window or an effective digit-gap bound, not a bound on radial position."
+  ],
+  "limitations": "No global upper index bound. Percentages are asymptotic densities of necessary filters, not proof completeness. Finite tests cannot decide the shrinking-target problem. New exact chord and sign implications are derived mathematically, not Lean verified. Original recurrence unchanged."
+}

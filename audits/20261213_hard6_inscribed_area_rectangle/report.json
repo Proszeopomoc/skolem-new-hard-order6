@@ -1,0 +1,48 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_report_sha256": "d09bd110846221991e60de5381901faf66f36e2c65042014408dfed82a95364f",
+  "area_circle": "(q-1173*M)^2+k^2=68^2*17*M^2; M=p^n, p=5 or 13",
+  "gaussian_orientation_count": 16,
+  "distinct_q_count": 8,
+  "enumeration_counts": {
+    "q13": {
+      "8": 86
+    },
+    "q5": {
+      "8": 86
+    }
+  },
+  "joint_rectangle": "K+J=2346*R+4*x*d; J-K=4*y*e; R=65^n",
+  "D0": "1139^2*R-q13*q5",
+  "compatibility_polynomial": "F(t)=(D0+2346*t)^2-2278^2*t*(t+2346*R-K-J)",
+  "factorization": "F(t)=(t-(x+d)^2)*(68^3*t-68^2*(x+68*d)^2)",
+  "alternative_integer_branch_excluded": true,
+  "exact_zero_equivalence_on_gate": "u_n=0 iff F(n^2/4)=0",
+  "gate_indices": 86,
+  "area_circle_controls": 172,
+  "enumeration_controls": 4128,
+  "rectangle_controls": 430,
+  "polynomial_identity_controls": 430,
+  "sign_controls": 86,
+  "individual_square_filters": {
+    "first_negative": 0,
+    "first_nonsquare": 86,
+    "second_negative": 0,
+    "second_nonsquare": 0,
+    "both_square": 0
+  },
+  "joint_horizontal_square_exclusions": 86,
+  "joint_polynomial_exclusions": 86,
+  "synthetic_individual_area_pass_joint_fail": 86,
+  "elapsed_seconds": 0.7732834997586906,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "For even n set u=U^n, v=V^n, R=65^n. Define P=34uv=(x,y), Q=(4+i)u*conj(v)=(d,e). Both squared lengths are 1156R and 17R. Let s0=x+d; W=P+conj(Q), Wprime=P+Q. Their squared norms are K=13^n*q13 and J=5^n*q5, respectively. Specifically q13=|34u+(4-i)conj(u)|^2 and q5=|34v+(4+i)conj(v)|^2.",
+    "The area identity rewrites as (q-1173M)^2+k^2=68^2*17*M^2. For the actual triangle q-1173M and k are both divisible by 68, by direct expansion: the pair divided by 68 is the real and imaginary parts (up to area orientation) of (4+i)u^2 or (4-i)v^2. The corresponding q is coprime to p, because in either Gaussian prime over p exactly one summand in 34u+(4-i)conj(u) (or its V analogue) vanishes and the other is a unit. Thus any admissible area pair with these divisibility and primitivity conditions has Gaussian norm 17*p^(2n) after division by 68, and cannot contain both conjugate primes above p. Unique factorization forces it to be a unit times exactly one of the conjugate primes over 17 times the entire 2n-th power of one of the primes over p. There are exactly 16 complex possibilities, giving at most eight real q values for each triangle. These are necessary for the actual triangle, not a claim that every area-circle point passes all constraints.",
+    "Inscribing the reflected endpoints in the two circles yields K=s0^2+(y-e)^2 and J=s0^2+(y+e)^2. Thus K+J=2346R+4xd, J-K=4ye, and (x-d)^2=s0^2+2346R-K-J. Also (1139R-s0*(x-d))^2=(K-s0^2)*(J-s0^2). Expanding and cancelling gives 2278*s0*(x-d)=1139^2 R-q13*q5+2346*s0^2. Squaring yields F(s0^2)=0. These are necessary for any candidate horizontal projection s with the same K,J and side lengths. They are exact consequences of the rectangle and area identities.",
+    "Expanding F(t) and substituting K+J and D0 gives the displayed factorization; in particular D0=-68*s0*(x+68d). If t=s^2 for nonzero integer s, the second factor cannot vanish since that would imply (x+68d)^2=68s^2, which contradicts parity of the 17-adic valuation. Hence F(s^2)=0 iff s=+/-s0. On the gate n=4 mod48 the earlier Lean-certified residue S_n=2s0=44 mod48 excludes S_n=+n. With s=-n/2, this proves exact equivalence between the polynomial condition and original zero on the gate. The criterion uses both known squared lengths, which already encode the orbital phases; it is not an independent upper bound.",
+    "Finite tests compare exact integer factorization and square criteria on 86 gate indices. Synthetic target |s0|+1 preserves the original two individual area circles but fails the joint compatibility polynomial, showing that the joint condition is not simply the individual area conditions."
+  ],
+  "limitations": "The circles and rectangle reduce candidate geometry and eliminate an alternative algebraic branch for all nonzero integer projections, but the surviving branch is precisely the original recurrence up to sign. No effective upper bound for n. Finite exclusions do not extend the earlier lower index certificate. No Lean verification of new identities or novelty claim."
+}

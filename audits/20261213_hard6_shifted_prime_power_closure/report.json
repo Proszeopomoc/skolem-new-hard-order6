@@ -1,0 +1,43 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_sha256": "e34acca4d9b11c9a48b4c917ac6589aa3f2d089165ffd435833ab3576e7eafcd",
+  "factorization": [
+    2,
+    2,
+    5,
+    "38824136522367275753236370123977635146913071"
+  ],
+  "prime_bits": 145,
+  "flint_version": "0.8.0",
+  "primality_proved": true,
+  "prime_residue": 71,
+  "full_power_cycle_states": 12,
+  "offsets_excluded": [
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "all_19_families_excluded": true,
+  "theorem": "If u_n=0, m=n/4 is at distance at least 10 from every positive prime power p^a (a>=1).",
+  "proof": "The previous audit excludes every offset c=-9..9 other than -6. For c=-6, Frobenius forces p to divide K=20 times the displayed prime. FLINT fmpz.is_prime is a proven primality test, not is_probabprime. The only possible odd primes are 5 and the displayed prime; neither has a power satisfying all three index residues after subtracting 6. The explicit complete cycle proves incompatibility. Thus every offset in the range is excluded globally. This gives no upper index bound, since integers far from prime powers need not be bounded.",
+  "source": "https://flintlib.org/doc/fmpz/fmpz_is_prime.html",
+  "lower_bound_increased": false,
+  "upper_bound_found": false,
+  "lean_verified": false
+}

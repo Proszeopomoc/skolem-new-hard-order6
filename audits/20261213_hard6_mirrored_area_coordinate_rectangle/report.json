@@ -1,0 +1,40 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "input_hashes": {
+    "20261213_hard6_auxiliary_incircle_norm": "3a48f8c2d81ecbc2f77a0b154efa4b5dc08a779515a025fee85797601cacb295",
+    "20261213_hard6_inverse_minimum_readout": "fa53775d8345e276a8ff6864fa86ee047bec4f7ae79315526a74a74c2675215c",
+    "20261213_hard6_dependency_quartic_scale": "b335fa66ca4a6ef8f9026739279972a9f541bffeae2c69612a7470295d0ebfd9",
+    "20261213_hard6_shifted_prime_power_closure": "2553c97b11c790db3c9705b6620425d731a75c61b976b570e9152ce5b5754cb2"
+  },
+  "geometry": "f_T(x)=sqrt(T\u00b2+a\u00b2-x\u00b2)-T, g=f_t-f_z, D=g(0)=h_t-h_z, -a<=x<=a, 0<t<z",
+  "bounding_rectangle": "[-a,a] x [0,D] on gap graph",
+  "area_ratio": "rho=(A(t)-A(z))/(2aD), A(T)=(T\u00b2+a\u00b2) atan(a/T)-aT",
+  "strict_bounds": "2/3 < rho < (2/3)*(1+q\u00b2)/(1-q\u00b2)\u00b2, q=h_t/a",
+  "zero_ratio_bound": "0 < rho-2/3 < n\u00b2/(4704*65^n)",
+  "inscribed_rectangle": "[-x,x] x [0,g(x)] with 0<x<a; at x=a/sqrt(3), area/(2aD) between 2/(3sqrt(3)) and C*2/(3sqrt(3))",
+  "off_center_coordinate": "at x=a/2, 3/4 < g(x)/D < 3C/4",
+  "inverse": "Given a,D and either rho or g(a/2)/D, the heights h_t,h_z are uniquely determined on 0<h_z<h_t<a; t,z follow algebraically. Measurements not independently given by zero condition.",
+  "quartic": "(X-d)^4-2(Q+J)(X-d)^2+(Q-J)^2=0, d=z-t,Q=t\u00b2+a\u00b2-x\u00b2,J=z\u00b2+a\u00b2-x\u00b2",
+  "quartic_constant_ratio": "c0(a/2)/c0(0)=3/4 exactly; c0(x)=-4(a\u00b2-x\u00b2)d\u00b2; no irreducibility assumed",
+  "actual_controls": 38,
+  "actual_skipped": 48,
+  "synthetic_thin_controls": 18,
+  "inverse_monotonic_controls": 17,
+  "actual_ratio_range": [
+    0.6667069250596996,
+    0.722743062030132
+  ],
+  "lower_bound_increased": false,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "For 0<t<z and a>0, g is even, positive inside the interval and zero at endpoints. For 0<x<a, g'=-x/sqrt(t\u00b2+a\u00b2-x\u00b2)+x/sqrt(z\u00b2+a\u00b2-x\u00b2)<0, so g(0) is its maximum, not the minimum distance of the arcs (which share endpoints). D is the midpoint separation previously denoted D_min in the moving-center construction.",
+    "Parameterize each arc by its height h=f_T(0), with T=(a\u00b2-h\u00b2)/(2h) and R=(a\u00b2+h\u00b2)/(2h), 0<h<a. Set u=x/a, q=h/a, L=sqrt(T\u00b2+a\u00b2-x\u00b2), r=L/R, c=T/R. Direct differentiation gives partial_h f_T(x)=(1-u\u00b2)*R*(R+T)/(L*(L+T))=(1-u\u00b2)*(1+c)/(r*(r+c)). At any 0<|x|<a the multiplier is strictly between 1 and C(q)=(1+q\u00b2)/(1-q\u00b2)\u00b2, using T<L<R. It increases strictly with h: r=sqrt(1-4q\u00b2u\u00b2/(1+q\u00b2)\u00b2) decreases with q and c=(1-q\u00b2)/(1+q\u00b2) decreases; (1+c)/(r*(r+c)) decreases in both r and c for 0<r<1. Hence g(x)/D is the average of this derivative over h_z..h_t and lies strictly between (1-u\u00b2) and C(q_t)*(1-u\u00b2).",
+    "Integrating over x in [-a,a] and dividing by 2a gives the stated strict rho bounds. At a hypothetical zero a=n/2, t>28R0, R0=65^(n/2). Then q_t=h_t/a<a/(2t)<n/(112R0), and q_t\u00b2<1/10. Since C-1=(3q\u00b2-q\u2074)/(1-q\u00b2)\u00b2<4q\u00b2, rho-2/3<(8/3)q_t\u00b2<n\u00b2/(4704*65^n). The mirrored region between the two symmetric figures has area 2*(A(t)-A(z)); the bounding rectangle of the single gap has area 2aD. Ratio of the mirrored area to that single rectangle is 2rho, and ratio to the two bounding rectangles is rho.",
+    "The rectangle [-x,x] x [0,g(x)] lies under the gap graph by evenness and monotonicity. The area ratio is (x/a)*(g(x)/D), bounded using the derivative. The limiting parabola (x/a)*(1-(x/a)\u00b2) has maximum 2/(3sqrt3) at x=a/sqrt3. Thus the supremum of all such rectangle ratios lies between 2/(3sqrt3) and C*2/(3sqrt3), even though the exact optimizing x may differ. The off-center coordinate x=a/2 yields the stated 3/4 bounds. These rectangles are in the gap graph (lower arc subtracted at each x), not necessarily Euclidean rectangles inside the untransformed thin crescent.",
+    "For fixed a,D>0 and h_z in (0,a-D), the derivative at each interior noncentral x is strictly increasing with h. Its interval average over [h_z,h_z+D] increases strictly as h_z increases. Therefore either the off-center gap ratio or its integrated area ratio determines h_z uniquely, and h_t=h_z+D. The two centers follow by the rational inverse formula. This is an injective readout given exact measurements, not a way to compute those measurements from the index independently.",
+    "At x=a/2 on the gate, a is even, so x and both centers t,z are integers, including in the conditional zero case a=n/2. For any such integer x, let Q=t\u00b2+a\u00b2-x\u00b2,J=z\u00b2+a\u00b2-x\u00b2,d=z-t. Then g=d+sqrt(Q)-sqrt(J), a root of the displayed monic quartic by double squaring. Its constant coefficient is -4(a\u00b2-x\u00b2)d\u00b2, so its values at x=0 and x=a/2 have ratio 3/4 exactly. This is a polynomial constant coefficient, not necessarily a field norm unless irreducibility is separately established. The small gap is an algebraic integer but need not be a rational integer. Thus neither the small rectangle height nor the area ratio is forced to lie on the rational integer lattice, and no contradiction follows.",
+    "Actual samples check exact Gaussian input and interval arithmetic on thin cases; synthetic near-zero scale cases check conditional geometric estimates, not actual zeros. No candidate exclusion or upper bound. No Lean formalization."
+  ],
+  "elapsed_seconds": 0.1143975998274982
+}

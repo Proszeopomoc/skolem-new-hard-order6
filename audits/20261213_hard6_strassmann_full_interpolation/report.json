@@ -1,0 +1,493 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_report_sha256": "cad4259539261394e6e53c6b2cbd310edbbe38ad2d2725094f94780bbfdba49d",
+  "records": [
+    {
+      "p": 2,
+      "base_difference_valuations": [
+        7,
+        6
+      ],
+      "linear_valuation": 4,
+      "tail_lower_bound": "6*j-v_2(j!)",
+      "zero_root_classes": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "one_root_classes": [
+        4,
+        20,
+        36
+      ],
+      "root_residues": [
+        {
+          "residue_class": 4,
+          "root_t_mod_p8": 75
+        },
+        {
+          "residue_class": 20,
+          "root_t_mod_p8": 160
+        },
+        {
+          "residue_class": 36,
+          "root_t_mod_p8": 245
+        }
+      ]
+    },
+    {
+      "p": 3,
+      "base_difference_valuations": [
+        2,
+        2
+      ],
+      "linear_valuation": 1,
+      "tail_lower_bound": "2*j-v_3(j!)",
+      "zero_root_classes": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        23,
+        24,
+        25,
+        27,
+        29,
+        30,
+        34,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        47
+      ],
+      "one_root_classes": [
+        2,
+        4,
+        7,
+        8,
+        9,
+        11,
+        21,
+        22,
+        26,
+        28,
+        31,
+        32,
+        33,
+        35,
+        45,
+        46
+      ],
+      "root_residues": [
+        {
+          "residue_class": 2,
+          "root_t_mod_p8": 2747
+        },
+        {
+          "residue_class": 4,
+          "root_t_mod_p8": 2411
+        },
+        {
+          "residue_class": 7,
+          "root_t_mod_p8": 1807
+        },
+        {
+          "residue_class": 8,
+          "root_t_mod_p8": 6226
+        },
+        {
+          "residue_class": 9,
+          "root_t_mod_p8": 3362
+        },
+        {
+          "residue_class": 11,
+          "root_t_mod_p8": 4881
+        },
+        {
+          "residue_class": 21,
+          "root_t_mod_p8": 5247
+        },
+        {
+          "residue_class": 22,
+          "root_t_mod_p8": 1701
+        },
+        {
+          "residue_class": 26,
+          "root_t_mod_p8": 6027
+        },
+        {
+          "residue_class": 28,
+          "root_t_mod_p8": 5691
+        },
+        {
+          "residue_class": 31,
+          "root_t_mod_p8": 5087
+        },
+        {
+          "residue_class": 32,
+          "root_t_mod_p8": 2945
+        },
+        {
+          "residue_class": 33,
+          "root_t_mod_p8": 81
+        },
+        {
+          "residue_class": 35,
+          "root_t_mod_p8": 1600
+        },
+        {
+          "residue_class": 45,
+          "root_t_mod_p8": 1966
+        },
+        {
+          "residue_class": 46,
+          "root_t_mod_p8": 4981
+        }
+      ]
+    },
+    {
+      "p": 7,
+      "base_difference_valuations": [
+        1,
+        1
+      ],
+      "linear_valuation": 0,
+      "tail_lower_bound": "1*j-v_7(j!)",
+      "zero_root_classes": [],
+      "one_root_classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "root_residues": [
+        {
+          "residue_class": 0,
+          "root_t_mod_p8": 1460920
+        },
+        {
+          "residue_class": 1,
+          "root_t_mod_p8": 157495
+        },
+        {
+          "residue_class": 2,
+          "root_t_mod_p8": 4178353
+        },
+        {
+          "residue_class": 3,
+          "root_t_mod_p8": 2647693
+        },
+        {
+          "residue_class": 4,
+          "root_t_mod_p8": 1004103
+        },
+        {
+          "residue_class": 5,
+          "root_t_mod_p8": 5270066
+        },
+        {
+          "residue_class": 6,
+          "root_t_mod_p8": 2773995
+        },
+        {
+          "residue_class": 7,
+          "root_t_mod_p8": 3847579
+        },
+        {
+          "residue_class": 8,
+          "root_t_mod_p8": 1654400
+        },
+        {
+          "residue_class": 9,
+          "root_t_mod_p8": 4265895
+        },
+        {
+          "residue_class": 10,
+          "root_t_mod_p8": 3657528
+        },
+        {
+          "residue_class": 11,
+          "root_t_mod_p8": 3178108
+        },
+        {
+          "residue_class": 12,
+          "root_t_mod_p8": 3383717
+        },
+        {
+          "residue_class": 13,
+          "root_t_mod_p8": 2113969
+        },
+        {
+          "residue_class": 14,
+          "root_t_mod_p8": 1806170
+        },
+        {
+          "residue_class": 15,
+          "root_t_mod_p8": 4992907
+        },
+        {
+          "residue_class": 16,
+          "root_t_mod_p8": 4461476
+        },
+        {
+          "residue_class": 17,
+          "root_t_mod_p8": 4265072
+        },
+        {
+          "residue_class": 18,
+          "root_t_mod_p8": 2494329
+        },
+        {
+          "residue_class": 19,
+          "root_t_mod_p8": 1014240
+        },
+        {
+          "residue_class": 20,
+          "root_t_mod_p8": 4579216
+        },
+        {
+          "residue_class": 21,
+          "root_t_mod_p8": 4123409
+        },
+        {
+          "residue_class": 22,
+          "root_t_mod_p8": 2467988
+        },
+        {
+          "residue_class": 23,
+          "root_t_mod_p8": 5265630
+        },
+        {
+          "residue_class": 24,
+          "root_t_mod_p8": 4343320
+        },
+        {
+          "residue_class": 25,
+          "root_t_mod_p8": 3039895
+        },
+        {
+          "residue_class": 26,
+          "root_t_mod_p8": 1295952
+        },
+        {
+          "residue_class": 27,
+          "root_t_mod_p8": 5530093
+        },
+        {
+          "residue_class": 28,
+          "root_t_mod_p8": 3886503
+        },
+        {
+          "residue_class": 29,
+          "root_t_mod_p8": 2387665
+        },
+        {
+          "residue_class": 30,
+          "root_t_mod_p8": 5656395
+        },
+        {
+          "residue_class": 31,
+          "root_t_mod_p8": 965178
+        },
+        {
+          "residue_class": 32,
+          "root_t_mod_p8": 4536800
+        },
+        {
+          "residue_class": 33,
+          "root_t_mod_p8": 1383494
+        },
+        {
+          "residue_class": 34,
+          "root_t_mod_p8": 775127
+        },
+        {
+          "residue_class": 35,
+          "root_t_mod_p8": 295707
+        },
+        {
+          "residue_class": 36,
+          "root_t_mod_p8": 501316
+        },
+        {
+          "residue_class": 37,
+          "root_t_mod_p8": 4996369
+        },
+        {
+          "residue_class": 38,
+          "root_t_mod_p8": 4688570
+        },
+        {
+          "residue_class": 39,
+          "root_t_mod_p8": 2110506
+        },
+        {
+          "residue_class": 40,
+          "root_t_mod_p8": 1579075
+        },
+        {
+          "residue_class": 41,
+          "root_t_mod_p8": 1382671
+        },
+        {
+          "residue_class": 42,
+          "root_t_mod_p8": 5376729
+        },
+        {
+          "residue_class": 43,
+          "root_t_mod_p8": 3896640
+        },
+        {
+          "residue_class": 44,
+          "root_t_mod_p8": 1696815
+        },
+        {
+          "residue_class": 45,
+          "root_t_mod_p8": 1241008
+        },
+        {
+          "residue_class": 46,
+          "root_t_mod_p8": 5350388
+        },
+        {
+          "residue_class": 47,
+          "root_t_mod_p8": 2383229
+        }
+      ]
+    }
+  ],
+  "common_admissible_classes_mod48": [
+    4
+  ],
+  "strassmann_max_original_zeros": 1,
+  "full_sequence_continuous_at_split_primes": false,
+  "split_prime_discontinuity_controls": [
+    {
+      "p": 5,
+      "modulus_exponent": 6,
+      "difference_residue": 6250,
+      "nonzero_part_valuation": 5
+    },
+    {
+      "p": 13,
+      "modulus_exponent": 5,
+      "difference_residue": 199927,
+      "nonzero_part_valuation": 4
+    }
+  ],
+  "exact_checks": 5152,
+  "elapsed_seconds": 0.30495359981432557,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "For p=2,3,7 all four Gaussian roots are p-adic units. On a residue class a0 mod48 define H(t)=F(a0+48t) by Gaussian exponentials with logarithms of A^48 and B^48 and their conjugates. The logs converge (for p=2 the bases are 1 mod4). The real and imaginary projections are coefficientwise operations in Z_p[i], so the result is in Q_p[[t]]. Exact Gaussian integer valuations of the base differences are (7,6),(2,2),(1,1), respectively. Logarithms have the same componentwise valuations since their first term dominates. Write s for the minimum of these two valuations, e=v_p(48). The linear coefficient has valuation e since all exponential contributions are divisible by p^s, s>e. For j>=2 the coefficient has valuation >=sj-v_p(j!), strictly greater than e by Legendre's inequality v_p(j!) <=(j-1)/(p-1); the bound grows to infinity. These are analytic bounds for all j, not inferred from the finite checks.",
+    "If the constant F(a0) has valuation <e, it is the unique coefficient of minimum valuation and Strassmann gives zero roots in Z_p. Otherwise divide H by p^e; its linear coefficient is a unit and all higher coefficients vanish mod p. Strassmann bounds the root count by one, and Hensel supplies exactly one simple root in Z_p. The exact enumeration at p=2 and p=3 leaves only a0=4 in their intersection; p=7 has a single local root on every class. Thus the original nonnegative sequence has at most one zero globally. This recovers the earlier isometry result independently via Strassmann, not a new exclusion of that last root.",
+    "At p=5 or 13 the full sequence is not continuously interpolable on the gate. Write F(n)=G_p(n)+E_p(n) as in the split-prime audit, with G analytic and E the two nonunit terms. Along n_j=4+48*p^j, the n_j approach 4 p-adically while their ordinary size tends to infinity. E_p(n_j) tends to zero, but E_p(4) is nonzero (valuation 5 or 4 respectively), so F(n_j) tends to G_p(4), different from F(4). The same argument applies to the restriction on the gate parameter t. Therefore applying Strassmann to G_p only counts roots of the unit part, not the full original sequence. In fact G_p has one simple root by the previous coefficient estimates. That root's irrationality cannot exclude a finite contact with it.",
+    "The remaining p=7 full interpolation root in n coordinates gamma_7=4+48*t_7 is an exact root of the full analytic extension. The original problem is equivalent to whether gamma_7 is a nonnegative rational integer congruent to 4 modulo 48. Proving gamma_7 is irrational (or proving it is not such an integer) would finish the problem without a numerical index upper bound. Strassmann and the Newton polygon alone do not decide this: even the power series t-m has identical linear-dominance coefficient bounds for arbitrarily large integer roots m. The current lower-bound certificate excludes all small integer possibilities but not the remaining infinite tail."
+  ],
+  "source": "Strassmann theorem: Keith Conrad, Infinite series in p-adic fields, https://kconrad.math.uconn.edu/blurbs/gradnumthy/infseriespadic.pdf",
+  "limitations": "Root count <=1 was already available from the p=7 isometry. New audit provides independent Strassmann and Hensel proof and explicit split-prime discontinuity. No global exclusion of the single root; no index upper bound or Lean verification."
+}

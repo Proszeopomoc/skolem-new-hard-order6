@@ -1,0 +1,27 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+'Orbital.step_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.at_most_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.global_iff_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.zero_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.split_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.new_initial' does not depend on any axioms
+'Orbital.split_gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.gate_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.new_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.recurrence_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.crt_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.rectangle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.global_iff_remaining_crt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.recurrence_global_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.cancel_int_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.gaussian_cancel_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.U_relation_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.split_relation_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.split_contact5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.n_sq_lt_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.no_small_relation_on_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.rectangle_no_small_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.both_split_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.global_of_rectangle_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+LEAN_EXIT=0
+SECONDS=6.0857525

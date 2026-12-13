@@ -1,0 +1,43 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_sha256": "3f70397dfb03050d4277d468e95af586db8a07a2d59def3a69c8a1eda3584be0",
+  "angular_frequencies": [
+    0.3141455689350376,
+    0.21372774488524424
+  ],
+  "periods": [
+    20.000871979444952,
+    29.398079835414844
+  ],
+  "weighted_linear_speeds": [
+    10.680949343791278,
+    0.8812220672869266
+  ],
+  "common_mu_required_radius_ratio_B_over_A": 1.292746458278384,
+  "frequency_ratio_transcendental": true,
+  "algebraic_radius_ratio_common_mu_impossible": true,
+  "normal_projection": "(N_x,N_z)=sin(theta)*(sin(phi),-cos(phi))",
+  "normal_projected_angular_velocity": "-beta where sin(theta)!=0",
+  "at_zero_normal_angular_speed_bounds": "0.208 < |unit_normal_derivative| < 0.54 per gate step",
+  "actual_controls": 86,
+  "synthetic_near_crossing_controls": 512,
+  "observed_synthetic_range": [
+    0.21374522122377446,
+    0.37995655860554767
+  ],
+  "lower_bound_increased": false,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "For the normalized circular interpolation, use alpha=2*pi-48 atan(1/8), beta=8*pi-48 atan(4/7), both positive, with theta'=-alpha and phi'=-beta. The exponentials exp(-i alpha)=A^48/65^24 and exp(-i beta)=B^48/65^24 are algebraic, not roots of unity. Their Gaussian prime valuations at U,V are (24,24),(24,-24), respectively. The determinant is nonzero, proving no rational ratio alpha/beta. If the ratio were algebraic irrational, Gelfond-Schneider applied to exp(-i beta) and exponent alpha/beta, choosing logarithm -i beta, would make exp(-i alpha) transcendental, contradiction. Thus alpha/beta is transcendental.",
+    "Kepler's third law for circular orbits of the same gravitational parameter mu is omega^2 r^3=mu; v=omega*r and T=2*pi/omega. To preserve both frequencies in a common-mu circular model one needs rB/rA=(alpha/beta)^(2/3), which is transcendental (otherwise its cube would force the frequency ratio algebraic). This holds for any shared rescaling of time. Consequently no two positive algebraic radii with the given frequencies satisfy that common-mu law. This is an obstruction to the auxiliary physical model, not to the recurrence. Different effective mu or independent physical laws are possible. Changing radii and compensating projection weights also preserves the original recurrence, but adds no independent arithmetic constraint.",
+    "For the orthogonal planes let X=(cos theta,sin theta,0), Y=(cos phi,0,sin phi), where phi includes the fixed phase of 4+i. N=X cross Y=(sin theta sin phi,-cos theta sin phi,-sin theta cos phi). Its xz projection has squared length sin^2 theta and determinant with its derivative equals -beta sin^2 theta. Hence that projection rotates at exactly -beta whenever nonzero: one part of the spatial normal motion reproduces the second orbital phase, not a third independent frequency.",
+    "At a hypothetical zero previous estimates give |cos theta|<5/34 and |sin theta|>.98. Since |N|<=1 and |N|>=|sin theta|, its unit normal has xz projected length >.98. The norm of its derivative is at least that projected length times beta, since the planar angular rate of that projection is -beta. The derivative of N is X' cross Y+X cross Y', hence norm <=alpha+beta. Normalization gives upper bound (alpha+beta)/|N|. The exact rational inequalities certify .208<|unit_normal_derivative|<.54. This is angular speed per chosen dimensionless gate parameter, not physical seconds.",
+    "The speed and third-law incompatibility do not supply a small second Gaussian observation. Actual samples verify phase interpolation and normal identities; synthetic near-crossings verify the bounds, not actual zeros. No candidate exclusion, no effective upper bound and no new lower bound."
+  ],
+  "sources": [
+    "https://science.nasa.gov/solar-system/orbits-and-keplers-laws/",
+    "https://encyclopediaofmath.org/wiki/Gel%27fond-Schneider_method"
+  ],
+  "elapsed_seconds": 0.04682349972426891
+}

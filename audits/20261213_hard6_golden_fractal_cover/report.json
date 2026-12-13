@@ -1,0 +1,1042 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_report_sha256": "cad4259539261394e6e53c6b2cbd310edbbe38ad2d2725094f94780bbfdba49d",
+  "continued_fractions": {
+    "omega_ratio": {
+      "value": 1.4698399082613733,
+      "coefficients": [
+        1,
+        2,
+        7,
+        1,
+        3,
+        1,
+        2,
+        1,
+        6,
+        1,
+        1,
+        1,
+        78,
+        1,
+        1,
+        1,
+        1,
+        4,
+        1,
+        1,
+        2,
+        4,
+        1,
+        1
+      ],
+      "convergents": [
+        {
+          "j": 0,
+          "a": 1,
+          "numerator": "1",
+          "denominator": "1",
+          "scaled_error": 0.46983990826137345
+        },
+        {
+          "j": 1,
+          "a": 2,
+          "numerator": "3",
+          "denominator": "2",
+          "scaled_error": 0.12064036695450622
+        },
+        {
+          "j": 2,
+          "a": 7,
+          "numerator": "22",
+          "denominator": "15",
+          "scaled_error": 0.7139793588090247
+        },
+        {
+          "j": 3,
+          "a": 1,
+          "numerator": "25",
+          "denominator": "17",
+          "scaled_error": 0.21626651246307488
+        },
+        {
+          "j": 4,
+          "a": 3,
+          "numerator": "97",
+          "denominator": "66",
+          "scaled_error": 0.622640386542719
+        },
+        {
+          "j": 5,
+          "a": 1,
+          "numerator": "122",
+          "denominator": "83",
+          "scaled_error": 0.27287198739834906
+        },
+        {
+          "j": 6,
+          "a": 2,
+          "numerator": "341",
+          "denominator": "232",
+          "scaled_error": 0.6632222601642127
+        },
+        {
+          "j": 7,
+          "a": 1,
+          "numerator": "463",
+          "denominator": "315",
+          "scaled_error": 0.1351027652200876
+        },
+        {
+          "j": 8,
+          "a": 6,
+          "numerator": "3119",
+          "denominator": "2122",
+          "scaled_error": 0.6054716062959044
+        },
+        {
+          "j": 9,
+          "a": 1,
+          "numerator": "3582",
+          "denominator": "2437",
+          "scaled_error": 0.3498728592227601
+        },
+        {
+          "j": 10,
+          "a": 1,
+          "numerator": "6701",
+          "denominator": "4559",
+          "scaled_error": 0.6463002593663761
+        },
+        {
+          "j": 11,
+          "a": 1,
+          "numerator": "10283",
+          "denominator": "6996",
+          "scaled_error": 0.012616806008672354
+        },
+        {
+          "j": 12,
+          "a": 78,
+          "numerator": "808775",
+          "denominator": "550247",
+          "scaled_error": 0.6030448838799563
+        },
+        {
+          "j": 13,
+          "a": 1,
+          "numerator": "819058",
+          "denominator": "557243",
+          "scaled_error": 0.3942373469011395
+        },
+        {
+          "j": 14,
+          "a": 1,
+          "numerator": "1627833",
+          "denominator": "1107490",
+          "scaled_error": 0.4302318799663058
+        },
+        {
+          "j": 15,
+          "a": 1,
+          "numerator": "2446891",
+          "denominator": "1664733",
+          "scaled_error": 0.5310558177496236
+        },
+        {
+          "j": 16,
+          "a": 1,
+          "numerator": "4074724",
+          "denominator": "2772223",
+          "scaled_error": 0.19258947133450396
+        },
+        {
+          "j": 17,
+          "a": 4,
+          "numerator": "18745787",
+          "denominator": "12753625",
+          "scaled_error": 0.5244171819232623
+        },
+        {
+          "j": 18,
+          "a": 1,
+          "numerator": "22820511",
+          "denominator": "15525848",
+          "scaled_error": 0.4401898337058478
+        },
+        {
+          "j": 19,
+          "a": 1,
+          "numerator": "41566298",
+          "denominator": "28279473",
+          "scaled_error": 0.3610441677693329
+        },
+        {
+          "j": 20,
+          "a": 2,
+          "numerator": "105953107",
+          "denominator": "72084794",
+          "scaled_error": 0.2031388583480704
+        },
+        {
+          "j": 21,
+          "a": 4,
+          "numerator": "465378726",
+          "denominator": "316618649",
+          "scaled_error": 0.47327772707042476
+        },
+        {
+          "j": 22,
+          "a": 1,
+          "numerator": "571331833",
+          "denominator": "388703443",
+          "scaled_error": 0.5143581748446543
+        },
+        {
+          "j": 23,
+          "a": 1,
+          "numerator": "1036710559",
+          "denominator": "705322092",
+          "scaled_error": 0.12097796279961139
+        }
+      ],
+      "max_partial_quotient": 78
+    },
+    "omega1_turns": {
+      "value": 0.049997820146426994,
+      "coefficients": [
+        0,
+        20,
+        1146,
+        1,
+        4,
+        2,
+        3,
+        2,
+        1,
+        1,
+        1,
+        48,
+        2,
+        5,
+        10,
+        2,
+        7,
+        1,
+        7,
+        6,
+        1,
+        10,
+        2,
+        1
+      ],
+      "convergents": [
+        {
+          "j": 0,
+          "a": 0,
+          "numerator": "0",
+          "denominator": "1",
+          "scaled_error": 0.049997820146426994
+        },
+        {
+          "j": 1,
+          "a": 20,
+          "numerator": "1",
+          "denominator": "20",
+          "scaled_error": 0.0008719414292033042
+        },
+        {
+          "j": 2,
+          "a": 1146,
+          "numerator": "1146",
+          "denominator": "22921",
+          "scaled_error": 0.815443296793101
+        },
+        {
+          "j": 3,
+          "a": 1,
+          "numerator": "1147",
+          "denominator": "22941",
+          "scaled_error": 0.18400559451299575
+        },
+        {
+          "j": 4,
+          "a": 4,
+          "numerator": "5734",
+          "denominator": "114685",
+          "scaled_error": 0.4005923594224038
+        },
+        {
+          "j": 5,
+          "a": 2,
+          "numerator": "12615",
+          "denominator": "252311",
+          "scaled_error": 0.2611063816126953
+        },
+        {
+          "j": 6,
+          "a": 3,
+          "numerator": "43579",
+          "denominator": "871618",
+          "scaled_error": 0.33853790079301965
+        },
+        {
+          "j": 7,
+          "a": 2,
+          "numerator": "99773",
+          "denominator": "1995547",
+          "scaled_error": 0.5149627072030444
+        },
+        {
+          "j": 8,
+          "a": 1,
+          "numerator": "143352",
+          "denominator": "2867165",
+          "scaled_error": 0.37372283238084003
+        },
+        {
+          "j": 9,
+          "a": 1,
+          "numerator": "243125",
+          "denominator": "4862712",
+          "scaled_error": 0.6210176504374283
+        },
+        {
+          "j": 10,
+          "a": 1,
+          "numerator": "386477",
+          "denominator": "7729877",
+          "scaled_error": 0.020373071089867797
+        },
+        {
+          "j": 11,
+          "a": 48,
+          "numerator": "18794021",
+          "denominator": "375896808",
+          "scaled_error": 0.4510976223452511
+        },
+        {
+          "j": 12,
+          "a": 2,
+          "numerator": "37974519",
+          "denominator": "759523493",
+          "scaled_error": 0.1788774075066793
+        },
+        {
+          "j": 13,
+          "a": 5,
+          "numerator": "208666616",
+          "denominator": "4173514273",
+          "scaled_error": 0.09387781708875054
+        },
+        {
+          "j": 14,
+          "a": 10,
+          "numerator": "2124640679",
+          "denominator": "42494666223",
+          "scaled_error": 0.4494056844785925
+        },
+        {
+          "j": 15,
+          "a": 2,
+          "numerator": "4457947974",
+          "denominator": "89162846719",
+          "scaled_error": 0.11970576555500846
+        },
+        {
+          "j": 16,
+          "a": 7,
+          "numerator": "33330276497",
+          "denominator": "666634593256",
+          "scaled_error": 0.7851049353515701
+        },
+        {
+          "j": 17,
+          "a": 1,
+          "numerator": "37788224471",
+          "denominator": "755797439975",
+          "scaled_error": 0.12458415324950081
+        },
+        {
+          "j": 18,
+          "a": 7,
+          "numerator": "297847847794",
+          "denominator": "5957216673081",
+          "scaled_error": 0.1420672597255746
+        },
+        {
+          "j": 19,
+          "a": 6,
+          "numerator": "1824875311235",
+          "denominator": "36499097478461",
+          "scaled_error": 0.7938723901444171
+        },
+        {
+          "j": 20,
+          "a": 1,
+          "numerator": "2122723159029",
+          "denominator": "42456314151542",
+          "scaled_error": 0.08905038845211892
+        },
+        {
+          "j": 21,
+          "a": 10,
+          "numerator": "23052106901525",
+          "denominator": "461062238993881",
+          "scaled_error": 0.3577261591112531
+        },
+        {
+          "j": 22,
+          "a": 2,
+          "numerator": "48226936962079",
+          "denominator": "964580792139304",
+          "scaled_error": 0.5263827672561179
+        },
+        {
+          "j": 23,
+          "a": 1,
+          "numerator": "71279043863604",
+          "denominator": "1425643031133185",
+          "scaled_error": 0.328129520675642
+        }
+      ],
+      "max_partial_quotient": 1146
+    },
+    "omega2_turns": {
+      "value": 0.03401582707437017,
+      "coefficients": [
+        0,
+        29,
+        2,
+        1,
+        1,
+        20,
+        4,
+        3,
+        7,
+        3,
+        2,
+        2,
+        85,
+        3,
+        4,
+        5,
+        2,
+        21,
+        1,
+        1,
+        3,
+        1,
+        2,
+        2
+      ],
+      "convergents": [
+        {
+          "j": 0,
+          "a": 0,
+          "numerator": "0",
+          "denominator": "1",
+          "scaled_error": 0.03401582707437017
+        },
+        {
+          "j": 1,
+          "a": 29,
+          "numerator": "1",
+          "denominator": "29",
+          "scaled_error": 0.3926894304546881
+        },
+        {
+          "j": 2,
+          "a": 2,
+          "numerator": "2",
+          "denominator": "59",
+          "scaled_error": 0.40909404588255716
+        },
+        {
+          "j": 3,
+          "a": 1,
+          "numerator": "3",
+          "denominator": "88",
+          "scaled_error": 0.5814351360774137
+        },
+        {
+          "j": 4,
+          "a": 1,
+          "numerator": "5",
+          "denominator": "147",
+          "scaled_error": 0.048007250064975
+        },
+        {
+          "j": 5,
+          "a": 20,
+          "numerator": "103",
+          "denominator": "3028",
+          "scaled_error": 0.22897374798733233
+        },
+        {
+          "j": 6,
+          "a": 4,
+          "numerator": "417",
+          "denominator": "12259",
+          "scaled_error": 0.29549956508367375
+        },
+        {
+          "j": 7,
+          "a": 3,
+          "numerator": "1354",
+          "denominator": "39805",
+          "scaled_error": 0.13154340181823232
+        },
+        {
+          "j": 8,
+          "a": 7,
+          "numerator": "9895",
+          "denominator": "290894",
+          "scaled_error": 0.2827012171420066
+        },
+        {
+          "j": 9,
+          "a": 3,
+          "numerator": "31039",
+          "denominator": "912487",
+          "scaled_error": 0.355128891983766
+        },
+        {
+          "j": 10,
+          "a": 2,
+          "numerator": "71973",
+          "denominator": "2115868",
+          "scaled_error": 0.4093359586152929
+        },
+        {
+          "j": 11,
+          "a": 2,
+          "numerator": "174985",
+          "denominator": "5144223",
+          "scaled_error": 0.011665883984372115
+        },
+        {
+          "j": 12,
+          "a": 85,
+          "numerator": "14945698",
+          "denominator": "439374823",
+          "scaled_error": 0.30761497610080396
+        },
+        {
+          "j": 13,
+          "a": 3,
+          "numerator": "45012079",
+          "denominator": "1323268692",
+          "scaled_error": 0.22152166741606658
+        },
+        {
+          "j": 14,
+          "a": 4,
+          "numerator": "194994014",
+          "denominator": "5732449591",
+          "scaled_error": 0.174840299411127
+        },
+        {
+          "j": 15,
+          "a": 5,
+          "numerator": "1019982149",
+          "denominator": "29985516647",
+          "scaled_error": 0.44691587632131885
+        },
+        {
+          "j": 16,
+          "a": 2,
+          "numerator": "2234958312",
+          "denominator": "65703482885",
+          "scaled_error": 0.04542210467502064
+        },
+        {
+          "j": 17,
+          "a": 21,
+          "numerator": "47954106701",
+          "denominator": "1409758657232",
+          "scaled_error": 0.5451255648617248
+        },
+        {
+          "j": 18,
+          "a": 1,
+          "numerator": "50189065013",
+          "denominator": "1475462140117",
+          "scaled_error": 0.4494840861534719
+        },
+        {
+          "j": 19,
+          "a": 1,
+          "numerator": "98143171714",
+          "denominator": "2885220797349",
+          "scaled_error": 0.2367050620915265
+        },
+        {
+          "j": 20,
+          "a": 3,
+          "numerator": "344618580155",
+          "denominator": "10131124532164",
+          "scaled_error": 0.5928522941007441
+        },
+        {
+          "j": 21,
+          "a": 1,
+          "numerator": "442761751869",
+          "denominator": "13016345329513",
+          "scaled_error": 0.30617855161627117
+        },
+        {
+          "j": 22,
+          "a": 2,
+          "numerator": "1230142083893",
+          "denominator": "36163815191190",
+          "scaled_error": 0.41489569678765825
+        },
+        {
+          "j": 23,
+          "a": 2,
+          "numerator": "2903045919655",
+          "denominator": "85343975711893",
+          "scaled_error": 0.049266568243808574
+        }
+      ],
+      "max_partial_quotient": 85
+    },
+    "crossing_spacing": {
+      "value": 10.000435989722476,
+      "coefficients": [
+        10,
+        2293,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        5,
+        3,
+        24,
+        4,
+        2,
+        1,
+        1,
+        4,
+        1,
+        2,
+        1,
+        3,
+        2,
+        3,
+        1,
+        1
+      ],
+      "convergents": [
+        {
+          "j": 0,
+          "a": 10,
+          "numerator": "10",
+          "denominator": "1",
+          "scaled_error": 0.0004359897224767388
+        },
+        {
+          "j": 1,
+          "a": 2293,
+          "numerator": "22931",
+          "denominator": "2293",
+          "scaled_error": 0.6318736654013561
+        },
+        {
+          "j": 2,
+          "a": 1,
+          "numerator": "22941",
+          "denominator": "2294",
+          "scaled_error": 0.3680111915994448
+        },
+        {
+          "j": 3,
+          "a": 1,
+          "numerator": "45872",
+          "denominator": "4587",
+          "scaled_error": 0.5281609373262994
+        },
+        {
+          "j": 4,
+          "a": 1,
+          "numerator": "68813",
+          "denominator": "6881",
+          "scaled_error": 0.3115741739476468
+        },
+        {
+          "j": 5,
+          "a": 2,
+          "numerator": "183498",
+          "denominator": "18349",
+          "scaled_error": 0.4510601514919069
+        },
+        {
+          "j": 6,
+          "a": 1,
+          "numerator": "252311",
+          "denominator": "25230",
+          "scaled_error": 0.5222127632682297
+        },
+        {
+          "j": 7,
+          "a": 1,
+          "numerator": "435809",
+          "denominator": "43579",
+          "scaled_error": 0.1692689503950012
+        },
+        {
+          "j": 8,
+          "a": 5,
+          "numerator": "2431356",
+          "denominator": "243125",
+          "scaled_error": 0.31050882521887724
+        },
+        {
+          "j": 9,
+          "a": 3,
+          "numerator": "7729877",
+          "denominator": "772954",
+          "scaled_error": 0.040746142179735316
+        },
+        {
+          "j": 10,
+          "a": 24,
+          "numerator": "187948404",
+          "denominator": "18794021",
+          "scaled_error": 0.22554881117262557
+        },
+        {
+          "j": 11,
+          "a": 4,
+          "numerator": "759523493",
+          "denominator": "75949038",
+          "scaled_error": 0.3577548150133586
+        },
+        {
+          "j": 12,
+          "a": 2,
+          "numerator": "1706995390",
+          "denominator": "170692097",
+          "scaled_error": 0.44041570408338393
+        },
+        {
+          "j": 13,
+          "a": 1,
+          "numerator": "2466518883",
+          "denominator": "246641135",
+          "scaled_error": 0.5254152945013127
+        },
+        {
+          "j": 14,
+          "a": 1,
+          "numerator": "4173514273",
+          "denominator": "417333232",
+          "scaled_error": 0.18775563417750107
+        },
+        {
+          "j": 15,
+          "a": 4,
+          "numerator": "19160575975",
+          "denominator": "1915974063",
+          "scaled_error": 0.633626605290078
+        },
+        {
+          "j": 16,
+          "a": 1,
+          "numerator": "23334090248",
+          "denominator": "2333307295",
+          "scaled_error": 0.278098737900236
+        },
+        {
+          "j": 17,
+          "a": 2,
+          "numerator": "65828756471",
+          "denominator": "6582588653",
+          "scaled_error": 0.6077986568238201
+        },
+        {
+          "j": 18,
+          "a": 1,
+          "numerator": "89162846719",
+          "denominator": "8915895948",
+          "scaled_error": 0.23941153111001692
+        },
+        {
+          "j": 19,
+          "a": 3,
+          "numerator": "333317296628",
+          "denominator": "33330276497",
+          "scaled_error": 0.39255246767578506
+        },
+        {
+          "j": 20,
+          "a": 2,
+          "numerator": "755797439975",
+          "denominator": "75576448942",
+          "scaled_error": 0.24916830649900162
+        },
+        {
+          "j": 21,
+          "a": 3,
+          "numerator": "2600709616553",
+          "denominator": "260059623323",
+          "scaled_error": 0.4907173521560037
+        },
+        {
+          "j": 22,
+          "a": 1,
+          "numerator": "3356507056528",
+          "denominator": "335636072265",
+          "scaled_error": 0.47323424567992994
+        },
+        {
+          "j": 23,
+          "a": 1,
+          "numerator": "5957216673081",
+          "denominator": "595695695588",
+          "scaled_error": 0.2841345194511492
+        }
+      ],
+      "max_partial_quotient": 2293
+    },
+    "golden_ratio": {
+      "value": 1.618033988749895,
+      "coefficients": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "convergents": [
+        {
+          "j": 0,
+          "a": 1,
+          "numerator": "1",
+          "denominator": "1",
+          "scaled_error": 0.6180339887498949
+        },
+        {
+          "j": 1,
+          "a": 1,
+          "numerator": "2",
+          "denominator": "1",
+          "scaled_error": 0.38196601125010515
+        },
+        {
+          "j": 2,
+          "a": 1,
+          "numerator": "3",
+          "denominator": "2",
+          "scaled_error": 0.4721359549995794
+        },
+        {
+          "j": 3,
+          "a": 1,
+          "numerator": "5",
+          "denominator": "3",
+          "scaled_error": 0.4376941012509464
+        },
+        {
+          "j": 4,
+          "a": 1,
+          "numerator": "8",
+          "denominator": "5",
+          "scaled_error": 0.45084971874737123
+        },
+        {
+          "j": 5,
+          "a": 1,
+          "numerator": "13",
+          "denominator": "8",
+          "scaled_error": 0.44582472000672974
+        },
+        {
+          "j": 6,
+          "a": 1,
+          "numerator": "21",
+          "denominator": "13",
+          "scaled_error": 0.44774409873222937
+        },
+        {
+          "j": 7,
+          "a": 1,
+          "numerator": "34",
+          "denominator": "21",
+          "scaled_error": 0.44701096129637197
+        },
+        {
+          "j": 8,
+          "a": 1,
+          "numerator": "55",
+          "denominator": "34",
+          "scaled_error": 0.44729099487844454
+        },
+        {
+          "j": 9,
+          "a": 1,
+          "numerator": "89",
+          "denominator": "55",
+          "scaled_error": 0.4471840315680842
+        },
+        {
+          "j": 10,
+          "a": 1,
+          "numerator": "144",
+          "denominator": "89",
+          "scaled_error": 0.44722488791709264
+        },
+        {
+          "j": 11,
+          "a": 1,
+          "numerator": "233",
+          "denominator": "144",
+          "scaled_error": 0.4472092821804276
+        },
+        {
+          "j": 12,
+          "a": 1,
+          "numerator": "377",
+          "denominator": "233",
+          "scaled_error": 0.4472152430414142
+        },
+        {
+          "j": 13,
+          "a": 1,
+          "numerator": "610",
+          "denominator": "377",
+          "scaled_error": 0.4472129661951195
+        },
+        {
+          "j": 14,
+          "a": 1,
+          "numerator": "987",
+          "denominator": "610",
+          "scaled_error": 0.44721383587301694
+        },
+        {
+          "j": 15,
+          "a": 1,
+          "numerator": "1597",
+          "denominator": "987",
+          "scaled_error": 0.4472135036856194
+        },
+        {
+          "j": 16,
+          "a": 1,
+          "numerator": "2584",
+          "denominator": "1597",
+          "scaled_error": 0.4472136305699146
+        },
+        {
+          "j": 17,
+          "a": 1,
+          "numerator": "4181",
+          "denominator": "2584",
+          "scaled_error": 0.44721358210442647
+        },
+        {
+          "j": 18,
+          "a": 1,
+          "numerator": "6765",
+          "denominator": "4181",
+          "scaled_error": 0.44721360061659565
+        },
+        {
+          "j": 19,
+          "a": 1,
+          "numerator": "10946",
+          "denominator": "6765",
+          "scaled_error": 0.4472135935455762
+        },
+        {
+          "j": 20,
+          "a": 1,
+          "numerator": "17711",
+          "denominator": "10946",
+          "scaled_error": 0.44721359624646534
+        },
+        {
+          "j": 21,
+          "a": 1,
+          "numerator": "28657",
+          "denominator": "17711",
+          "scaled_error": 0.4472135952148175
+        },
+        {
+          "j": 22,
+          "a": 1,
+          "numerator": "46368",
+          "denominator": "28657",
+          "scaled_error": 0.4472135956088719
+        },
+        {
+          "j": 23,
+          "a": 1,
+          "numerator": "75025",
+          "denominator": "46368",
+          "scaled_error": 0.4472135954583565
+        }
+      ],
+      "max_partial_quotient": 1
+    }
+  },
+  "cf_coefficients_checked": 120,
+  "transcendental_phase_ratios": [
+    "omega1/omega2",
+    "omega1/(2*pi)",
+    "omega2/(2*pi)",
+    "pi/omega1"
+  ],
+  "golden_rotation_inhomogeneous_counterexample": [
+    {
+      "n": "2",
+      "fib_index": 9,
+      "next_index": "36",
+      "increment_log2": -6.248177222675555
+    },
+    {
+      "n": "36",
+      "fib_index": 145,
+      "next_index": "898923707008479989274290850181",
+      "increment_log2": -100.6650774764395
+    }
+  ],
+  "variable_root_cover_bound": "Conditional Haar measure < 2^(-2*N), N=2^34062, on the cylinder fixed by 4096 base-13 digits",
+  "infinite_contact_limsup_hausdorff_dimension": 0,
+  "cover_controls": 255,
+  "previous_lower_bound_exponent": 34062,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "elapsed_seconds": 0.005535800009965897,
+  "proof": [
+    "On the n=4 mod48 gate, the chosen interpolation has phase advances -omega1 and -omega2 with omega1=2*pi-48*atan(1/8), omega2=8*pi-48*atan(4/7). Their complex exponentials are algebraic normalized Gaussian powers, up to inversion. At the Gaussian primes U and V the two valuation vectors are independent, with determinant of absolute value 1152, so no nontrivial multiplicative relation up to a root of unity exists. In particular omega1/omega2 is irrational. If it were algebraic irrational, the Gelfond-Schneider theorem applied to exp(i*omega2) with the logarithm branch i*omega2 would imply exp(i*omega1) transcendental, contradiction. Both omega_j/(2*pi) are irrational by the same prime valuations. If algebraic irrational, applying Gelfond-Schneider to -1 with logarithm i*pi and exponent omega_j/pi gives the same contradiction. Thus these ratios and pi/omega1 are transcendental. By the classical continued fraction characterization of quadratic irrationals they cannot have eventually periodic simple continued fractions. This does not exclude bounded partial quotients, which are not proved here.",
+    "To distinguish homogeneous from inhomogeneous separation, use phi=(1+sqrt5)/2. For odd k, F_k*phi-F_(k+1)=phi^(-k)>0. Start N_0=2 and recursively take k_j=4*N_j+1, N_(j+1)=N_j+F_(k_j). Then modulo one each increment is phi^(-k_j)<2^(-2*N_j), because phi^2>2. Define a fixed target theta as the limit of N_j*phi modulo one, using the convergent sum of positive increments in R then reducing modulo one. Since N_(j+1)>=N_j+1, the tail is less than (4/3)*2^(-2*N_j)<2^(-N_j). Hence ||N_j*phi-theta||<2^(-N_j) for infinitely many j. The golden rotation has strong homogeneous separation but not such a bound to all fixed targets. The example is not a counterexample to a specific bound for the actual hard6 target.",
+    "The earlier exact 13-adic criterion states that an original zero at n on the gate, n>=52, requires alpha13 in the ball B_n=n+13^k(n) Z_13, k(n)=ceil(5n/6)+2. Consider a VARIABLE point x of Z_13 rather than the fixed original root. On the CRT progression n=r+j*M, every B_n is inside the known root cylinder modulo 13^4096. Normalized Haar measure inside that cylinder is 13^4096*13^(-k(n)). By the union bound and k(r+jM)>=k(r)+j*floor(5M/6), the measure of the union is at most 13^4096*13^(-k(r))/(1-13^(-floor(5M/6))) < 2^(1+4*4096-3r) < 2^(-2*N), using 13^5>2^18. This exact symbolic bound is for the covering family, not a probability that the fixed root is in it. The set of variable roots with infinitely many such contacts has Hausdorff dimension zero: for every s>0 the sum of diameters to the power s converges even over all positive n, and the tail gives arbitrarily fine covers. A single contact may still occur; the union itself contains balls and is not claimed to have dimension zero.",
+    "All continued fractions use Arb interval certification of the first 24 integer parts, not a claim about all future coefficients. The exact geometric bound has been transferred to a sparse covering problem, but a deterministic proof that the actual alpha13 lies outside the union is still missing."
+  ],
+  "source": "Gelfond-Schneider theorem, Ivan Niven, Irrational Numbers, Theorem 10.1, DOI 10.5948/9781614440116.011",
+  "limitations": "No new lower index bound or effective global upper bound. Fractal measure/dimension results concern variable targets, not the fixed root, and cannot exclude one exceptional index. The golden ratio model is comparison only; no substitution in the recurrence. No Lean verification."
+}

@@ -1,0 +1,257 @@
+import Lean
+set_option autoImplicit false
+set_option maxHeartbeats 150000
+namespace Orbital
+structure G where
+  re : Int
+  im : Int
+  deriving DecidableEq, Repr
+
+def mul (a b : G) : G := ⟨a.re*b.re-a.im*b.im, a.re*b.im+a.im*b.re⟩
+def conj (a : G) : G := ⟨a.re,-a.im⟩
+def norm (a : G) : Int := a.re*a.re+a.im*a.im
+def one : G := ⟨1,0⟩
+def gp (a : G) : Nat → G
+  | 0 => one
+  | n+1 => mul (gp a n) a
+
+theorem geq (a b : G) (hr : a.re = b.re) (hi : a.im = b.im) : a = b := by
+  cases a
+  cases b
+  simp_all
+
+@[simp] theorem gp_zero (a : G) : gp a 0 = one := rfl
+@[simp] theorem gp_succ (a : G) (n : Nat) : gp a (n+1) = mul (gp a n) a := rfl
+
+theorem mul_one (a : G) : mul a one = a := by
+  apply geq <;> simp [mul, one]
+theorem mul_assoc (a b c : G) : mul (mul a b) c = mul a (mul b c) := by
+  apply geq <;> simp [mul] <;> grind
+theorem mul_shuffle (a b c d : G) : mul (mul a b) (mul c d) = mul (mul a c) (mul b d) := by
+  apply geq <;> simp [mul] <;> grind
+theorem gp_add (a : G) (n m : Nat) : gp a (n+m) = mul (gp a n) (gp a m) := by
+  induction m with
+  | zero => simp [mul_one]
+  | succ m ih => simp only [Nat.add_succ, gp_succ, ih, mul_assoc]
+theorem gp_product (a b : G) (n : Nat) : gp (mul a b) n = mul (gp a n) (gp b n) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [gp_succ, ih]
+    exact mul_shuffle _ _ _ _
+theorem gp_multiple (a : G) (n m : Nat) : gp a (n*m) = gp (gp a n) m := by
+  induction m with
+  | zero => simp
+  | succ m ih => rw [Nat.mul_succ, gp_add, ih, gp_succ]
+theorem conj_mul (a b : G) : conj (mul a b) = mul (conj a) (conj b) := by
+  apply geq <;> simp [conj, mul] <;> grind
+theorem gp_conj (a : G) (n : Nat) : gp (conj a) n = conj (gp a n) := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [gp_succ, ih, conj_mul]
+theorem norm_mul (a b : G) : norm (mul a b) = norm a * norm b := by
+  simp [norm, mul]
+  grind
+theorem norm_gp (a : G) (n : Nat) : norm (gp a n) = norm a ^ n := by
+  induction n with
+  | zero => simp [norm,one]
+  | succ n ih => simp [gp_succ, norm_mul, ih, Int.pow_succ]
+
+def A : G := ⟨8,1⟩
+def B : G := ⟨-4,7⟩
+def U : G := ⟨2,-1⟩
+def V : G := ⟨3,2⟩
+def former (n : Nat) : Int := 8*(gp A n).re+4*(gp B n).re+(n:Int)
+def newer (n : Nat) : Int := 68*(gp A n).re+8*(gp B n).re-2*(gp B n).im+(n:Int)
+
+theorem factorA (n : Nat) : gp A n = mul (gp U n) (gp V n) := by
+  rw [← gp_product]
+  rfl
+theorem factorB_even (k : Nat) : gp B (2*k) = mul (gp U (2*k)) (conj (gp V (2*k))) := by
+  rw [← gp_conj, ← gp_product, gp_multiple B 2 k, gp_multiple (mul U (conj V)) 2 k]
+  rfl
+def gadd (a b : G) : G := ⟨a.re+b.re,a.im+b.im⟩
+def gscale (c : Int) (a : G) : G := ⟨c*a.re,c*a.im⟩
+def splitTerm (n : Nat) : G :=
+  gadd ⟨(n:Int),0⟩
+    (gadd (gscale 34 (conj (gp A n))) (mul ⟨4,1⟩ (gp B n)))
+
+def Cong (p : Int) (a b : G) : Prop :=
+  ∃ x y : Int, a.re = b.re+p*x ∧ a.im = b.im+p*y
+
+theorem cong_mul_right (p : Int) (a b c : G) (h : Cong p a b) :
+    Cong p (mul a c) (mul b c) := by
+  obtain ⟨x,y,hx,hy⟩ := h
+  refine ⟨x*c.re-y*c.im,x*c.im+y*c.re,?_,?_⟩
+  all_goals simp only [mul,hx,hy]; grind
+
+theorem cong_trans (p : Int) (a b c : G) (h : Cong p a b) (j : Cong p b c) :
+    Cong p a c := by
+  obtain ⟨x,y,hx,hy⟩ := h
+  obtain ⟨r,s,hr,hs⟩ := j
+  refine ⟨x+r,y+s,?_,?_⟩
+  all_goals grind
+
+theorem mul_comm (a b : G) : mul a b = mul b a := by
+  apply geq <;> simp [mul] <;> grind
+
+def splitTerm5 (n : Nat) : G :=
+  gadd ⟨(n:Int),0⟩
+    (gadd (gscale 34 (conj (gp A n))) (mul ⟨4,-1⟩ (conj (gp B n))))
+
+theorem phase_general (p : Int) (a : G) (r L : Nat)
+    (h : Cong p (gp a (r+L)) (gp a r)) (k : Nat) :
+    Cong p (gp a (r+L*k)) (gp a r) := by
+  induction k with
+  | zero => exact ⟨0,0,by simp,by simp⟩
+  | succ k ih =>
+    have he : r+L*(k+1) = (r+L*k)+L := by
+      rw [Nat.mul_succ,Nat.add_assoc]
+    rw [he,gp_add]
+    apply cong_trans p _ (mul (gp a r) (gp a L)) _
+    · exact cong_mul_right p _ _ _ ih
+    · rw [←gp_add]
+      exact h
+
+theorem cong_add (p : Int) (a b c d : G) (ha : Cong p a b) (hc : Cong p c d) :
+    Cong p (gadd a c) (gadd b d) := by
+  obtain ⟨x,y,hx,hy⟩ := ha
+  obtain ⟨r,s,hr,hs⟩ := hc
+  refine ⟨x+r,y+s,?_,?_⟩ <;> simp [gadd,hx,hy] <;> grind
+
+theorem cong_scale (p l : Int) (a b : G) (h : Cong p a b) :
+    Cong p (gscale l a) (gscale l b) := by
+  obtain ⟨x,y,hx,hy⟩ := h
+  refine ⟨l*x,l*y,?_,?_⟩ <;> simp [gscale,hx,hy] <;> grind
+
+theorem cong_mul_left (p : Int) (a b c : G) (h : Cong p a b) :
+    Cong p (mul c a) (mul c b) := by
+  rw [mul_comm c a,mul_comm c b]
+  exact cong_mul_right p a b c h
+
+theorem cong_norm (p : Int) (a b : G) (h : Cong p a b) :
+    ∃ q : Int, norm a=norm b+p*q := by
+  obtain ⟨x,y,hx,hy⟩ := h
+  refine ⟨2*b.re*x+2*b.im*y+p*(x*x+y*y),?_⟩
+  simp only [norm,hx,hy]
+  grind
+
+def bracket5 (n : Nat) : G :=
+  gadd (gscale 34 (gp V n)) (mul ⟨4,1⟩ (gp (conj V) n))
+def bracket13 (n : Nat) : G :=
+  gadd (gscale 34 (gp U n)) (mul ⟨4,-1⟩ (gp (conj U) n))
+
+theorem V25 (k : Nat) : Cong 25 (gp V (4+20*k)) (gp V 4) :=
+  phase_general 25 V 4 20
+    ⟨((gp V 24).re-(gp V 4).re)/25,((gp V 24).im-(gp V 4).im)/25,by decide,by decide⟩ k
+theorem Vbar25 (k : Nat) : Cong 25 (gp (conj V) (4+20*k)) (gp (conj V) 4) :=
+  phase_general 25 (conj V) 4 20
+    ⟨((gp (conj V) 24).re-(gp (conj V) 4).re)/25,((gp (conj V) 24).im-(gp (conj V) 4).im)/25,by decide,by decide⟩ k
+theorem U13 (k : Nat) : Cong 13 (gp U (4+12*k)) (gp U 4) :=
+  phase_general 13 U 4 12
+    ⟨((gp U 16).re-(gp U 4).re)/13,((gp U 16).im-(gp U 4).im)/13,by decide,by decide⟩ k
+theorem Ubar13 (k : Nat) : Cong 13 (gp (conj U) (4+12*k)) (gp (conj U) 4) :=
+  phase_general 13 (conj U) 4 12
+    ⟨((gp (conj U) 16).re-(gp (conj U) 4).re)/13,((gp (conj U) 16).im-(gp (conj U) 4).im)/13,by decide,by decide⟩ k
+
+theorem bracket5_norm_residue (n : Nat) (hg : n%20=4) :
+    norm (bracket5 n)%25=15 := by
+  have he : n=4+20*(n/20) := by omega
+  rw [he]
+  have hc : Cong 25 (bracket5 (4+20*(n/20))) (bracket5 4) :=
+    cong_add 25 _ _ _ _ (cong_scale 25 34 _ _ (V25 (n/20)))
+      (cong_mul_left 25 _ _ ⟨4,1⟩ (Vbar25 (n/20)))
+  obtain ⟨q,hq⟩ := cong_norm 25 _ _ hc
+  have hb : norm (bracket5 4)%25=15 := by decide
+  omega
+
+theorem bracket13_norm_residue (n : Nat) (hg : n%12=4) :
+    norm (bracket13 n)%13=3 := by
+  have he : n=4+12*(n/12) := by omega
+  rw [he]
+  have hc : Cong 13 (bracket13 (4+12*(n/12))) (bracket13 4) :=
+    cong_add 13 _ _ _ _ (cong_scale 13 34 _ _ (U13 (n/12)))
+      (cong_mul_left 13 _ _ ⟨4,-1⟩ (Ubar13 (n/12)))
+  obtain ⟨q,hq⟩ := cong_norm 13 _ _ hc
+  have hb : norm (bracket13 4)%13=3 := by decide
+  omega
+
+-- Exact reflected identities with explicit quotients, rather than mere divisibility.
+theorem contact5_identity (k : Nat) (hz : newer (2*k)=0) :
+    splitTerm5 (2*k)=mul (gp U (2*k)) (gscale (-1) (bracket5 (2*k))) := by
+  let u := gp U (2*k)
+  let v := gp V (2*k)
+  have ha : gp A (2*k) = mul u v := factorA _
+  have hb : gp B (2*k) = mul u (conj v) := factorB_even _
+  simp only [newer,ha,hb,mul,conj] at hz
+  simp only [bracket5,gp_conj]
+  apply geq <;> simp only [splitTerm5,gadd,gscale,ha,hb,mul,conj] <;> grind
+
+theorem contact13_identity (k : Nat) (hz : newer (2*k)=0) :
+    splitTerm (2*k)=mul (gp V (2*k)) (gscale (-1) (bracket13 (2*k))) := by
+  let u := gp U (2*k)
+  let v := gp V (2*k)
+  have ha : gp A (2*k) = mul u v := factorA _
+  have hb : gp B (2*k) = mul u (conj v) := factorB_even _
+  simp only [newer,ha,hb,mul,conj] at hz
+  simp only [bracket13,gp_conj]
+  apply geq <;> simp only [splitTerm,gadd,gscale,ha,hb,mul,conj] <;> grind
+
+theorem norm_neg_scale (a : G) : norm (gscale (-1) a)=norm a := by
+  simp [norm,gscale]
+  grind
+
+-- Norm contact orders exactly n+1 and n, with the remaining unit explicit.
+theorem exact_norm_contacts (n : Nat) (hz : newer n=0) (hg : n%48=4) (hgate5 : n%5=4) :
+    (∃ q : Int, norm (splitTerm5 n)=(5:Int)^(n+1)*q ∧ q%5=3) ∧
+    (∃ q : Int, norm (splitTerm n)=(13:Int)^n*q ∧ q%13=3) := by
+  have h20 : n%20=4 := by omega
+  have h12 : n%12=4 := by omega
+  have he : n=2*(n/2) := by omega
+  have hz' : newer (2*(n/2))=0 := by rw [←he]; exact hz
+  have h5 := contact5_identity (n/2) hz'
+  have h13 := contact13_identity (n/2) hz'
+  rw [←he] at h5 h13
+  have h5norm : norm (splitTerm5 n)=(5:Int)^n*norm (bracket5 n) := by
+    rw [h5,norm_mul,norm_gp,norm_neg_scale]
+    rfl
+  have h13norm : norm (splitTerm n)=(13:Int)^n*norm (bracket13 n) := by
+    rw [h13,norm_mul,norm_gp,norm_neg_scale]
+    rfl
+  have hres5 := bracket5_norm_residue n h20
+  have hres13 := bracket13_norm_residue n h12
+  let q := norm (bracket5 n)/5
+  have hq : norm (bracket5 n)=5*q ∧ q%5=3 := by dsimp [q]; omega
+  constructor
+  · refine ⟨q,?_,hq.2⟩
+    rw [h5norm,hq.1,Int.pow_succ]
+    grind
+  · exact ⟨norm (bracket13 n),h13norm,hres13⟩
+
+-- Explicit nondivisibility at the next power (no definition of infinite valuation needed).
+theorem not_next_power (p u : Int) (hp : p≠0) (k : Nat)
+    (hpow : p^k≠0) (hu : u%p≠0) :
+    ¬ (p^(k+1) ∣ p^k*u) := by
+  rintro ⟨q,hq⟩
+  rw [Int.pow_succ,Int.mul_assoc] at hq
+  have he := Int.eq_of_mul_eq_mul_left hpow hq
+  apply hu
+  rw [he,Int.mul_emod]
+  simp
+
+theorem exact_norm_not_next (n : Nat) (hz : newer n=0) (hg : n%48=4) (hgate5 : n%5=4) :
+    ¬ ((5:Int)^(n+2) ∣ norm (splitTerm5 n)) ∧
+    ¬ ((13:Int)^(n+1) ∣ norm (splitTerm n)) := by
+  obtain ⟨⟨q,hq,hqmod⟩,⟨r,hr,hrmod⟩⟩ := exact_norm_contacts n hz hg hgate5
+  constructor
+  · rw [hq]
+    exact not_next_power 5 q (by decide) (n+1)
+      (by have h : 0<(5:Int)^(n+1) := Int.pow_pos (by decide); omega) (by omega)
+  · rw [hr]
+    exact not_next_power 13 r (by decide) n
+      (by have h : 0<(13:Int)^n := Int.pow_pos (by decide); omega) (by omega)
+
+
+end Orbital
+#print axioms Orbital.exact_norm_contacts
+#print axioms Orbital.exact_norm_not_next

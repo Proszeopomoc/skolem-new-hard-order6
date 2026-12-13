@@ -1,0 +1,27 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_sha256": "0429cb3bd97042acd13b4ced94f975f99fefaf49a96bc19738c70a3cb3834311",
+  "inverse_exact": "|S|=4*sqrt(-Norm(D0))/Trace(D0)",
+  "minimal_polynomial": "(X-d)^4-2*(Q+J)*(X-d)^2+(Q-J)^2",
+  "trace": "4*d",
+  "norm": "-4*a^2*d^2",
+  "inverse_angle": "round(4*D0/delta)=n at a hypothetical zero",
+  "inverse_speed": "round(D0*abs(omega))=n at a hypothetical zero",
+  "inverse_acceleration": "round(sqrt(D0*Dpp))=n at a hypothetical zero",
+  "angle_error_upper": "n^3/(12544*65^n)",
+  "speed_error_upper": "3*n^3/(6272*65^n)",
+  "acceleration_error_upper": "n^3/(784*65^n)",
+  "actual_norm_controls": 86,
+  "synthetic_norm_controls": 86,
+  "synthetic_interval_controls": 512,
+  "rounding_checks": 1280,
+  "upper_bound_found": false,
+  "lower_bound_increased": false,
+  "lean_verified": false,
+  "proof": [
+    "For every gate index let a=|S|/2, sorted t,z be the positive cap heights, d=z-t>0, Q=a^2+t^2,J=a^2+z^2. The actual modular certificates Q=J=2 mod3 and QJ=6 mod11 imply that Q,J,QJ are nonsquares, so the two square roots generate a biquadratic field. D0=d+sqrt(Q)-sqrt(J) has four distinct conjugates and the displayed quartic is its minimal polynomial. Its trace is 4d and its norm is -4a^2d^2, hence the exact inverse gives |S|, not the index unless the original zero condition holds. For all gate indices this is an identity of the orbit construction.",
+    "At a zero a=n/2, R=65^(n/2), e=a/(28R)<1/56. Prior bounds give 1/2<D0/(a delta)<(1+e^2/4)/2, so 0<4D0/delta-2a<a e^2/2. For the chosen q parameter, D0*abs(omega)=X'(0), and each of the two terms in X'/a is between 1-3e^2/2 and 1+e^2. Thus abs(X'-2a)<3a e^2. Also D0<a e, and each summand in Y'' has magnitude at most a(1+e^2)e, giving |Y''|<3ae. Consequently |D0 D''-4a^2|=|X'^2-4a^2+D0Y''|<16a^2e^2. D0 D''>0, so rationalizing the square root gives error <8ae^2. Substitution yields the three error bounds, each <1/2 for every even n>=4 by elementary induction. Rounding therefore recovers n at a zero in three ways.",
+    "These inversions require the unnormalized geometric distance (and derivatives with respect to the specified dimensionless q). Scaling all lengths by a positive factor changes the three reconstructed lengths by the same factor; angles alone do not fix that scale. The exact algebraic inverse requires exact trace and norm, which themselves depend on the unknown orbital coordinates. This is a readout identity and not an independent method to find the unknown zero or a bound on n. No candidate search or new exclusion is performed. Synthetic tests validate formulas only."
+  ],
+  "elapsed_seconds": 0.24988909997045994
+}

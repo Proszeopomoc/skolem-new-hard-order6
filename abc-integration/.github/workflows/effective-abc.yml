@@ -1,0 +1,104 @@
+name: EffectiveABC integration (research)
+on:
+  push:
+    branches: ['research/global-separation']
+    paths:
+      - 'research/global_separation/EffectiveABCAdapter.lean'
+      - 'research/global_separation/prepare_abc.py'
+      - 'research/global_separation/HardABCBridge.lean'
+      - '.github/workflows/effective-abc.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: effective-abc-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned Lean and sources
+        shell: bash
+        run: |
+          set -euxo pipefail
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.34.1/lean-4.34.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.34.1-linux/bin" >> "$GITHUB_PATH"
+          git init "$RUNNER_TEMP/abc-source"
+          git -C "$RUNNER_TEMP/abc-source" fetch --depth=1 https://github.com/openai/math.git 0a7d702ba75db81ba09de7600adeefcd637588c1
+          git -C "$RUNNER_TEMP/abc-source" update-ref HEAD FETCH_HEAD
+          python research/global_separation/prepare_abc.py "$RUNNER_TEMP/abc-source" "$RUNNER_TEMP/abc-build"
+          python -c "import json; d=json.load(open('$RUNNER_TEMP/abc-build/source_manifest.json')); assert d['module_count']==569"
+          mkdir "$RUNNER_TEMP/doam-bridge"
+          cp research/global_separation/{GlobalSeparation,UpperRoutesCore,ConditionalUpperCore,EffectiveABCOrbitCore,HardABCBridge,EffectiveABCAdapter}.lean "$RUNNER_TEMP/doam-bridge/"
+      - name: Resolve pinned Mathlib
+        working-directory: ${{ runner.temp }}/abc-build
+        run: |
+          set -euxo pipefail
+          lean --version
+          lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+      - name: Fetch Mathlib binary cache
+        working-directory: ${{ runner.temp }}/abc-build
+        run: |
+          set -euxo pipefail
+          lake exe cache get
+      - name: Restore compiled EffectiveABC
+        id: abc-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/abc-build/.lake/build
+          key: effective-abc-linux-v4341-0a7d702-d13f23b-v1
+      - name: Build EffectiveABC
+        working-directory: ${{ runner.temp }}/abc-build
+        run: |
+          set -euxo pipefail
+          lake build OAI.NumberTheory.ABC.Effective.Main
+          test -s .lake/build/lib/lean/OAI/NumberTheory/ABC/Effective/Main.olean
+      - name: Save compiled EffectiveABC before adapter checks
+        if: steps.abc-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/abc-build/.lake/build
+          key: effective-abc-linux-v4341-0a7d702-d13f23b-v1
+      - name: Verify actual imported theorem
+        working-directory: ${{ runner.temp }}/abc-build
+        run: |
+          set -euxo pipefail
+          printf '%s\n' 'import OAI.NumberTheory.ABC.Effective.Main' '#check OAI.NumberTheory.ABC.Effective.log_radical_bound' '#print axioms OAI.NumberTheory.ABC.Effective.log_radical_bound' > "$RUNNER_TEMP/doam-bridge/ImportProbe.lean"
+          lake env bash -c 'cd "$RUNNER_TEMP/doam-bridge"; lean ImportProbe.lean' | tee "$RUNNER_TEMP/doam-bridge/import.check.log"
+          if grep -F sorryAx "$RUNNER_TEMP/doam-bridge/import.check.log"; then exit 1; fi
+      - name: Verify local arithmetic bridge
+        working-directory: ${{ runner.temp }}/abc-build
+        run: |
+          set -euxo pipefail
+          lake env bash -c '
+            set -euo pipefail
+            cd "$RUNNER_TEMP/doam-bridge"
+            export LEAN_PATH="$LEAN_PATH:$PWD"
+            for f in GlobalSeparation UpperRoutesCore ConditionalUpperCore EffectiveABCOrbitCore HardABCBridge; do
+              lean -o "$f.olean" "$f.lean" | tee "$f.check.log"
+              if grep -F sorryAx "$f.check.log"; then exit 1; fi
+            done
+          '
+      - name: Check final adapter and axioms
+        working-directory: ${{ runner.temp }}/abc-build
+        run: |
+          set -euxo pipefail
+          lake env bash -c '
+            set -euo pipefail
+            cd "$RUNNER_TEMP/doam-bridge"
+            export LEAN_PATH="$LEAN_PATH:$PWD"
+            lean EffectiveABCAdapter.lean | tee adapter.check.log
+            if grep -F sorryAx adapter.check.log; then exit 1; fi
+            grep -F "DOAMEffectiveABC.hard_explicit_upper" adapter.check.log
+          '
+      - name: Preserve verification logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-verification-logs
+          path: ${{ runner.temp }}/doam-bridge/*.check.log
+          if-no-files-found: ignore

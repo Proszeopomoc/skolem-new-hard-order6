@@ -1,0 +1,77 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "receiver_offset_m": 100,
+  "checked_indices": 86,
+  "light_cone_controls": 1806,
+  "zero_equivalence": "u_n=0 iff tau_left=tau_right for shifted source X=u_n/R and any equal outward receiver speed 0<=v<c",
+  "static_difference_bounds": "(200/127)*|u_n|/(c R) <= |tau_left-tau_right| <= 2*|u_n|/(c R)",
+  "moving_difference_upper": "|tau_left-tau_right| <= 2*|u_n|/(c R*(1-v/c))",
+  "luminal_limit": "no finite interception of either outward receiver at v=c, for every source inside the receiver baseline",
+  "first_index_example": [
+    {
+      "v_over_c": 0.0,
+      "left_time_ns": 529.915566870825,
+      "right_time_ns": 199.6939155254006,
+      "difference_ns": 330.22165134542445
+    },
+    {
+      "v_over_c": 0.5,
+      "left_time_ns": 1044.1134410067832,
+      "right_time_ns": 354.12941206754755,
+      "difference_ns": 689.9840289392357
+    },
+    {
+      "v_over_c": 0.9,
+      "left_time_ns": 5157.358993736969,
+      "right_time_ns": 1582.0396268781408,
+      "difference_ns": 3575.319366858828
+    },
+    {
+      "v_over_c": 0.99,
+      "left_time_ns": 51429.88615282526,
+      "right_time_ns": 15352.593047940758,
+      "difference_ns": 36077.293104884506
+    },
+    {
+      "v_over_c": 0.999,
+      "left_time_ns": 514154.74048073206,
+      "right_time_ns": 153043.2827924145,
+      "difference_ns": 361111.4576883176
+    }
+  ],
+  "chase_example": [
+    {
+      "v_over_c": 0.0,
+      "catch_microseconds": 0.33356409519815206
+    },
+    {
+      "v_over_c": 0.5,
+      "catch_microseconds": 0.6671281903963041
+    },
+    {
+      "v_over_c": 0.9,
+      "catch_microseconds": 3.3356409519815204
+    },
+    {
+      "v_over_c": 0.99,
+      "catch_microseconds": 33.3564095198152
+    },
+    {
+      "v_over_c": 0.999,
+      "catch_microseconds": 333.5640951981521
+    }
+  ],
+  "previous_gate_ns": 71.25562407438068,
+  "safe_gate_ns": 78.3348081052955,
+  "safe_composite_speed_bound_over_c": 0.99,
+  "elapsed_seconds": 0.35724629973992705,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "For source P=(X,Y) with |P|<78 and receivers at +/-D, D=100, squared distances differ by 4DX. Triangle inequality gives sum>=2D, and concavity of square root gives sum<=2 sqrt(D^2+|P|^2)<254. Thus static time difference is 4DX/(c*(dleft+dright)) and satisfies the stated bounds.",
+    "For equal outward receiver speed v=uc, 0<=u<1, put a=D+X or D-X, so a>22. The light-cone equation is (1-u^2)L^2-2uaL-a^2-Y^2=0 with L=c*tau. Its unique positive root is g(a)=(ua+sqrt(a^2+(1-u^2)Y^2))/(1-u^2). Its derivative is strictly positive and <=1/(1-u). Hence g(D+X)=g(D-X) iff X=0, and the difference bound follows by mean value theorem. At u=1 the equation becomes -2aL=a^2+Y^2, which has no nonnegative solution. Both arrivals disappear regardless of whether the recurrence is zero. For transverse coordinate zero, tau=a/(c-v).",
+    "The shift X=u_n/R is exactly the original zero condition, not an independent constraint. Unshifted X=(u_n-n)/R gives unequal arrival times at any hypothetical positive zero, with the static difference proportional to n/R. No extra arithmetic restriction follows from choosing c or a common receiver speed.",
+    "The previous choice assigned the first virtual orbit speed c, while the sum could exceed c. If the combined source is interpreted as a moving physical position, rescale one gate to (68 alpha+sqrt68 beta+1/8)/(0.99 c) seconds. The uniform derivative bound of the radial shift is 1/8 per gate; triangle inequality guarantees speed <=0.99c. All original sampled positions and zero indices are preserved."
+  ],
+  "limitations": "Ideal flat-spacetime straight light rays, synchronized emission, identical inertial outward receiver speeds, illustrative radii and baseline. No physical measurement, no independent arithmetic information or new upper bound. At c no rest frame or massive receiver. No Lean verification."
+}

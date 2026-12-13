@@ -1,0 +1,164 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "input_hashes": {
+    "20261212_hard6_discrete_orbit_axis": "f951da30e7ff8571ef9ef934703e313bf28a654d186a1b6777192f4ad9994916",
+    "20261212_sol_hard6_comparison": "600a9e57e77939839a609c3c14b63e84c6c41f93d443e3896d1d0dc2e041211d",
+    "20261212_phase_global_certificate": "ac380d83c0f4ba55f914cbff83f4bf2815f002d650e192accf55bea3c8c66921",
+    "20261213_hard6_kepler_normal_rotation": "18238127a1c0ab50312e456c11335cd8e4840fbd6e32da3212070a559c63a2c6",
+    "20261213_hard6_lower_bound_dependence": "4c81a21b812e8addd10c3dc801fcee3dd5ea857366ef04ca8f89e5dcf1843c8c",
+    "20261213_hard6_joint_full_root_contact": "0c4a5e84b3f45176704a6fd8670a0ae5fe93310503d00a8989dd779a35d54578",
+    "20261213_hard6_upper_only_subspace_triangle": "65c4d4d34ad1d85fb66840503f9b37813f48ba0cf399e2e03bc6dbcfa6184280",
+    "20261213_hard6_three_upper_routes": "65a21b50bfe21aa6ff79738d5aa6f573b77853aafadbfa0dfbb39689d6e33070",
+    "20261213_hard6_circular_propagator_two_observations": "42ccb18cfabf6494df1b8703b701ae50a2d89d9e7af839703fa00bcb07b82cfd"
+  },
+  "former": {
+    "formula": "8Re(A^n)+4Re(B^n)+n",
+    "order": 6,
+    "gate": 36,
+    "global_complete": true,
+    "zeros": [],
+    "axis_prime": 23,
+    "valuation_identity": "v23(F_old(n))=v23(n) for n=36 mod48",
+    "axis_checks": 11,
+    "valuation_controls": 40
+  },
+  "current": {
+    "formula": "68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+    "order": 6,
+    "gate": 4,
+    "global_complete": false,
+    "axis_table_columns": [
+      "n mod528",
+      "Re A^n",
+      "Im A^n",
+      "Re B^n",
+      "Im B^n",
+      "S mod23"
+    ],
+    "axis_table": [
+      [
+        4,
+        10,
+        15,
+        0,
+        16,
+        4
+      ],
+      [
+        52,
+        22,
+        10,
+        0,
+        3,
+        18
+      ],
+      [
+        100,
+        7,
+        22,
+        0,
+        2,
+        12
+      ],
+      [
+        148,
+        20,
+        7,
+        0,
+        9,
+        8
+      ],
+      [
+        196,
+        21,
+        20,
+        0,
+        6,
+        13
+      ],
+      [
+        244,
+        14,
+        21,
+        0,
+        4,
+        1
+      ],
+      [
+        292,
+        17,
+        14,
+        0,
+        18,
+        16
+      ],
+      [
+        340,
+        19,
+        17,
+        0,
+        12,
+        3
+      ],
+      [
+        388,
+        5,
+        19,
+        0,
+        8,
+        2
+      ],
+      [
+        436,
+        11,
+        5,
+        0,
+        13,
+        9
+      ],
+      [
+        484,
+        15,
+        11,
+        0,
+        1,
+        6
+      ]
+    ],
+    "axis_checks": 11,
+    "consequence": "23 does not divide n at a zero; the old adaptive valuation contradiction does not transfer."
+  },
+  "energy": {
+    "normalized_amplitudes_old": [
+      8,
+      4
+    ],
+    "normalized_amplitudes_current": [
+      "68",
+      "sqrt(68)"
+    ],
+    "invariants": "X'^2+alpha^2 X^2=alpha^2 A1^2; Y'^2+beta^2 Y^2=beta^2 A2^2",
+    "force": "F''=-beta^2 F-(alpha^2-beta^2)X",
+    "single_variable_potential_exists": false,
+    "zero_curve_accessible": true,
+    "old_near_zero_speed_abs_lower": 1,
+    "current_near_zero_speed_abs_lower": 19,
+    "exact_energy_controls": 172
+  },
+  "comparison": "Former solved by synchronized finite-field axis and adaptive prime valuation, not merely by orbital geometry. Current has same characteristic roots but different coefficients, imaginary projection and incompatible gate.",
+  "priorities": [
+    "Find an adaptive prime-valuation obstruction covering every surviving index, rather than a fixed finite sieve.",
+    "Seek effective separation for the existing 13-adic contact or an independent low-height observation.",
+    "Do not treat new geometric observables derived from the same phases as independent constraints."
+  ],
+  "lower_bound_increased": false,
+  "upper_bound_found_current": false,
+  "lean_verified": false,
+  "proof": [
+    "The archived global certificate for former_Sol is 20261212_hard6_discrete_orbit_axis, not the earlier incomplete finite comparison. Exact mod48 cycles give gates 36 and4 respectively. Both A^12 and B^12 equal 21i modulo23, and their squares are real and nonzero. If n=36 mod48 and n=23^k*m with 23 not dividing m, then m=12 mod24 since 23=-1 mod24. Therefore the two real parts vanish mod23 at m. For any odd prime p, if p^s divides the real part of a Gaussian integer, s>=1, the binomial expansion of its p-th power shows p^(s+1) divides its real part: the pure real term has exponent p and all other real terms contain an odd positive power of that real coordinate and a binomial coefficient divisible by p. Iterating gives both real parts divisible by23^(k+1) at n. Hence v23(F_old(n))=k exactly, contradicting a zero. The only possible gate excludes n=0. This proves the former case globally.",
+    "For the current gate 4 mod48 the exact complete period modulo23 is covered by eleven rows modulo528. A^n has nonzero real part in every row, while B^n is pure imaginary; the coefficient -2 of its imaginary part also changes the measured projection. S(n) is nonzero modulo23 throughout the gate. If 23 divides n then F_new(n)=S(n)+n is nonzero modulo23, so a hypothetical zero is a 23-adic unit. This excludes only one index prime, not all indices. No new lower bound is computed.",
+    "For normalized real interpolation write X=A1 cos(theta), Y=A2 cos(phi), theta'=-alpha, phi'=-beta. A1,A2 are 8,4 for former and68,sqrt68 for current, absorbing the second coefficient phase. Each independent oscillator has constant energy (X'^2+alpha^2 X^2)/2, respectively for Y. Their sum projection F=X+Y satisfies F''=-beta^2 F-(alpha^2-beta^2)X. Since alpha!=beta, on the full phase torus F=0 occurs with X=Y=0 and also X=1,Y=-1; both values lie within both amplitude ranges. At these states F'' differs. Thus no single-valued autonomous potential of F alone reproduces this two-oscillator dynamics on the whole phase torus. By density of the two phases the same obstruction applies to a continuous force law on the actual orbit. The conserved two-dimensional energy permits the zero curve and is not an energy barrier. On |F|<=1 in the former case, |X|<=5 so |X'|>=alpha sqrt39>6 alpha and |Y'|<=4 beta, giving |F'|>1. In current case the earlier bound |F'|>19 applies. Both have transverse crossings, so this geometric distinction does not explain the earlier arithmetic solution.",
+    "The same characteristic recurrence is verified in both cases. The energy test and old proof reconstruction use exact arithmetic and rational certified bounds from prior audits. No current zero is found or excluded beyond the earlier lower bound by this work. The previous report's at-most-one-root and lower bound remain separate from any effective upper bound. No Lean formalization is claimed."
+  ],
+  "elapsed_seconds": 0.09711309988051653
+}

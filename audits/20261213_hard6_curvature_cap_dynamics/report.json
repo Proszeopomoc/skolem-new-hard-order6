@@ -1,0 +1,48 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_report_sha256": "b05f656fe46aaf33de205f594af58919e6c9d71b47ec8644aea2d652b48ee4a0",
+  "angular_frequencies_per_gate": [
+    0.3141455689350376,
+    0.21372774488524424
+  ],
+  "both_normalized_reflected_curves": {
+    "speed": [
+      "9.5",
+      "12"
+    ],
+    "signed_curvature": [
+      "-1/19",
+      "-1/60"
+    ],
+    "curvature_derivative_abs_upper": "2/25",
+    "angular_velocity": [
+      "-2/5",
+      "-23/100"
+    ]
+  },
+  "normalized_cap_area_bounds": "|S_normalized|^3/468 < P < |S_normalized|^3/336 for 0<|S_normalized|<=1",
+  "cap_derivative_bounds": "0.47*a^2<|dP/dt|<0.9*a^2, sign same as d|S_normalized|/dt, a=|S_normalized|/2",
+  "raw_cap_area_at_hypothetical_zero": "n^3/(468*65^(n/2)) < P_raw < n^3/(336*65^(n/2))",
+  "cubic_crossing_order": "P(t)/|t-t0|^3 tends to |S_normalized'(t0)|^3/(12*r(t0)) at unshifted real crossings",
+  "actual_curve_controls": 172,
+  "synthetic_near_crossing_controls": 1024,
+  "observed_signed_curvature_range": [
+    -0.03689715633718996,
+    -0.023690463032998398
+  ],
+  "observed_angular_velocity_range": [
+    -0.38699375023815646,
+    -0.2570678355689105
+  ],
+  "lower_bound_increased": false,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "On the gate interpolate theta=A0-alpha*t, psi=B0-beta*t, where t=(n-4)/48. Set p=34 exp(i theta), b=(4+i)exp(i psi), w_sigma=p+b for sigma=1 and p+conj(b) for sigma=-1. Both real parts equal S(n)/(2R) at integral t, R=65^(n/2). The derivative vectors are v=-i alpha p-i sigma beta q, acceleration=-alpha^2 p-beta^2 q, jerk=i alpha^3 p+i sigma beta^3 q. The normalized radius is between 29 and39. By triangle inequality and rational angle bounds, 9.5<|v|<12. The signed cross product of velocity and acceleration is -(34^2 alpha^3+17 sigma beta^3+34 sqrt17 alpha sigma beta (alpha+sigma beta) cos(relative phase)); its magnitude lies between29 and43 with negative sign. Thus signed curvature K/|v|^3 is between -1/19 and -1/60. Differentiating gives det(v,jerk)/|v|^3-3K dot(v,acc)/|v|^5, bounded in absolute value by 2/25. These hold for all real t and both branches.",
+    "Factor w_sigma=p(1+z) with |z|=sqrt17/34<1/8; |z'|<=|alpha-sigma beta|/8. Its argument derivative differs from -alpha by at most |alpha-sigma beta|/7. This bounds angular velocity between -2/5 and -23/100. The signed area swept per unit t is det(w,v)/2=r^2 omega/2, strictly negative and bounded away from zero. These are geometric bounds on normalized interpolated orbits, not the original expanding curve.",
+    "For both branches define a=|Re w|=|S_normalized|/2, r=|w|, cap P=r^2 asin(a/r)-a sqrt(r^2-a^2). Its partial derivative in a is 2a^2/sqrt(r^2-a^2), so P=integral_0^a 2u^2/sqrt(r^2-u^2) du. If a<=1/2 then r>29 and sqrt(r^2-a^2)>28, r<39, giving |S_normalized|^3/468<P<|S_normalized|^3/336. The raw cap scales by R^2. At a hypothetical zero S_normalized=-n/R, so n^3/(468R)<P_raw<n^3/(336R). This sharpens the previous rectangle bound by a constant factor but is not a new exclusion.",
+    "When 0<|S_normalized|<=1, |cos theta|<10/68 and |sin theta|>0.98, so 19<|S_normalized'|<24. Then 9.5<|a'|<12 and |r'|<=12. Differentiating the integral in r bounds |P_r| by (2/3)*a^3*39/28^3. Consequently the term P_a*a' dominates P_r*r'; 0.47*a^2<|P'|<0.9*a^2 and sign P'=sign a'. The local area minimum is exactly the unshifted real crossing. At a crossing t0, P(t) is asymptotic to |S_normalized'(t0)|^3 |t-t0|^3/(12*r(t0)). This proves that using area or its derivative alone changes the order of smallness but cannot supply an independent restriction on the distance from a crossing to an integral gate index.",
+    "No discrete lattice quantization of curved segment area or of curvature is justified. The real interpolations have transverse crossings; strict nonzero curvature and angular velocity coexist with them. A new arithmetic estimate on proximity of integer t to those crossings is still necessary. All numerical checks validate bounds, not a global index exclusion."
+  ],
+  "elapsed_seconds": 0.05308929970487952
+}

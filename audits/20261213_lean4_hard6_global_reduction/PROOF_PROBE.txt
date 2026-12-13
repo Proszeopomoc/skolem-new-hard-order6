@@ -1,0 +1,73 @@
+
+-- Deliberately separate proof search; this is not part of the proved file.
+set_option maxHeartbeats 120000 in
+example : Orbital.RemainingCRT := by
+  intro j hj
+  have hz : Orbital.newer (2*(1082+1560*j)) = 0 := by
+    rw [Orbital.joint,hj]
+    omega
+  have hcert := Orbital.zero_certificate _ hz
+  have hgate := Orbital.gate_bundle _ hz
+  have hcontact := Orbital.split_contact _ hz
+  first | omega | grind | skip
+  trace_state
+  done
+
+
+Compiler output (separate intentionally incomplete proof attempt):
+'Orbital.step_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.at_most_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.global_iff_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.zero_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.split_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.new_initial' does not depend on any axioms
+'Orbital.split_gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.gate_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.new_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.recurrence_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.crt_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.rectangle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.global_iff_remaining_crt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbital.recurrence_global_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+C:\Users\Michal\AppData\Local\Temp\Hard6GlobalProofProbe.lean:526:2: error: unsolved goals
+j : Nat
+hj :
+  Orbital.dot (Orbital.weighted (Orbital.gp Orbital.U (2 * (1082 + 1560 * j))))
+      (Orbital.gp Orbital.V (2 * (1082 + 1560 * j))) =
+    -ÔćĹ(1082 + 1560 * j)
+hz : Orbital.newer (2 * (1082 + 1560 * j)) = 0
+hcert :
+  2 * (1082 + 1560 * j) % 48 = 4 Ôłž
+    (ÔłÇ (m : Nat), Orbital.newer m = 0 Ôćĺ m = 2 * (1082 + 1560 * j)) Ôłž
+      Ôłâ k,
+        2 * (1082 + 1560 * j) = 2 * k Ôłž
+          k % 24 = 2 Ôłž
+            Orbital.dot (Orbital.weighted (Orbital.gp Orbital.U (2 * k))) (Orbital.gp Orbital.V (2 * k)) = -ÔćĹk Ôłž
+              Ôłâ K, K * K = Orbital.norm (Orbital.weighted (Orbital.gp Orbital.U (2 * k))) * 13 ^ (2 * k) - ÔćĹk * ÔćĹk
+hgate :
+  2 * (1082 + 1560 * j) % 48 = 4 Ôłž
+    2 * (1082 + 1560 * j) % 5 = 4 Ôłž
+      2 * (1082 + 1560 * j) % 13 = 6 Ôłž ÔłÇ (m : Nat), Orbital.newer m = 0 Ôćĺ m = 2 * (1082 + 1560 * j)
+hcontact : Ôłâ c, Orbital.splitTerm (2 * (1082 + 1560 * j)) = Orbital.mul (Orbital.gp Orbital.V (2 * (1082 + 1560 * j))) c
+ÔŐó False
+j : Nat
+hj :
+  Orbital.dot (Orbital.weighted (Orbital.gp Orbital.U (2 * (1082 + 1560 * j))))
+      (Orbital.gp Orbital.V (2 * (1082 + 1560 * j))) =
+    -ÔćĹ(1082 + 1560 * j)
+hz : Orbital.newer (2 * (1082 + 1560 * j)) = 0
+hcert :
+  2 * (1082 + 1560 * j) % 48 = 4 Ôłž
+    (ÔłÇ (m : Nat), Orbital.newer m = 0 Ôćĺ m = 2 * (1082 + 1560 * j)) Ôłž
+      Ôłâ k,
+        2 * (1082 + 1560 * j) = 2 * k Ôłž
+          k % 24 = 2 Ôłž
+            Orbital.dot (Orbital.weighted (Orbital.gp Orbital.U (2 * k))) (Orbital.gp Orbital.V (2 * k)) = -ÔćĹk Ôłž
+              Ôłâ K, K * K = Orbital.norm (Orbital.weighted (Orbital.gp Orbital.U (2 * k))) * 13 ^ (2 * k) - ÔćĹk * ÔćĹk
+hgate :
+  2 * (1082 + 1560 * j) % 48 = 4 Ôłž
+    2 * (1082 + 1560 * j) % 5 = 4 Ôłž
+      2 * (1082 + 1560 * j) % 13 = 6 Ôłž ÔłÇ (m : Nat), Orbital.newer m = 0 Ôćĺ m = 2 * (1082 + 1560 * j)
+hcontact : Ôłâ c, Orbital.splitTerm (2 * (1082 + 1560 * j)) = Orbital.mul (Orbital.gp Orbital.V (2 * (1082 + 1560 * j))) c
+ÔŐó False
+PROBE_EXIT=1

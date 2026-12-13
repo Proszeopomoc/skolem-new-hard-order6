@@ -1,0 +1,30 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_report_sha256": "c43ad6b6c9ce0832d04a9bf64b9b3c0fcc30d9a6ae6bdda22e96240f686c5692",
+  "common_diagonal": "W=34 A^n+conj((4+i)B^n)=V^n*C; Wprime=34 A^n+(4+i)B^n=U^n*C5",
+  "exact_minus": "Im(W)-Im(Wprime)=-2 Im((4+i)B^n)",
+  "simultaneous_congruences": "T13=s*Im(V^n)/Re(V^n) mod 13^n; T5=s*Im(U^n)/Re(U^n) mod 5^n",
+  "reduced_area_discriminant": "D=4624*5^n*q-(1139*5^n+q)^2, q=norm(Cstar)",
+  "necessary_conditions": "D nonnegative square; reconstructed Gaussian coordinates integral; T5 congruence; weighted B divisible by 4+i",
+  "maximum_triangle_candidates_per_n": 2,
+  "original_tested": 85,
+  "original_outcomes": {
+    "triangle inequality": 85
+  },
+  "original_exact_survivors": [],
+  "positive_controls": 85,
+  "exact_area_controls": 85,
+  "exact_inverse_controls": 85,
+  "synthetic_annulus_pass_area_fail": 85,
+  "synthetic_discriminant_constant": 78319,
+  "elapsed_seconds": 1.2247196999378502,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "For even n put u=U^n,v=V^n, A_n=u*v, B_n=u*conj(v). Let W=34 A_n+conj((4+i)B_n)=v*C and Wprime=34 A_n+(4+i)B_n=u*C5. They share real coordinate s=S_n/2 and their imaginary coordinates T,Z satisfy T+Z=68 Im(A_n), T-Z=-2 Im((4+i)B_n). At an original zero s=-n/2. Gaussian division by v or u gives the two stated congruences, since their real coordinates are invertible modulo their respective norms.",
+    "At n>=10 even, |W|<=39 sqrt(65^n), and 2*39 sqrt(65^n)<13^n by the previous triangle audit. Hence T is the unique centered residue modulo 13^n. Let Cstar=(s+iT)/v, q=norm(Cstar), M=5^n, R2=65^n. The two sides of the triangle have lengths 34 sqrt(R2) and sqrt(17 R2). Write A_n=a+ib and (4+i)B_n=d+ie. Then d=s-34a, e=34b-T. The equations a^2+b^2=R2 and d^2+e^2=17 R2 give 68(s*a+T*b)=1139 R2+s^2+T^2=E. The determinant Q=68(s*b-T*a) satisfies Q^2=4624 R2*(s^2+T^2)-E^2 = (13^n)^2 D. Since Q is integer and 13^n divides Q whenever its square is divisible by 13^(2n), D must be a nonnegative integer square. This is the squared area constraint for the triangle (Q=4 times its signed area).",
+    "With Q=+/-13^n sqrt(D), solve a=(sE-TQ)/(68*(s^2+T^2)), b=(TE+sQ)/(68*(s^2+T^2)). There are at most two points. The second triangle imposes Z=68b-T and Z congruent to s*Im(u)/Re(u) modulo 5^n. All coordinates must be integral and division of d+ie by 4+i must be integral. These conditions are necessary for the original zero; comparing the two recovered roots with the original powers gives exact equivalence. There is also a unique direct inverse 1139*u=34*Cstar-(4-i)*conj(Cstar), which supplies an alternative exact readout.",
+    "Synthetic negative controls Cstar=34u lie inside the prior annulus and satisfy the centered congruence for s=Re(v*Cstar). Their discriminant is 78319*(5^n)^2, not a square since 279^2<78319<280^2. Therefore the area test is strictly stronger than merely checking the annulus on general inputs, without asserting any new exclusion for the original indices beyond the earlier finite filters."
+  ],
+  "limitations": "For the original target all tested indices already fail a triangle inequality, so no additional original index was excluded by the later tests in this finite range. No proof that the reduced discriminant is nonsquare at every hypothetical zero above the prior lower bound. Original recurrence unchanged. No Lean verification; no novelty claim."
+}

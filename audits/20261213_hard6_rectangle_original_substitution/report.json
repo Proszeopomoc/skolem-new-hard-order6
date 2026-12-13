@@ -1,0 +1,126 @@
+{
+  "original": "u_n=68Re((8+i)^n)+8Re((-4+7i)^n)-2Im((-4+7i)^n)+n",
+  "prior_sha256": "9f3cfaf8662152866c6a4409aedf73569ec0987dea7a604e542af250f7865561",
+  "substitution": "x+iy=34(8+i)^n, v+iw=(4+i)(-4+7i)^n, a=|x+v|=|u_n-n|/2, t=min(|y-w|,|y+w|), z=max(|y-w|,|y+w|)",
+  "exact_integer_rectangle": "width=2a=|u_n-n|, height=z-t, area=2a(z-t); (z-t)(z+t)=4|yw|",
+  "zero_condition": "On the necessary gate n=4 mod48, u_n=0 iff 2a=n (sign follows from 2s=44 mod48).",
+  "conditional_arc_lattice": "For u_n=0, both caps have no interior integral points: y(2T+y)=a\u00b2-x\u00b2 and 0<y<1.",
+  "conditional_gap_irrational": "At every integer x with |x|<a the positive gap g(x) is an algebraic integer strictly below 1, hence irrational. In particular g(0) and g(a/2).",
+  "denominator_bound": "For any rational interior point (X/q,Y/q) on either cap in primitive common denominator q, q>2T/a\u00b2>224*65^(n/2)/n\u00b2 at a zero. Every prime divisor of q is 1 mod4.",
+  "actual_samples": [
+    {
+      "n": 4,
+      "u_over_R": 54.13491124260355,
+      "width_over_R": 54.13396449704142,
+      "t_over_R": 13.208757396449704,
+      "z_over_R": 19.238106508875738,
+      "gap_over_R": 2.9400079152984664,
+      "area_ratio": 0.7882826635105005
+    },
+    {
+      "n": 52,
+      "u_over_R": 62.64243674963283,
+      "width_over_R": 62.64243674963283,
+      "t_over_R": 2.6538191908808977,
+      "z_over_R": 9.739188615823828,
+      "gap_over_R": 5.718349449067924,
+      "area_ratio": 0.9067682263420381
+    },
+    {
+      "n": 100,
+      "u_over_R": 64.79861622083956,
+      "width_over_R": 64.79861622083956,
+      "t_over_R": 0.5274469582814205,
+      "z_over_R": 8.346410382108047,
+      "gap_over_R": 6.7654616882094345,
+      "area_ratio": 0.9340389725847967
+    },
+    {
+      "n": 148,
+      "u_over_R": 60.47519389969154,
+      "width_over_R": 60.47519389969154,
+      "t_over_R": 10.537707192221795,
+      "z_over_R": 18.734455425322,
+      "gap_over_R": 4.646977120167623,
+      "area_ratio": 0.8147403999312461
+    },
+    {
+      "n": 196,
+      "u_over_R": 50.185318377109894,
+      "width_over_R": 50.185318377109894,
+      "t_over_R": 19.30191002083017,
+      "z_over_R": 27.503442425118067,
+      "gap_over_R": 2.629050961448693,
+      "area_ratio": 0.7411161145211447
+    },
+    {
+      "n": 244,
+      "u_over_R": 35.028275075542396,
+      "width_over_R": 35.028275075542396,
+      "t_over_R": 25.962103113917074,
+      "z_over_R": 33.79520134315533,
+      "gap_over_R": 1.0865365038333175,
+      "area_ratio": 0.6964523866684271
+    }
+  ],
+  "actual_controls": 86,
+  "conditional_geometry_samples": [
+    {
+      "n": 292,
+      "gap_decimal_exponent": -262.8492539938206,
+      "rho_error_decimal_exponent": -529.0787645797707,
+      "rational_denominator_bits": [
+        1754,
+        1753
+      ]
+    },
+    {
+      "n": 340,
+      "gap_decimal_exponent": -306.30492337139054,
+      "rho_error_decimal_exponent": -615.9769356316594,
+      "rational_denominator_bits": [
+        2043,
+        2044
+      ]
+    },
+    {
+      "n": 388,
+      "gap_decimal_exponent": -349.72661629869754,
+      "rho_error_decimal_exponent": -702.8027120029509,
+      "rational_denominator_bits": [
+        2332,
+        2332
+      ]
+    },
+    {
+      "n": 772,
+      "gap_decimal_exponent": -697.0895887873472,
+      "rho_error_decimal_exponent": -1398.4319113946144,
+      "rational_denominator_bits": [
+        4642,
+        4643
+      ]
+    },
+    {
+      "n": 820,
+      "gap_decimal_exponent": -740.5178229408101,
+      "rho_error_decimal_exponent": -1485.4046601447617,
+      "rational_denominator_bits": [
+        4931,
+        4932
+      ]
+    }
+  ],
+  "rational_point_controls": 10,
+  "lower_bound_increased": false,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "Substitution is exact for every nonnegative n: 2(x+v)=u_n-n, and the two reflected chord circles have squared radii a\u00b2+t\u00b2 and a\u00b2+z\u00b2. On the gate n=4 mod48 the earlier congruence gives 2s=44 mod48, while n=4 mod48. Therefore 2a=n implies 2s=-n, not +n; the rectangle width condition is equivalent to zero. The integer rectangle using centers has sides 2a and z-t and preserves this chord; its height is not the small gap D.",
+    "At a zero a=n/2 and 28R<t<z<39R, where R=65^(n/2), by the earlier exact amplitude estimates. For each T=t,z, an upper arc point has y=sqrt(T\u00b2+a\u00b2-x\u00b2)-T. For |x|<a, 0<y<a\u00b2/(2T)<n\u00b2/(224R)<1 for all positive gate indices. Consequently no such point has integral y. At integer x, each height is an algebraic integer because the radicand is integral. Their difference g(x) is also an algebraic integer and satisfies 0<g(x)<1. A rational algebraic integer is integral, so g(x) is irrational. In particular x=0 and x=a/2 are integral, since a=n/2 is even. This rules out a rational-height rectangle at those coordinates; it does not force the actual height to be rational.",
+    "For an interior rational point x=X/q,y=Y/q with gcd(X,Y,q)=1 and q positive, Y>=1 and y<a\u00b2/(2T), so q>2T/a\u00b2>224R/n\u00b2. The circle equation becomes X\u00b2+Y\u00b2+2TYq=a\u00b2q\u00b2. Reducing modulo any odd prime p|q gives X\u00b2+Y\u00b2=0 modp. If p=3 mod4 then both X,Y vanish modp, contradicting primitivity. If q is even, X,Y have the same parity and primitivity forces both odd; reducing modulo4 gives 2=0 mod4, impossible. Thus all prime divisors of q are 1 mod4.",
+    "The rational-point obstruction is not an absence of rational points: choose any even integer k>T/a and take the secant of slope 1/k from (-a,0). Its second intersection is x=-a+2k(ak-T)/(k\u00b2+1), y=2(ak-T)/(k\u00b2+1), strictly interior, rational and with positive y<1 in the thin regime. The common reduced denominator divides k\u00b2+1. These exact examples illustrate why the rational lattice does not force integrality, and why a small rational-height bound cannot simply be assumed.",
+    "Finite controls use actual sequence coordinates for all old gate samples, without scanning new indices. Conditional geometry samples explicitly replace the actual chord by n/2 while retaining real sequence centers when they satisfy the thin-regime bounds; they are not actual zeros. No upper bound on the index follows without an independent polynomial bound on a required rational denominator or a proof of rationality of the gap. No Lean formalization."
+  ],
+  "elapsed_seconds": 0.09448180021718144
+}

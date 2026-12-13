@@ -1,0 +1,257 @@
+{
+  "source": "https://skolem.mpi-sws.org/ (live HTML New Hard order-6, 2026-12-12)",
+  "initial": [
+    76,
+    499,
+    4134,
+    37393,
+    228720,
+    1799543
+  ],
+  "coefficients": [
+    10,
+    -19,
+    532,
+    -5267,
+    8970,
+    -4225
+  ],
+  "prefix_inclusive": 4096,
+  "exact_zeros": [],
+  "sign_counts": [
+    2054,
+    2043
+  ],
+  "phase_candidates": [],
+  "collective_geometry_signal": "[107.952253582764510827794984445305116265197925563116590891 +/- 5.18e-55]",
+  "collective_eval_us": 44633.8,
+  "prime_weight_signal_enclosure": "[93.9 +/- 0.0609]",
+  "moduli": [
+    {
+      "m": 2,
+      "preperiod": 0,
+      "period": 2,
+      "tail_zero_classes": 1,
+      "prefix_zeros": []
+    },
+    {
+      "m": 3,
+      "preperiod": 0,
+      "period": 24,
+      "tail_zero_classes": 8,
+      "prefix_zeros": []
+    },
+    {
+      "m": 4,
+      "preperiod": 0,
+      "period": 4,
+      "tail_zero_classes": 1,
+      "prefix_zeros": []
+    },
+    {
+      "m": 5,
+      "preperiod": 1,
+      "period": 20,
+      "tail_zero_classes": 4,
+      "prefix_zeros": []
+    },
+    {
+      "m": 6,
+      "preperiod": 0,
+      "period": 24,
+      "tail_zero_classes": 4,
+      "prefix_zeros": []
+    },
+    {
+      "m": 7,
+      "preperiod": 0,
+      "period": 168,
+      "tail_zero_classes": 24,
+      "prefix_zeros": []
+    },
+    {
+      "m": 8,
+      "preperiod": 0,
+      "period": 8,
+      "tail_zero_classes": 1,
+      "prefix_zeros": []
+    },
+    {
+      "m": 9,
+      "preperiod": 0,
+      "period": 72,
+      "tail_zero_classes": 8,
+      "prefix_zeros": []
+    },
+    {
+      "m": 10,
+      "preperiod": 1,
+      "period": 20,
+      "tail_zero_classes": 2,
+      "prefix_zeros": []
+    },
+    {
+      "m": 11,
+      "preperiod": 0,
+      "period": 264,
+      "tail_zero_classes": 24,
+      "prefix_zeros": []
+    },
+    {
+      "m": 12,
+      "preperiod": 0,
+      "period": 24,
+      "tail_zero_classes": 2,
+      "prefix_zeros": []
+    },
+    {
+      "m": 13,
+      "preperiod": 1,
+      "period": 156,
+      "tail_zero_classes": 12,
+      "prefix_zeros": []
+    },
+    {
+      "m": 14,
+      "preperiod": 0,
+      "period": 168,
+      "tail_zero_classes": 12,
+      "prefix_zeros": []
+    },
+    {
+      "m": 15,
+      "preperiod": 1,
+      "period": 120,
+      "tail_zero_classes": 8,
+      "prefix_zeros": []
+    },
+    {
+      "m": 16,
+      "preperiod": 0,
+      "period": 16,
+      "tail_zero_classes": 1,
+      "prefix_zeros": []
+    },
+    {
+      "m": 17,
+      "preperiod": 0,
+      "period": 272,
+      "tail_zero_classes": 16,
+      "prefix_zeros": []
+    },
+    {
+      "m": 18,
+      "preperiod": 0,
+      "period": 72,
+      "tail_zero_classes": 4,
+      "prefix_zeros": []
+    },
+    {
+      "m": 19,
+      "preperiod": 0,
+      "period": 2280,
+      "tail_zero_classes": 120,
+      "prefix_zeros": []
+    },
+    {
+      "m": 20,
+      "preperiod": 1,
+      "period": 20,
+      "tail_zero_classes": 1,
+      "prefix_zeros": []
+    },
+    {
+      "m": 21,
+      "preperiod": 0,
+      "period": 168,
+      "tail_zero_classes": 8,
+      "prefix_zeros": []
+    },
+    {
+      "m": 22,
+      "preperiod": 0,
+      "period": 264,
+      "tail_zero_classes": 12,
+      "prefix_zeros": []
+    },
+    {
+      "m": 23,
+      "preperiod": 0,
+      "period": 12144,
+      "tail_zero_classes": 528,
+      "prefix_zeros": []
+    },
+    {
+      "m": 24,
+      "preperiod": 0,
+      "period": 24,
+      "tail_zero_classes": 1,
+      "prefix_zeros": []
+    },
+    {
+      "m": 25,
+      "preperiod": 2,
+      "period": 100,
+      "tail_zero_classes": 4,
+      "prefix_zeros": []
+    },
+    {
+      "m": 26,
+      "preperiod": 1,
+      "period": 156,
+      "tail_zero_classes": 6,
+      "prefix_zeros": []
+    },
+    {
+      "m": 27,
+      "preperiod": 0,
+      "period": 216,
+      "tail_zero_classes": 8,
+      "prefix_zeros": []
+    },
+    {
+      "m": 28,
+      "preperiod": 0,
+      "period": 168,
+      "tail_zero_classes": 6,
+      "prefix_zeros": []
+    },
+    {
+      "m": 29,
+      "preperiod": 0,
+      "period": 406,
+      "tail_zero_classes": 14,
+      "prefix_zeros": []
+    },
+    {
+      "m": 30,
+      "preperiod": 1,
+      "period": 120,
+      "tail_zero_classes": 4,
+      "prefix_zeros": []
+    },
+    {
+      "m": 31,
+      "preperiod": 0,
+      "period": 29760,
+      "tail_zero_classes": 960,
+      "prefix_zeros": []
+    },
+    {
+      "m": 32,
+      "preperiod": 0,
+      "period": 32,
+      "tail_zero_classes": 1,
+      "prefix_zeros": []
+    },
+    {
+      "m": 48,
+      "preperiod": 0,
+      "period": 48,
+      "tail_zero_classes": 1,
+      "prefix_zeros": []
+    }
+  ],
+  "global_zero_status": "UNRESOLVED",
+  "limitations": "Collective scalar calculated directly from the recurrence using known dilogarithm identities. Nonzero scalar does not imply absence of zero coefficients. Prime damping only bounded by prefix and tail. Exact prefix and phase gate enumerate 4097 indices; no global zero certificate. Modular checks only individual small moduli, not strongest existing solver. Public site labels this New Hard; no independent exhaustive verification of open status. No unknown zero location supplied, no changes to input."
+}

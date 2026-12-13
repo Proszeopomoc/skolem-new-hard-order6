@@ -1,0 +1,183 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "input_hashes": {
+    "20261213_hard6_exact_circle_phase_selector": "290a13f7512789047268956eb5c890941cf9a70b0583e6d29e4114f404b0a6c7",
+    "20261213_hard6_reflection_contact": "b3e5f311a08d9d7ad935e410f95fb8a621c61de748d42952ffdef7c660625e28",
+    "20261213_hard6_upper_only_subspace_triangle": "65c4d4d34ad1d85fb66840503f9b37813f48ba0cf399e2e03bc6dbcfa6184280",
+    "20261213_hard6_mixed_newton_tail_word": "3a010bf28bf3dba463d4662dd4b3499a0dea70e26e665b4a4a06dccd86b5138b"
+  },
+  "padic": {
+    "logarithmic_form": "log_13(-a^n*q_n/n), a=8-i, q_n=34+(4+i)*(U/conj(U))^n",
+    "at_zero_valuation": "n",
+    "moving_target_height_bounds": "(n/2)*ln(5)+ln(29)<h(q_n)<(n/2)*ln(5)+ln(39)",
+    "height_controls": 86,
+    "logarithm_controls": 7,
+    "observed_valuation_range": [
+      1,
+      2
+    ],
+    "conditional_C": "2^37744",
+    "conditional_statement": "If v13(n-alpha13)<=C*log_13(n) for all admissible n>=2^37759, C<=2^37744, then no zero exists (using prior lower bound). No such estimate established.",
+    "log13_of_existing_lower_exponent": 10203.922473021166
+  },
+  "positivity": {
+    "sequence": "P_k=S(2k)^2-65^k",
+    "distinct_roots": 10,
+    "degree": 10,
+    "characteristic_coefficients_ascending": [
+      27883916671284601415195465087890625,
+      -427797722662261329851135253906250,
+      -17687829480619139142919921875,
+      -9225272084725064606875000,
+      11210777687897891431250,
+      -216786495201061500,
+      60183064902610,
+      -148873075064,
+      6262509,
+      694,
+      1
+    ],
+    "roots": [
+      {
+        "root": [
+          3713,
+          2016
+        ],
+        "coefficient": [
+          1156,
+          0
+        ]
+      },
+      {
+        "root": [
+          4225,
+          0
+        ],
+        "coefficient": [
+          2346,
+          0
+        ]
+      },
+      {
+        "root": [
+          -1183,
+          -4056
+        ],
+        "coefficient": [
+          272,
+          68
+        ]
+      },
+      {
+        "root": [
+          -2975,
+          3000
+        ],
+        "coefficient": [
+          272,
+          -68
+        ]
+      },
+      {
+        "root": [
+          3713,
+          -2016
+        ],
+        "coefficient": [
+          1156,
+          0
+        ]
+      },
+      {
+        "root": [
+          -2975,
+          -3000
+        ],
+        "coefficient": [
+          272,
+          68
+        ]
+      },
+      {
+        "root": [
+          -1183,
+          4056
+        ],
+        "coefficient": [
+          272,
+          -68
+        ]
+      },
+      {
+        "root": [
+          -2047,
+          3696
+        ],
+        "coefficient": [
+          15,
+          8
+        ]
+      },
+      {
+        "root": [
+          -2047,
+          -3696
+        ],
+        "coefficient": [
+          15,
+          -8
+        ]
+      },
+      {
+        "root": [
+          65,
+          0
+        ],
+        "coefficient": [
+          -1,
+          0
+        ]
+      }
+    ],
+    "recurrence_controls": 70,
+    "expansion_controls": 80,
+    "eventual_positivity": "Unconditional by ordinary subspace theorem; no effective threshold from this result.",
+    "effective_order9_theorem_applies": false
+  },
+  "elimination": {
+    "radius_free_equation": "b^2-d^2=c^2-a^2=(c-a)*(c+a)",
+    "relaxed_family": "u=(2-i)^4, v=z+iw, A'=uv, B'=u*conj(v); 242z-713w=n/2",
+    "parameter_step": [
+      139035,
+      47190
+    ],
+    "radius_valuation_at5": 4,
+    "controls": 5,
+    "examples": [
+      {
+        "n": 2164,
+        "z": 69301,
+        "w": 23520,
+        "radius_squared": 3347386875625
+      }
+    ],
+    "conclusion": "Removing R^2=65^n admits infinitely many spurious solutions for every n satisfying the three listed gate residues, even with exact phase selectors."
+  },
+  "lower_bound_increased": false,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "At a zero on the gate, the earlier split-prime identity gives v13(G13(n))=n, G13=n+34*(8-i)^n+(4+i)*(-4+7i)^n. In the 13-adic embedding i=5 mod13, a=8-i and B are units, and n=6 mod13 is a unit. Since B/a=-U/conj(U), n even yields G13=n+a^n*q_n with q_n=34+(4+i)*(U/conj(U))^n. Therefore x=-a^n*q_n/n is 1 mod13^n and v13(x-1)=n; the p-adic logarithm is isometric on 1+13Z13, hence v13(log13(x))=n. This transforms the contact into a logarithmic form but with moving algebraic input. Its reduced Gaussian denominator is conj(U)^n, because the numerator N=34*conj(U)^n+(4+i)*U^n is a unit modulo conj(U). With the usual absolute logarithmic Weil height on Q(i), h(q_n)=log(max(|N|,|conj(U)^n|))=log|N|. The triangle inequality gives the displayed strict height bounds. The standard fixed-input logarithm strategy does not give the needed sublinear estimate here. The reported p-adic Schanuel result is qualitative transcendence, not the required uniform irrationality measure for alpha13. No new root digits were computed.",
+    "For an explicit conditional target use the existing lower bound L=2^37759. Because log_13(L)<16384 and C<=2^37744, C log_13(L)<L/2. Since x/log_13(x) strictly increases for x>e, the same strict inequality C log_13(n)<n holds for every n>=L. A uniform estimate of that strength would therefore close the problem immediately. This is a sufficient hypothetical estimate, not an established one.",
+    "The four simple exponential terms of S(2k) have bases z_j^2. Squaring gives ten pair-products counted with multiplicity, but z_A*z_Abar=z_B*z_Bbar=65, yielding nine distinct squared products; their combined coefficients are all nonzero. Subtracting 65^k adds the tenth distinct root. The exact characteristic polynomial is monic integral and has degree ten; Vandermonde independence proves minimality. The non-effective eventual lower bound |S(n)|>65^(n/4) from the earlier subspace proof gives P_k>0 eventually. The published effective positivity theorem for simple integer LRS of order <=9 does not apply; the general simple ultimate-positivity decision theorem does not provide an effective threshold in this case. Thus the positivity conversion alone does not solve the cutoff.",
+    "Eliminating the common radius gives a^2+b^2=c^2+d^2 and the same linear equation. Set u=U^4=-7-24i, v=z+iw. The two complex points uv,u*conj(v) have equal squared norm 625*(z^2+w^2), and direct multiplication gives half the linear exponential sum -242z+713w. For any n=4 mod48,4 mod5,6 mod13 the integer equation 242z-713w=n/2 has solutions because gcd=1. Its free step is (713,242). Choose z=1,w=0 mod3 and mod5, and z=11,w=3 mod13. Each target pair satisfies the linear equation modulo the respective prime; the free step is nonzero modulo each and spans the one-dimensional kernel. CRT therefore selects exactly one free parameter mod195. Adding arbitrary multiples of195 preserves all constraints. These congruences ensure v has norm coprime to5, v in the V branch mod13 but not its conjugate, and v=1 mod3. Thus uv,u*conj(v) obey both exact phase selectors. However v5 of the squared norm equals4 identically, not n, for n>4. There are infinitely many such relaxed solutions at every such index. The omitted radial equation is indispensable and cannot be dropped merely because the phase congruences are retained.",
+    "The controls are exact Gaussian arithmetic, a finite logarithm truncation with precision 13^32, exact recurrence checks and explicit synthetic counterexamples. They are not candidate exclusions. No new lower bound, no effective upper bound, no Lean formalization."
+  ],
+  "sources": [
+    "https://aiproofwatch.com/updates/the-p-adic-schanuel-conjecture-861a4985",
+    "https://arxiv.org/abs/1309.1914",
+    "https://arxiv.org/abs/1309.1550",
+    "https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/"
+  ],
+  "elapsed_seconds": 0.013893700204789639
+}

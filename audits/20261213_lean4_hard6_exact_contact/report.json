@@ -1,0 +1,19 @@
+{
+  "bracket5_mod25": [
+    23,
+    6
+  ],
+  "bracket5_norm_mod25": 15,
+  "bracket13_mod13": [
+    5,
+    2
+  ],
+  "bracket13_norm_mod13": 3,
+  "reverse_residue_mod4": 0,
+  "reverse_residue_mod12": 3,
+  "negative_index_zero_excluded": true,
+  "lean_verified": false,
+  "upper_bound_found": false,
+  "lower_bound_increased": false,
+  "proof": "At an original zero, n=4 mod48 and n=4 mod5. Thus n=4 mod20 and mod12. The two reflected partial sums equal -U^n times bracket5 and -V^n times bracket13. Norm multiplicativity and the exact residue checks give v5(norm G5)=n+1 and v13(norm G13)=n. The rational negative-index extension has numerator rev(j)-j*65^j; at a zero both primes 5 and 13 divide rev(j), forcing incompatible residues. This does not exclude positive zeros."
+}

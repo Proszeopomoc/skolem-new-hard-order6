@@ -1,0 +1,27 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_report_sha256": "65c4d4d34ad1d85fb66840503f9b37813f48ba0cf399e2e03bc6dbcfa6184280",
+  "circle": "Z=U^n*(34*V^n+(4+i)*conj(V)^n), Re Z=S/2",
+  "radius": "29*65^(n/2)<|Z|<39*65^(n/2)",
+  "chord": "ell=|S|, endpoints Z and -conj(Z)",
+  "sagitta": "h=(ell/2)^2/(|Z|+|Im Z|)",
+  "cap_area_upper": "P<=ell*h<=ell^3/(4*|Z|)",
+  "hypothetical_zero": "ell=n, h<1, P<1/2 for all even n>=4",
+  "lattice_cap": "Only the two chord endpoints can lie on the circle inside the minor cap, if u_n=0. Other lattice points on the chord are collinear.",
+  "conditional_third_point_bound": "If a third distinct Gaussian integer on the same minor arc exists, |S|^3>=2*|Z|>58*65^(n/2), ruling out a zero.",
+  "known_gaussian_alternatives": "All points eps*U^(n-k)*conj(U)^k*D and their negative conjugates, 0<=k<=n, are outside the hypothetical minor cap except its endpoints.",
+  "exact_identity_checks": 516,
+  "gaussian_alternative_controls": 1720,
+  "synthetic_integer_caps": 86,
+  "elapsed_seconds": 0.5082423998974264,
+  "lower_bound_increased": false,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "For even n put u=U^n,v=V^n,D=34v+(4+i)conj(v), Z=uD=s+it. Since A=UV and B=-U conj(V), S=2s. Triangle inequality gives (34-sqrt17)*R<=|Z|<=(34+sqrt17)*R, with R=65^(n/2), hence 29R<|Z|<39R. The Gaussian points Z and W=-conj(Z) lie on the same circle, at the same imaginary coordinate, and chord length ell=2|s|=|S|.",
+    "Reflect vertically if needed to consider the minor circular cap above the horizontal chord. Set r=|Z|, h=r-|t|=s^2/(r+|t|). The cap is contained in the rectangle of width ell and height h, so P<=ell*h<=ell^3/(4r). At a zero ell=n. For even n>=4, 58*65^(n/2)>n^3 and 4*29*65^(n/2)>n^2 by induction in steps of two. Therefore P<1/2 and h<1. Any three distinct lattice points on a circle are noncollinear, so their triangle area, half the absolute nonzero integer determinant, is at least 1/2. If three points lie in the cap their triangle lies in the cap by convexity. This is impossible at a zero. Equivalently, if one independently forces a third lattice point on the minor arc then ell^3>=2r>58R, sufficient exponential separation. The two existing endpoints alone do not contradict the cap inequality.",
+    "For the natural Gaussian same-norm alternatives C=eps*U^(n-k)*conj(U)^k*D, C-Z=U^(n-k)*D*(eps*conj(U)^k-U^k). If C!=Z the final Gaussian integer has modulus at least one, so |C-Z|>=|D|*5^((n-k)/2)>=|D|>29*13^(n/2)>n for even n>=4. Negative conjugation maps this family to an analogous family with endpoint W. Any two points in the minor cap have distance at most its chord length (for a minor arc of angle <=pi, chord lengths increase with angle; convex hull has the same diameter). Thus at a zero none of these alternatives supplies the required third point. This rules out the obvious prime-swap construction as a route to the third point; it is not an exclusion of other possible arithmetic obstructions.",
+    "Synthetic integer endpoints (+/-n/2,34R) have radius between 29R and39R and an arbitrarily thin cap; their circle is not claimed to be an actual orbital circle. They show that a large radius, integer endpoints and tiny area alone are consistent, so an upper bound cannot be inferred merely from P<1/2. The actual Gaussian factorization remains essential. No candidate index has been newly excluded."
+  ],
+  "limitations": "The conditional third-point argument is elementary but no mechanism forces a third point in the original minor arc. The tested Gaussian prime swaps cannot do it. No effective global upper bound, no new lower bound, no Lean formalization."
+}

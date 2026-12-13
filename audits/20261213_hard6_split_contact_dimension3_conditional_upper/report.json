@@ -1,0 +1,40 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "input_hashes": {
+    "20261213_hard6_reflection_contact": "b3e5f311a08d9d7ad935e410f95fb8a621c61de748d42952ffdef7c660625e28",
+    "20261213_hard6_upper_only_subspace_triangle": "65c4d4d34ad1d85fb66840503f9b37813f48ba0cf399e2e03bc6dbcfa6184280",
+    "20261213_hard6_rectangle_original_substitution": "40dcb51b9285aa74cd3a9b5da447986c6a9213a5d5154c1be2c4a85cd5761ec2"
+  },
+  "vector": [
+    "n",
+    "conj(A)^n",
+    "B^n"
+  ],
+  "field": "Q(i)",
+  "dimension": 3,
+  "linear_forms": 4,
+  "hypothetical_zero_product": "n^2*65^(-3*n)*13^(-n) <= H_K(x)^(-7/2) for n>=64; H_K(x)=65^n",
+  "homogeneous_relation_height_lower": "H >= 5^(n/2)",
+  "unconditional_consequence": "Ordinary S-adic subspace theorem yields finitely many possible zero indices, but no computable upper cutoff via this proof.",
+  "conditional_cutoff": "n < 2^(E+3)",
+  "E": "9025372642543131409994718036337439734460007886347000829635057535839756377186306901456764728298130688864524726126258758238205406698403377746484865310070395381598852358835535872",
+  "E_digits": 175,
+  "previous_E": "1673848385898348441744643616757526775075501350353580383014229057851201037860422377619910975486844596083752960000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "previous_E_digits": 190,
+  "ratio_exponents_rounded": "1.854603e+14",
+  "external_unproved_assumption": "EffectiveSubspace announced 7 December 2026; the archive has statements only, no proof. The bound is conditional on the precise announced statement and standard place normalization.",
+  "source": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/#VI",
+  "actual_identity_controls": 86,
+  "primitive_vector_controls": 79,
+  "lower_bound_increased": false,
+  "upper_bound_found_unconditional": false,
+  "lean_verified": false,
+  "proof": [
+    "Set a=conj(A)^n=conj(U)^n conj(V)^n, b=B^n=U^n conj(V)^n on the even gate. At an original zero G=n+34a+(4+i)b equals the negative of V^n*(34U^n+(4-i)conj(U)^n), an integer in Z[i]. Thus at the prime ideal (V) its normalized absolute value is <=13^(-n). This requires no new root lift. Both a,b are units at (V). By earlier gate n is coprime to 5 and13 at a hypothetical zero.",
+    "Use x=(n,a,b) in K=Q(i) and the four finite places over5,13. Its coordinates are primitive Gaussian integers since gcd(a,b)=conj(V)^n up to a unit, coprime to n. Hence the projective relative height H_K(x)=65^n for n>=64, since all finite max norms are1 and the squared complex modulus max is65^n. At infinity use the three coordinate forms; the normalized product is n^2/65^n. At all four finite places also use coordinate forms except at (V), replace first coordinate by L=n+34a+(4+i)b. The selected forms remain independent. The finite product is <=65^(-2n)*13^(-n), since n is a unit at these four places, a,b each supported at these places, and the extra form has the stated contact. Hence total product <=n^2*65^(-3n)*13^(-n)<=H_K(x)^(-7/2), using n^4<(13/5)^n for n>=64.",
+    "For any nonzero relation c*n+d*a+e*b=0 with primitive Gaussian coefficients and height H=max(|c|,|d|,|e|), if c!=0 then conj(V)^n divides c*n and hence c, so H>=13^(n/2). If c=0, coprimality of U and conj(U) gives H>=5^(n/2) by cancelling conj(V)^n. Thus all relations have absolute logarithmic projective height >= (n/2)ln5. Ordinary subspace theorem gives finitely many fixed proper subspaces, hence finitely many fixed relations; the lower bound shows indices on each bounded, but ordinary theorem does not specify the relation heights.",
+    "Conditionally assume the announced EffectiveSubspace theorem in the linked translation. Use r=3, R_forms=4, degree d=2, parameter j=1, epsilon=1/2. Its B=2^E with E=128^79*3^14*64. Form height is ln34<4 (primitive coefficient tuple including1). Discriminant magnitude4; sum log prime-ideal norms=2ln65<9. Their total with1 is <16. Since h(x)=(n/2)ln65>2n, n>=8B meets the theorem's strict height threshold. The asserted conclusion supplies a nonzero relation of projective height <=4^3*4^2*(1+h(L))<5120. This contradicts the preceding lower bound for n>=8B. Thus n<2^(E+3) for every possible zero, conditional on that announced theorem. No computation of this gigantic integer is needed; E is given exactly.",
+    "The finite checks verify exact Gaussian factor identities and explicit inequalities, not the unproved external theorem. No unconditional upper bound is claimed. No new lower bound, no new candidate search and no Lean formalization."
+  ],
+  "elapsed_seconds": 0.09133000019937754
+}

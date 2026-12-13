@@ -1,0 +1,23 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "minus_identity": "u_n-65^n*u_(-n)=n*(1+65^n)-4Im(B^n)",
+  "uniform_fixed_target_exponent": 10000000000000000,
+  "bw_constant_integer_upper": 7213895789838336,
+  "reflected_gap_lower": "(n+2)^(-2*C)/4 after normalization by R",
+  "double_reflection_gap_lower": "(n+2)^(-C)",
+  "polynomial_gap_exceeds_twice_zero_tolerance_for_n_ge": 10000000000000000000,
+  "exact_projection_checks": 688,
+  "exact_reflection_checks": 1032,
+  "exact_minus_checks": 172,
+  "elapsed_seconds": 0.1568185999058187,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "For every listed base Z and coefficient c, let zeta=Z/conj(Z), eta=-conj(c)/c. Then |zeta^n-eta|=2|Re(c Z^n)|/(|c| |Z|^n). The ratio zeta is not a root of unity by unequal Gaussian prime valuations. The relevant projections are nonzero for positive integers n by split-prime or norm arguments: weighted projections zero would force 901 to divide the norm power of 5 or 13. Thus zeta^n!=eta.",
+    "All ratios lie in Q(i), have unit modulus, and satisfy a quadratic polynomial with leading coefficient norm(Z) or norm(c). After primitive reduction the height is <=(1/2)log(901)<4 (rational unit ratios have height zero). Principal logarithms have magnitude <=pi<4. The reduced nonzero logarithmic form Lambda=n log(zeta)-log(eta)-2m log(-1) has imaginary part of magnitude <=pi, coefficients <=n+2. Omit eta=1 and zero-coefficient terms; if only one term remains, the bound is immediate from the nonzero fixed argument of zeta (indeed each listed zeta has imaginary part of magnitude >=1/65). Classical explicit Baker-Wustholz for two or three terms gives |Lambda|>(n+2)^(-C). Since |exp(Lambda)-1|>=2|Lambda|/pi, the chord exceeds (n+2)^(-C)/2. Each normalized projection exceeds |c|*(n+2)^(-C)/4.",
+    "Single-reflection branch differences factor as 4 times two listed projections with combined radius R. Double-reflection differences are 4 times Im(A^n) or Im(B^n). Therefore all six normalized gaps exceed (n+2)^(-2*C)/4. For n>=N the latter exceeds 2n/R, since (2C+1)log(n+2)+log8<n<(n/2)log65. The inequality holds at N by the explicit estimates and the difference grows thereafter.",
+    "If the original forward value vanishes, then u_(-n)=-n+4Im(B^n)/65^n. This is compatible with reverse nonvanishing. The minus identity does not require the isolated imaginary coordinate to approach zero, and no bound on the original forward residual follows from the pair-gap lower bound."
+  ],
+  "source": "Baker-Wustholz, Logarithmic forms and group varieties, J. reine angew. Math. 442 (1993), 19-62; explicit statement https://jcobosmeta.github.io/lean-matveev-theorem/Matveev/BakerWustholz.html",
+  "limitations": "Known external logarithmic forms theorem, not Lean-verified here. Exact integer tests validate identities, not the external theorem. The threshold is for separation of reflected branches, NOT a global upper bound for the index of a zero. The earlier elementary chord bound already excludes two simultaneous branches on the same integer index; new result strengthens the asymptotic size of their separation. Original sequence unchanged; no novelty claim."
+}

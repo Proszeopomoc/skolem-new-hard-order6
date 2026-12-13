@@ -1,0 +1,852 @@
+{
+  "integer_controls": 86,
+  "all_gate_D_nonsquare": true,
+  "jacobian_rational_2_primary_torsion": "Z/2Z",
+  "descent_initial_classes": [
+    1,
+    2,
+    5,
+    10,
+    13,
+    17,
+    26,
+    34,
+    65,
+    85,
+    130,
+    170,
+    221,
+    442,
+    1105,
+    2210
+  ],
+  "descent_surviving_classes": [
+    1,
+    2,
+    5,
+    10,
+    13,
+    17,
+    26,
+    34,
+    65,
+    85,
+    130,
+    170,
+    221,
+    442,
+    1105,
+    2210
+  ],
+  "local_records": [
+    {
+      "p": 2,
+      "K": 9,
+      "d": 1,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 2,
+      "K": 9,
+      "d": 2,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 2,
+      "K": 9,
+      "d": 5,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 2,
+      "K": 9,
+      "d": 10,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 2,
+      "K": 9,
+      "d": 13,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 2,
+      "K": 9,
+      "d": 17,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 2,
+      "K": 9,
+      "d": 26,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 2,
+      "K": 9,
+      "d": 34,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 2,
+      "K": 9,
+      "d": 65,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 2,
+      "K": 9,
+      "d": 85,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 2,
+      "K": 9,
+      "d": 130,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 2,
+      "K": 9,
+      "d": 170,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 2,
+      "K": 9,
+      "d": 221,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 2,
+      "K": 9,
+      "d": 442,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 2,
+      "K": 9,
+      "d": 1105,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 2,
+      "K": 9,
+      "d": 2210,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 3,
+      "K": 4,
+      "d": 1,
+      "local_possible": true,
+      "witness": [
+        1,
+        1
+      ]
+    },
+    {
+      "p": 3,
+      "K": 4,
+      "d": 2,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 3,
+      "K": 4,
+      "d": 5,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 3,
+      "K": 4,
+      "d": 10,
+      "local_possible": true,
+      "witness": [
+        1,
+        1
+      ]
+    },
+    {
+      "p": 3,
+      "K": 4,
+      "d": 13,
+      "local_possible": true,
+      "witness": [
+        1,
+        1
+      ]
+    },
+    {
+      "p": 3,
+      "K": 4,
+      "d": 17,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 3,
+      "K": 4,
+      "d": 26,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 3,
+      "K": 4,
+      "d": 34,
+      "local_possible": true,
+      "witness": [
+        1,
+        1
+      ]
+    },
+    {
+      "p": 3,
+      "K": 4,
+      "d": 65,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 3,
+      "K": 4,
+      "d": 85,
+      "local_possible": true,
+      "witness": [
+        1,
+        1
+      ]
+    },
+    {
+      "p": 3,
+      "K": 4,
+      "d": 130,
+      "local_possible": true,
+      "witness": [
+        1,
+        1
+      ]
+    },
+    {
+      "p": 3,
+      "K": 4,
+      "d": 170,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 3,
+      "K": 4,
+      "d": 221,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 3,
+      "K": 4,
+      "d": 442,
+      "local_possible": true,
+      "witness": [
+        1,
+        1
+      ]
+    },
+    {
+      "p": 3,
+      "K": 4,
+      "d": 1105,
+      "local_possible": true,
+      "witness": [
+        1,
+        1
+      ]
+    },
+    {
+      "p": 3,
+      "K": 4,
+      "d": 2210,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 5,
+      "K": 3,
+      "d": 1,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 5,
+      "K": 3,
+      "d": 2,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 5,
+      "K": 3,
+      "d": 5,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 5,
+      "K": 3,
+      "d": 10,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 5,
+      "K": 3,
+      "d": 13,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 5,
+      "K": 3,
+      "d": 17,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 5,
+      "K": 3,
+      "d": 26,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 5,
+      "K": 3,
+      "d": 34,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 5,
+      "K": 3,
+      "d": 65,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 5,
+      "K": 3,
+      "d": 85,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 5,
+      "K": 3,
+      "d": 130,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 5,
+      "K": 3,
+      "d": 170,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 5,
+      "K": 3,
+      "d": 221,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 5,
+      "K": 3,
+      "d": 442,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 5,
+      "K": 3,
+      "d": 1105,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 5,
+      "K": 3,
+      "d": 2210,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 7,
+      "K": 3,
+      "d": 1,
+      "local_possible": true,
+      "witness": [
+        2,
+        1
+      ]
+    },
+    {
+      "p": 7,
+      "K": 3,
+      "d": 2,
+      "local_possible": true,
+      "witness": [
+        3,
+        1
+      ]
+    },
+    {
+      "p": 7,
+      "K": 3,
+      "d": 5,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 7,
+      "K": 3,
+      "d": 10,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 7,
+      "K": 3,
+      "d": 13,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 7,
+      "K": 3,
+      "d": 17,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 7,
+      "K": 3,
+      "d": 26,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 7,
+      "K": 3,
+      "d": 34,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 7,
+      "K": 3,
+      "d": 65,
+      "local_possible": true,
+      "witness": [
+        3,
+        1
+      ]
+    },
+    {
+      "p": 7,
+      "K": 3,
+      "d": 85,
+      "local_possible": true,
+      "witness": [
+        2,
+        1
+      ]
+    },
+    {
+      "p": 7,
+      "K": 3,
+      "d": 130,
+      "local_possible": true,
+      "witness": [
+        1,
+        1
+      ]
+    },
+    {
+      "p": 7,
+      "K": 3,
+      "d": 170,
+      "local_possible": true,
+      "witness": [
+        3,
+        1
+      ]
+    },
+    {
+      "p": 7,
+      "K": 3,
+      "d": 221,
+      "local_possible": true,
+      "witness": [
+        1,
+        1
+      ]
+    },
+    {
+      "p": 7,
+      "K": 3,
+      "d": 442,
+      "local_possible": true,
+      "witness": [
+        2,
+        1
+      ]
+    },
+    {
+      "p": 7,
+      "K": 3,
+      "d": 1105,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 7,
+      "K": 3,
+      "d": 2210,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 13,
+      "K": 3,
+      "d": 1,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 13,
+      "K": 3,
+      "d": 2,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 13,
+      "K": 3,
+      "d": 5,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 13,
+      "K": 3,
+      "d": 10,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 13,
+      "K": 3,
+      "d": 13,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 13,
+      "K": 3,
+      "d": 17,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 13,
+      "K": 3,
+      "d": 26,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 13,
+      "K": 3,
+      "d": 34,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 13,
+      "K": 3,
+      "d": 65,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 13,
+      "K": 3,
+      "d": 85,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 13,
+      "K": 3,
+      "d": 130,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 13,
+      "K": 3,
+      "d": 170,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 13,
+      "K": 3,
+      "d": 221,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 13,
+      "K": 3,
+      "d": 442,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 13,
+      "K": 3,
+      "d": 1105,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    },
+    {
+      "p": 13,
+      "K": 3,
+      "d": 2210,
+      "local_possible": true,
+      "witness": [
+        0,
+        1
+      ]
+    }
+  ],
+  "elapsed_seconds": 0.1604337003082037,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "For every even n>=4, n^4<R^2 by induction. D=(4556 R^2)^2-9384 n^2 R^2+n^4, and L=4556 R^2-69n^2/67 satisfies L^2-D=272n^4/4489. D>0 from n^2<R^2 and the formula. Thus 0<L-sqrt(D)<1/67 because L>4554R^2. No integer is strictly in that interval since 67L is integral. Hence D is nonsquare globally.",
+    "The Jacobian model E:y^2=x(x^2-2b*x+B), B=b^2-4ac=5030912 R^4, has exactly one nonidentity rational 2-torsion point because the other roots involve sqrt(D). B is nonsquare because its squareclass is 17. The duplication identity shows (0,0) is not divisible by 2 in E(Q), hence the rational 2-primary torsion subgroup is exactly Z/2Z.",
+    "The standard 2-isogeny descent map sends a point to the squareclass of x (and (0,0) to B). For a nonzero x its squareclass is a squarefree divisor of B by valuations in the integral Weierstrass equation, and positive because x<0 makes RHS negative. Thus only 16 classes arise. Writing x=d*(U/V)^2 leads to the displayed quartic for coprime U,V. At each tested modulus one of U,V is a unit, so scaling to 1 yields an exhaustive necessary local test. Coefficients modulo those moduli are constant for every hypothetical zero by the prior exact CRT certificate and verified modular periods. The surviving classes are necessary, not sufficient."
+  ],
+  "limitations": "This does not prove that the original genus-one torsor has no rational point, nor bound Mordell-Weil rank or synchronized powers. The 2-descent is on its Jacobian and not equivalent to solving the original recurrence. No global upper bound or Lean verification. No novelty claim."
+}

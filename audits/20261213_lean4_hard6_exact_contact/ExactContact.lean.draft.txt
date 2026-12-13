@@ -1,0 +1,1322 @@
+import Lean
+
+set_option autoImplicit false
+set_option maxHeartbeats 0
+set_option maxRecDepth 8192
+
+namespace ArcLattice
+
+def OnArc (a T X Y q : Int) : Prop :=
+  0 < q ∧ 0 < Y ∧ X*X+Y*Y+2*T*Y*q=a*a*q*q
+
+theorem sq_nonneg (x : Int) : 0 ≤ x*x := by
+  simpa [Int.pow_succ] using Int.sq_nonneg x
+
+theorem denominator (a T X Y q : Int) (hT : 0<T)
+    (h : OnArc a T X Y q) : 2*T<a*a*q := by
+  rcases h with ⟨hq,hY,he⟩
+  have hX := sq_nonneg X
+  have hY2 := Int.mul_pos hY hY
+  have hTq : 0≤2*T*q := Int.mul_nonneg (by omega) (by omega)
+  have hy : 1≤Y := by omega
+  have hmul := Int.mul_le_mul_of_nonneg_left hy hTq
+  have hid : (2*T*q)*Y=2*T*Y*q := by grind
+  have hlt : 2*T*q < a*a*q*q := by omega
+  by_cases hh : 2*T<a*a*q
+  · exact hh
+  · have hle : a*a*q≤2*T := by omega
+    have hh' := Int.mul_le_mul_of_nonneg_right hle (show 0≤q by omega)
+    omega
+
+theorem no_lattice_point (a T X Y : Int) (hT : 0<T)
+    (ha : a*a≤2*T) (hY : 0<Y) :
+    X*X+Y*Y+2*T*Y≠a*a := by
+  intro he
+  have hh : OnArc a T X Y 1 := ⟨by decide,hY,by simpa using he⟩
+  have h := denominator a T X Y 1 hT hh
+  simp at h
+  omega
+
+theorem secant_identity (a T k : Int) :
+    let q := k*k+1
+    let Y := 2*(a*k-T)
+    let X := -a*q+k*Y
+    X*X+Y*Y+2*T*Y*q=a*a*q*q := by
+  dsimp
+  grind
+
+theorem secant (a T k : Int) (ha : 0<a) (hT : 0<T)
+    (hk : 0<k) (hak : T<a*k) :
+    ∃ X Y q : Int, OnArc a T X Y q ∧ -a*q<X ∧ X<a*q := by
+  let q := k*k+1
+  let Y := 2*(a*k-T)
+  let X := -a*q+k*Y
+  have hk2 := sq_nonneg k
+  have hq : 0<q := by dsimp [q]; omega
+  have hy : 0<Y := by dsimp [Y]; omega
+  have hky := Int.mul_pos hk hy
+  have hkt := Int.mul_pos hk hT
+  have hid : 2*a*q-k*Y=2*a+2*k*T := by dsimp [q,Y]; grind
+  refine ⟨X,Y,q,⟨hq,hy,?_⟩,?_,?_⟩
+  · exact secant_identity a T k
+  · change -a*q < -a*q+k*Y; omega
+  · change -a*q+k*Y < a*q
+    have h2 : 2*a*q = a*q+a*q := by grind
+    rw [Int.neg_mul]
+    have ht2 : 2*k*T = 2*(k*T) := by grind
+    omega
+
+theorem rational_exists (a T : Int) (ha : 0<a) (hT : 0<T) :
+    ∃ X Y q : Int, OnArc a T X Y q ∧ -a*q<X ∧ X<a*q := by
+  have hk : 0<T+1 := by omega
+  have h := Int.mul_le_mul_of_nonneg_right (show 1≤a by omega) (show 0≤T+1 by omega)
+  exact secant a T (T+1) ha hT hk (by omega)
+
+-- Arbitrarily large required denominators, even for one fixed chord.
+theorem arbitrarily_large_denominator (a M : Int) (ha : 0<a) (hM : 0<M) :
+    ∃ T : Int, 0<T ∧
+      (∃ X Y q : Int, OnArc a T X Y q ∧ -a*q<X ∧ X<a*q) ∧
+      (∀ X Y q : Int, OnArc a T X Y q → M<q) := by
+  let T := a*a*M
+  have ha2 := Int.mul_pos ha ha
+  have hT : 0<T := Int.mul_pos ha2 hM
+  refine ⟨T,hT,rational_exists a T ha hT,?_⟩
+  intro X Y q h
+  have hden := denominator a T X Y q hT h
+  by_cases hq : M<q
+  · exact hq
+  · have hh := Int.mul_le_mul_of_nonneg_left (show q≤M by omega) (sq_nonneg a)
+    change 2*(a*a*M)<a*a*q at hden
+    have ht : 0<a*a*M := hT
+    omega
+
+end ArcLattice
+
+namespace Orbital
+
+structure G where
+  re : Int
+  im : Int
+  deriving DecidableEq, Repr
+
+def mul (a b : G) : G := ⟨a.re*b.re-a.im*b.im, a.re*b.im+a.im*b.re⟩
+def conj (a : G) : G := ⟨a.re,-a.im⟩
+def norm (a : G) : Int := a.re*a.re+a.im*a.im
+def one : G := ⟨1,0⟩
+def gp (a : G) : Nat → G
+  | 0 => one
+  | n+1 => mul (gp a n) a
+
+theorem geq (a b : G) (hr : a.re = b.re) (hi : a.im = b.im) : a = b := by
+  cases a
+  cases b
+  simp_all
+
+@[simp] theorem gp_zero (a : G) : gp a 0 = one := rfl
+@[simp] theorem gp_succ (a : G) (n : Nat) : gp a (n+1) = mul (gp a n) a := rfl
+
+theorem mul_one (a : G) : mul a one = a := by
+  apply geq <;> simp [mul, one]
+theorem mul_assoc (a b c : G) : mul (mul a b) c = mul a (mul b c) := by
+  apply geq <;> simp [mul] <;> grind
+theorem mul_shuffle (a b c d : G) : mul (mul a b) (mul c d) = mul (mul a c) (mul b d) := by
+  apply geq <;> simp [mul] <;> grind
+theorem gp_add (a : G) (n m : Nat) : gp a (n+m) = mul (gp a n) (gp a m) := by
+  induction m with
+  | zero => simp [mul_one]
+  | succ m ih => simp only [Nat.add_succ, gp_succ, ih, mul_assoc]
+theorem gp_product (a b : G) (n : Nat) : gp (mul a b) n = mul (gp a n) (gp b n) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [gp_succ, ih]
+    exact mul_shuffle _ _ _ _
+theorem gp_multiple (a : G) (n m : Nat) : gp a (n*m) = gp (gp a n) m := by
+  induction m with
+  | zero => simp
+  | succ m ih => rw [Nat.mul_succ, gp_add, ih, gp_succ]
+theorem conj_mul (a b : G) : conj (mul a b) = mul (conj a) (conj b) := by
+  apply geq <;> simp [conj, mul] <;> grind
+theorem gp_conj (a : G) (n : Nat) : gp (conj a) n = conj (gp a n) := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [gp_succ, ih, conj_mul]
+theorem norm_mul (a b : G) : norm (mul a b) = norm a * norm b := by
+  simp [norm, mul]
+  grind
+theorem norm_gp (a : G) (n : Nat) : norm (gp a n) = norm a ^ n := by
+  induction n with
+  | zero => simp [norm,one]
+  | succ n ih => simp [gp_succ, norm_mul, ih, Int.pow_succ]
+
+def A : G := ⟨8,1⟩
+def B : G := ⟨-4,7⟩
+def U : G := ⟨2,-1⟩
+def V : G := ⟨3,2⟩
+def former (n : Nat) : Int := 8*(gp A n).re+4*(gp B n).re+(n:Int)
+def newer (n : Nat) : Int := 68*(gp A n).re+8*(gp B n).re-2*(gp B n).im+(n:Int)
+
+-- Method I: discrete axial synchronization. Exact finite phase facts.
+theorem axial23 :
+    (gp A 12).re % 23 = 0 ∧ (gp B 12).re % 23 = 0 ∧
+    (gp A 12).im % 23 = 21 ∧ (gp B 12).im % 23 = 21 ∧
+    (gp A 24).im % 23 = 0 ∧ (gp B 24).im % 23 = 0 := by decide
+
+-- Method II: joint orbit, exact geometric intersection.
+theorem factorA (n : Nat) : gp A n = mul (gp U n) (gp V n) := by
+  rw [← gp_product]
+  rfl
+theorem factorB_even (k : Nat) : gp B (2*k) = mul (gp U (2*k)) (conj (gp V (2*k))) := by
+  rw [← gp_conj, ← gp_product, gp_multiple B 2 k, gp_multiple (mul U (conj V)) 2 k]
+  rfl
+def dot (a b : G) : Int := a.re*b.re+a.im*b.im
+def cross (a b : G) : Int := a.re*b.im-a.im*b.re
+def weighted (a : G) : G := ⟨38*a.re-a.im,a.re-30*a.im⟩
+theorem lagrange (a b : G) : dot a b * dot a b + cross a b * cross a b = norm a * norm b := by
+  simp [dot,cross,norm]
+  grind
+theorem joint (k : Nat) :
+    newer (2*k) = 2*dot (weighted (gp U (2*k))) (gp V (2*k)) + ((2*k:Nat):Int) := by
+  unfold newer
+  rw [factorA, factorB_even]
+  simp [mul,conj,dot,weighted]
+  grind
+theorem necessary_square (k : Nat) (hz : newer (2*k) = 0) :
+    ∃ K : Int, K*K = norm (weighted (gp U (2*k))) * (13:Int)^(2*k) - (k:Int)*(k:Int) := by
+  have hd : dot (weighted (gp U (2*k))) (gp V (2*k)) = -(k:Int) := by
+    rw [joint] at hz
+    omega
+  have hn : norm (gp V (2*k)) = (13:Int)^(2*k) := by
+    rw [norm_gp]
+    rfl
+  have h := lagrange (weighted (gp U (2*k))) (gp V (2*k))
+  rw [hd, hn] at h
+  refine ⟨cross (weighted (gp U (2*k))) (gp V (2*k)), ?_⟩
+  grind
+
+-- Method III: exact reflection and local linear remainder.
+theorem reverse_minus (x z w q n : Int) :
+    (68*x+8*z-2*w+n)-(68*x+8*z+2*w-n*q) = n*(q+1)-4*w := by grind
+
+def Close (m : Int) (a : G) : Prop :=
+  ∃ x y : Int, a.re = 1+m*x ∧ a.im = m*y
+
+-- All exponents, no enumeration: first-order expansion modulo m^2.
+theorem pow_linear (m u v : Int) (n : Nat) :
+    ∃ r s : Int,
+      (gp ⟨1+m*u,m*v⟩ n).re = 1+(n:Int)*m*u+m*m*r ∧
+      (gp ⟨1+m*u,m*v⟩ n).im = (n:Int)*m*v+m*m*s := by
+  induction n with
+  | zero =>
+    exact ⟨0,0,by simp [one],by simp [one]⟩
+  | succ n ih =>
+    obtain ⟨r,s,hr,hs⟩ := ih
+    refine ⟨(n:Int)*(u*u-v*v)+r+m*(r*u-s*v),
+      (n:Int)*(2*u*v)+s+m*(r*v+s*u), ?_, ?_⟩
+    all_goals
+      simp only [gp_succ, mul, hr, hs]
+      have hcast : ((n+1:Nat):Int) = (n:Int)+1 := by omega
+      rw [hcast]
+      grind
+
+theorem close_pow (m : Int) (a : G) (ha : Close m a) (n : Nat) : Close m (gp a n) := by
+  obtain ⟨u,v,hu,hv⟩ := ha
+  have he : a = ⟨1+m*u,m*v⟩ := geq _ _ hu hv
+  rw [he]
+  obtain ⟨r,s,hr,hs⟩ := pow_linear m u v n
+  exact ⟨(n:Int)*u+m*r,(n:Int)*v+m*s,by rw [hr]; grind,by rw [hs]; grind⟩
+
+theorem close_raise7 (m : Int) (a : G) (ha : Close m a) (t : Int) (hm : m = 7*t) :
+    Close (7*m) (gp a 7) := by
+  obtain ⟨u,v,hu,hv⟩ := ha
+  have he : a = ⟨1+m*u,m*v⟩ := geq _ _ hu hv
+  rw [he]
+  obtain ⟨r,s,hr,hs⟩ := pow_linear m u v 7
+  refine ⟨u+t*r,v+t*s,?_,?_⟩
+  · rw [hr,hm]; grind
+  · rw [hs,hm]; grind
+
+theorem closeA7 : Close 7 (gp A 48) := by
+  exact ⟨((gp A 48).re-1)/7,(gp A 48).im/7,by decide,by decide⟩
+theorem closeB7 : Close 7 (gp B 48) := by
+  exact ⟨((gp B 48).re-1)/7,(gp B 48).im/7,by decide,by decide⟩
+theorem closeA48 : Close 48 (gp A 48) := by
+  exact ⟨((gp A 48).re-1)/48,(gp A 48).im/48,by decide,by decide⟩
+theorem closeB48 : Close 48 (gp B 48) := by
+  exact ⟨((gp B 48).re-1)/48,(gp B 48).im/48,by decide,by decide⟩
+
+-- A generic exact step certificate for the new sequence.
+theorem step_delta (n h : Nat) (m : Int)
+    (ha : Close m (gp A h)) (hb : Close m (gp B h)) :
+    ∃ q : Int, newer (n+h)-newer n = (h:Int)+m*q := by
+  obtain ⟨u,v,hu,hv⟩ := ha
+  obtain ⟨r,s,hr,hs⟩ := hb
+  refine ⟨68*((gp A n).re*u-(gp A n).im*v) +
+      8*((gp B n).re*r-(gp B n).im*s) -
+      2*((gp B n).re*s+(gp B n).im*r),?_⟩
+  simp only [newer,gp_add,mul,hu,hv,hr,hs]
+  have hc : ((n+h:Nat):Int) = (n:Int)+(h:Int) := by omega
+  rw [hc]
+  grind
+
+theorem finite_new_gate : ∀ i : Fin 48, newer i.val % 48 = 0 → i.val = 4 := by decide
+theorem finite_former_gate : ∀ i : Fin 48, former i.val % 48 = 0 → i.val = 36 := by decide
+
+theorem new_gate (n : Nat) (hz : newer n = 0) : n % 48 = 4 := by
+  have ha := close_pow 48 _ closeA48 (n/48)
+  have hb := close_pow 48 _ closeB48 (n/48)
+  rw [←gp_multiple] at ha hb
+  obtain ⟨q,hq⟩ := step_delta (n%48) (48*(n/48)) 48 ha hb
+  have hn : n%48+48*(n/48) = n := by omega
+  rw [hn,hz] at hq
+  have hm : newer (n%48) % 48 = 0 := by omega
+  exact finite_new_gate ⟨n%48,by omega⟩ hm
+
+
+-- All-index separator for a nonzero step 48*k, adapting to its 7-adic depth.
+theorem step_separator (k : Nat) (hk : 0 < k) :
+    ∃ d : Int, (∃ t : Int, d = 7*t) ∧
+      Close d (gp A (48*k)) ∧ Close d (gp B (48*k)) ∧
+      ¬ (∃ q : Int, ((48*k : Nat):Int) = d*q) := by
+  by_cases hp : k % 7 = 0
+  · let m := k / 7
+    have hkm : k = m*7 := by dsimp [m]; omega
+    have hm : 0 < m := by omega
+    have hlt : m < k := by omega
+    obtain ⟨d,⟨t,ht⟩,ha,hb,hnd⟩ := step_separator m hm
+    have ha' := close_raise7 d _ ha t ht
+    have hb' := close_raise7 d _ hb t ht
+    rw [← gp_multiple] at ha' hb'
+    have hidx : 48*m*7 = 48*k := by omega
+    rw [hidx] at ha' hb'
+    refine ⟨7*d,⟨d,rfl⟩,ha',hb',?_⟩
+    rintro ⟨q,hq⟩
+    apply hnd
+    refine ⟨q,?_⟩
+    have hc : ((48*k : Nat):Int) = 7*((48*m : Nat):Int) := by omega
+    rw [hc,Int.mul_assoc] at hq
+    omega
+  · have ha := close_pow 7 _ closeA7 k
+    have hb := close_pow 7 _ closeB7 k
+    rw [← gp_multiple] at ha hb
+    refine ⟨7,⟨1,by decide⟩,ha,hb,?_⟩
+    rintro ⟨q,hq⟩
+    omega
+termination_by k
+
+theorem unequal_step (n k : Nat) (hk : 0 < k) :
+    newer (n+48*k) ≠ newer n := by
+  intro he
+  obtain ⟨d,_,ha,hb,hnd⟩ := step_separator k hk
+  obtain ⟨q,hq⟩ := step_delta n (48*k) d ha hb
+  rw [he] at hq
+  apply hnd
+  refine ⟨-q,?_⟩
+  rw [Int.mul_neg]
+  omega
+
+theorem ordered_zeros (n m : Nat) (hn : newer n = 0)
+    (hm : newer m = 0) (hlt : n < m) : False := by
+  have gn := new_gate n hn
+  have gm := new_gate m hm
+  let k := (m-n)/48
+  have hk : 0 < k := by dsimp [k]; omega
+  have he : n+48*k = m := by dsimp [k]; omega
+  apply unequal_step n k hk
+  rw [he,hm,hn]
+
+theorem at_most_one_zero (n m : Nat)
+    (hn : newer n = 0) (hm : newer m = 0) : n = m := by
+  by_cases h : n = m
+  · exact h
+  · have hl : n < m ∨ m < n := by omega
+    rcases hl with hlt | hlt
+    · exact False.elim (ordered_zeros n m hn hm hlt)
+    · exact False.elim (ordered_zeros m n hm hn hlt)
+
+-- Isolate the open joint-orbit statement rather than admitting it.
+def Remaining : Prop :=
+  ∀ k : Nat, k % 24 = 2 →
+    dot (weighted (gp U (2*k))) (gp V (2*k)) ≠ -(k:Int)
+
+theorem global_iff_remaining :
+    (∀ n : Nat, newer n ≠ 0) ↔ Remaining := by
+  constructor
+  · intro h k _ hd
+    apply h (2*k)
+    rw [joint,hd]
+    omega
+  · intro h n hz
+    have hg := new_gate n hz
+    let k := n/2
+    have he : n = 2*k := by dsimp [k]; omega
+    have hk : k % 24 = 2 := by dsimp [k]; omega
+    rw [he,joint] at hz
+    apply h k hk
+    omega
+
+theorem zero_certificate (n : Nat) (hz : newer n = 0) :
+    n % 48 = 4 ∧
+    (∀ m : Nat, newer m = 0 → m = n) ∧
+    (∃ k : Nat, n = 2*k ∧ k % 24 = 2 ∧
+      dot (weighted (gp U (2*k))) (gp V (2*k)) = -(k:Int) ∧
+      ∃ K : Int, K*K = norm (weighted (gp U (2*k))) * (13:Int)^(2*k) - (k:Int)*(k:Int)) := by
+  have hg := new_gate n hz
+  let k := n/2
+  have he : n = 2*k := by dsimp [k]; omega
+  have hk : k % 24 = 2 := by dsimp [k]; omega
+  have hz' : newer (2*k) = 0 := by rw [←he]; exact hz
+  have hd := hz'
+  rw [joint] at hd
+  refine ⟨hg,fun m hm => at_most_one_zero m n hm hz, k,he,hk,?_,necessary_square k hz'⟩
+  omega
+
+
+-- Exact Gaussian divisibility forced by a hypothetical zero on the original gate.
+def gadd (a b : G) : G := ⟨a.re+b.re,a.im+b.im⟩
+def gscale (c : Int) (a : G) : G := ⟨c*a.re,c*a.im⟩
+def splitTerm (n : Nat) : G :=
+  gadd ⟨(n:Int),0⟩
+    (gadd (gscale 34 (conj (gp A n))) (mul ⟨4,1⟩ (gp B n)))
+
+theorem split_contact (k : Nat) (hz : newer (2*k) = 0) :
+    ∃ c : G, splitTerm (2*k) = mul (gp V (2*k)) c := by
+  let u := gp U (2*k)
+  let v := gp V (2*k)
+  refine ⟨gscale (-1) (gadd (gscale 34 u) (mul ⟨4,-1⟩ (conj u))),?_⟩
+  have ha : gp A (2*k) = mul u v := factorA _
+  have hb : gp B (2*k) = mul u (conj v) := factorB_even _
+  simp only [newer,ha,hb,mul,conj] at hz
+  apply geq <;> simp only [splitTerm,gadd,gscale,ha,hb,mul,conj]
+  · grind
+  · grind
+
+theorem new_initial :
+    newer 0=76 ∧ newer 1=499 ∧ newer 2=4134 ∧ newer 3=37393 ∧
+    newer 4=228720 ∧ newer 5=1799543 := by decide
+
+
+
+-- Modular phase propagation, including nonunit orbit bases.
+def Cong (p : Int) (a b : G) : Prop :=
+  ∃ x y : Int, a.re = b.re+p*x ∧ a.im = b.im+p*y
+
+theorem cong_mul_right (p : Int) (a b c : G) (h : Cong p a b) :
+    Cong p (mul a c) (mul b c) := by
+  obtain ⟨x,y,hx,hy⟩ := h
+  refine ⟨x*c.re-y*c.im,x*c.im+y*c.re,?_,?_⟩
+  all_goals simp only [mul,hx,hy]; grind
+
+theorem cong_trans (p : Int) (a b c : G) (h : Cong p a b) (j : Cong p b c) :
+    Cong p a c := by
+  obtain ⟨x,y,hx,hy⟩ := h
+  obtain ⟨r,s,hr,hs⟩ := j
+  refine ⟨x+r,y+s,?_,?_⟩
+  all_goals grind
+
+theorem phase_repeat (p : Int) (a : G) (h : Cong p (gp a 52) (gp a 4)) (k : Nat) :
+    Cong p (gp a (4+48*k)) (gp a 4) := by
+  induction k with
+  | zero => exact ⟨0,0,by simp,by simp⟩
+  | succ k ih =>
+    have he : 4+48*(k+1) = (4+48*k)+48 := by omega
+    rw [he,gp_add]
+    apply cong_trans p _ (mul (gp a 4) (gp a 48)) _
+    · exact cong_mul_right p _ _ _ ih
+    · rw [←gp_add]
+      exact h
+
+theorem phaseA5 (k : Nat) : Cong 5 (gp A (4+48*k)) (gp A 4) :=
+  phase_repeat 5 A ⟨((gp A 52).re-(gp A 4).re)/5,((gp A 52).im-(gp A 4).im)/5,by decide,by decide⟩ k
+theorem phaseB5 (k : Nat) : Cong 5 (gp B (4+48*k)) (gp B 4) :=
+  phase_repeat 5 B ⟨((gp B 52).re-(gp B 4).re)/5,((gp B 52).im-(gp B 4).im)/5,by decide,by decide⟩ k
+theorem phaseA13 (k : Nat) : Cong 13 (gp A (4+48*k)) (gp A 4) :=
+  phase_repeat 13 A ⟨((gp A 52).re-(gp A 4).re)/13,((gp A 52).im-(gp A 4).im)/13,by decide,by decide⟩ k
+theorem phaseB13 (k : Nat) : Cong 13 (gp B (4+48*k)) (gp B 4) :=
+  phase_repeat 13 B ⟨((gp B 52).re-(gp B 4).re)/13,((gp B 52).im-(gp B 4).im)/13,by decide,by decide⟩ k
+
+theorem split_gates (n : Nat) (hz : newer n = 0) : n % 5 = 4 ∧ n % 13 = 6 := by
+  have hg := new_gate n hz
+  let k := n/48
+  have he : n = 4+48*k := by dsimp [k]; omega
+  have hz' := hz
+  rw [he] at hz'
+  have ha4 : (gp A 4).re=3713 := by decide
+  have hb4 : (gp B 4).re=-2047 := by decide
+  have hb4i : (gp B 4).im=3696 := by decide
+  constructor
+  · obtain ⟨a,b,ha,hb⟩ := phaseA5 k
+    obtain ⟨c,d,hc,hd⟩ := phaseB5 k
+    simp only [newer,ha,hc,hd,ha4,hb4,hb4i] at hz'
+    rw [he]
+    omega
+  · obtain ⟨a,b,ha,hb⟩ := phaseA13 k
+    obtain ⟨c,d,hc,hd⟩ := phaseB13 k
+    simp only [newer,ha,hc,hd,ha4,hb4,hb4i] at hz'
+    rw [he]
+    omega
+
+theorem gate_bundle (n : Nat) (hz : newer n = 0) :
+    n % 48 = 4 ∧ n % 5 = 4 ∧ n % 13 = 6 ∧
+    (∀ m : Nat, newer m = 0 → m = n) :=
+  ⟨new_gate n hz,(split_gates n hz).1,(split_gates n hz).2,
+    fun m hm => at_most_one_zero m n hm hz⟩
+
+
+theorem new_recurrence (n : Nat) :
+    newer (n+6) = 10*newer (n+5)-19*newer (n+4)+532*newer (n+3)
+      -5267*newer (n+2)+8970*newer (n+1)-4225*newer n := by
+  simp only [newer,gp_add,mul]
+  have h1 : (gp A 1).re=8 ∧ (gp A 1).im=1 := by decide
+  have h2 : (gp A 2).re=63 ∧ (gp A 2).im=16 := by decide
+  have h3 : (gp A 3).re=488 ∧ (gp A 3).im=191 := by decide
+  have h4 : (gp A 4).re=3713 ∧ (gp A 4).im=2016 := by decide
+  have h5 : (gp A 5).re=27688 ∧ (gp A 5).im=19841 := by decide
+  have h6 : (gp A 6).re=201663 ∧ (gp A 6).im=186416 := by decide
+  have hb1 : (gp B 1).re=-4 ∧ (gp B 1).im=7 := by decide
+  have hb2 : (gp B 2).re=-33 ∧ (gp B 2).im=-56 := by decide
+  have hb3 : (gp B 3).re=524 ∧ (gp B 3).im=-7 := by decide
+  have hb4 : (gp B 4).re=-2047 ∧ (gp B 4).im=3696 := by decide
+  have hb5 : (gp B 5).re=-17684 ∧ (gp B 5).im=-29113 := by decide
+  have hb6 : (gp B 6).re=274527 ∧ (gp B 6).im=-7336 := by decide
+  simp only [h1.1,h1.2,h2.1,h2.2,h3.1,h3.2,h4.1,h4.2,h5.1,h5.2,h6.1,h6.2,
+    hb1.1,hb1.2,hb2.1,hb2.2,hb3.1,hb3.2,hb4.1,hb4.2,hb5.1,hb5.2,hb6.1,hb6.2,
+    Int.natCast_add]
+  grind
+
+theorem recurrence_equal (u : Nat → Int)
+    (hi : u 0=76 ∧ u 1=499 ∧ u 2=4134 ∧ u 3=37393 ∧ u 4=228720 ∧ u 5=1799543)
+    (hr : ∀ n : Nat, u (n+6) = 10*u (n+5)-19*u (n+4)+532*u (n+3)
+      -5267*u (n+2)+8970*u (n+1)-4225*u n) (n : Nat) : u n = newer n := by
+  by_cases h : n < 6
+  · have hh : n=0 ∨ n=1 ∨ n=2 ∨ n=3 ∨ n=4 ∨ n=5 := by omega
+    rcases hh with h0|h1|h2|h3|h4|h5 <;> subst n <;> grind [new_initial]
+  · let m := n-6
+    have hm : n=m+6 := by dsimp [m]; omega
+    have e0 := recurrence_equal u hi hr m
+    have e1 := recurrence_equal u hi hr (m+1)
+    have e2 := recurrence_equal u hi hr (m+2)
+    have e3 := recurrence_equal u hi hr (m+3)
+    have e4 := recurrence_equal u hi hr (m+4)
+    have e5 := recurrence_equal u hi hr (m+5)
+    rw [hm,hr,new_recurrence,e0,e1,e2,e3,e4,e5]
+termination_by n
+decreasing_by all_goals omega
+
+
+
+-- Collapse the three exact phase gates by CRT.
+theorem crt_gate (n : Nat) (hz : newer n = 0) : n % 3120 = 2164 := by
+  have h := gate_bundle n hz
+  omega
+
+-- Width of the reflected rectangle: use squared signed width to avoid radicals.
+def signedWidth (n : Nat) : Int :=
+  68*(gp A n).re+8*(gp B n).re-2*(gp B n).im
+
+theorem width_relation (n : Nat) : newer n = signedWidth n + (n:Int) := rfl
+
+theorem gate_mod48 (n : Nat) (h : n % 48 = 4) : newer n % 48 = 0 := by
+  have ha := close_pow 48 _ closeA48 (n/48)
+  have hb := close_pow 48 _ closeB48 (n/48)
+  rw [←gp_multiple] at ha hb
+  obtain ⟨q,hq⟩ := step_delta 4 (48*(n/48)) 48 ha hb
+  have he : 4+48*(n/48) = n := by omega
+  rw [he] at hq
+  have h4 : newer 4 = 228720 := by decide
+  omega
+
+theorem rectangle_iff (n : Nat) (hg : n % 48 = 4) :
+    signedWidth n * signedWidth n = (n:Int)*(n:Int) ↔ newer n = 0 := by
+  constructor
+  · intro hs
+    have hprod : (signedWidth n-(n:Int))*(signedWidth n+(n:Int)) = 0 := by grind
+    have hcases : signedWidth n-(n:Int) = 0 ∨ signedWidth n+(n:Int) = 0 :=
+      Int.mul_eq_zero.mp hprod
+    have hmod := gate_mod48 n hg
+    rw [width_relation] at hmod ⊢
+    rcases hcases with h | h <;> omega
+  · intro hz
+    rw [width_relation] at hz
+    have he : signedWidth n = -(n:Int) := by omega
+    rw [he]
+    grind
+
+-- The remaining statement is explicit and is NOT declared an axiom or a theorem.
+def RemainingCRT : Prop :=
+  ∀ j : Nat,
+    dot (weighted (gp U (2*(1082+1560*j)))) (gp V (2*(1082+1560*j)))
+      ≠ -((1082+1560*j:Nat):Int)
+
+theorem global_iff_remaining_crt :
+    (∀ n : Nat, newer n ≠ 0) ↔ RemainingCRT := by
+  constructor
+  · intro h j hd
+    apply h (2*(1082+1560*j))
+    rw [joint,hd]
+    omega
+  · intro h n hz
+    have hg := crt_gate n hz
+    let j := n/3120
+    have he : n = 2*(1082+1560*j) := by dsimp [j]; omega
+    rw [he,joint] at hz
+    apply h j
+    omega
+
+-- Connect the remaining statement to the original recurrence, for ALL indices.
+theorem recurrence_global_iff (u : Nat → Int)
+    (hi : u 0=76 ∧ u 1=499 ∧ u 2=4134 ∧ u 3=37393 ∧ u 4=228720 ∧ u 5=1799543)
+    (hr : ∀ n : Nat, u (n+6) = 10*u (n+5)-19*u (n+4)+532*u (n+3)
+      -5267*u (n+2)+8970*u (n+1)-4225*u n) :
+    (∀ n : Nat, u n ≠ 0) ↔ RemainingCRT := by
+  constructor
+  · intro h
+    apply global_iff_remaining_crt.mp
+    intro n hz
+    apply h n
+    rw [recurrence_equal u hi hr n,hz]
+  · intro h n
+    rw [recurrence_equal u hi hr n]
+    exact global_iff_remaining_crt.mpr h n
+
+
+
+-- Integer cancellation with an explicit inverse modulo the base.
+theorem cancel_int_power (p b inv a : Int) (hp : p ≠ 0)
+    (hi : b*inv=1+p*a) (k : Nat) (c t : Int)
+    (h : c*b=p^k*t) : ∃ q : Int, c=p^k*q := by
+  induction k generalizing c t with
+  | zero => exact ⟨c,by simp⟩
+  | succ k ih =>
+    let q := p^k*t*inv-c*a
+    have hc : c=p*q := by
+      dsimp [q]
+      rw [Int.pow_succ] at h
+      grind
+    have hq : q*b=p^k*t := by
+      rw [hc,Int.pow_succ] at h
+      apply Int.eq_of_mul_eq_mul_left hp
+      grind
+    obtain ⟨r,hr⟩ := ih q t hq
+    refine ⟨r,?_⟩
+    rw [hc,hr,Int.pow_succ]
+    grind
+
+theorem sq_nonneg_mul (x : Int) : 0 ≤ x*x := by
+  simpa [Int.pow_succ] using Int.sq_nonneg x
+
+theorem norm_nonneg (a : G) : 0 ≤ norm a := by
+  unfold norm
+  have hr := sq_nonneg_mul a.re
+  have hi := sq_nonneg_mul a.im
+  omega
+
+theorem norm_pos (a : G) (h : a ≠ ⟨0,0⟩) : 0 < norm a := by
+  have hn := norm_nonneg a
+  by_cases hz : norm a=0
+  · unfold norm at hz
+    have hr := sq_nonneg_mul a.re
+    have hi := sq_nonneg_mul a.im
+    have hr0 : a.re*a.re=0 := by omega
+    have hi0 : a.im*a.im=0 := by omega
+    have hre : a.re=0 := (Int.mul_eq_zero.mp hr0).elim id id
+    have hie : a.im=0 := (Int.mul_eq_zero.mp hi0).elim id id
+    exact False.elim (h (geq _ _ hre hie))
+  · omega
+
+theorem norm_conj (a : G) : norm (conj a) = norm a := by
+  simp [norm,conj]
+  grind
+
+theorem mul_comm (a b : G) : mul a b = mul b a := by
+  apply geq <;> simp [mul] <;> grind
+
+theorem mul_gadd (a b c : G) : mul a (gadd b c)=gadd (mul a b) (mul a c) := by
+  apply geq <;> simp [mul,gadd] <;> grind
+
+theorem mul_scale (a b : G) (c : Int) : mul a (gscale c b)=gscale c (mul a b) := by
+  apply geq <;> simp [mul,gscale] <;> grind
+
+theorem mul_cancel_left (a b c : G) (ha : a ≠ ⟨0,0⟩)
+    (h : mul a b=mul a c) : b=c := by
+  have hn := norm_pos a ha
+  have he : mul (conj a) a = ⟨norm a,0⟩ := by
+    apply geq <;> simp [mul,conj,norm] <;> grind
+  have hh := congrArg (mul (conj a)) h
+  rw [←mul_assoc,←mul_assoc,he] at hh
+  have hr := congrArg G.re hh
+  have hi := congrArg G.im hh
+  simp only [mul] at hr hi
+  apply geq
+  · apply Int.eq_of_mul_eq_mul_left (show norm a ≠ 0 by omega)
+    grind
+  · apply Int.eq_of_mul_eq_mul_left (show norm a ≠ 0 by omega)
+    grind
+
+-- Gaussian cancellation via an explicit Bezout witness, no UFD axiom.
+theorem gaussian_cancel_power (p b inv a : G) (hp : p ≠ ⟨0,0⟩)
+    (hi : mul b inv=gadd one (mul p a)) (k : Nat) (c t : G)
+    (h : mul c b=mul (gp p k) t) : ∃ q : G, c=mul (gp p k) q := by
+  induction k generalizing c t with
+  | zero =>
+    exact ⟨c,by rw [gp_zero,mul_comm, mul_one]⟩
+  | succ k ih =>
+    let q := gadd (mul (mul (gp p k) t) inv) (gscale (-1) (mul c a))
+    have hc : c=mul p q := by
+      have hh := congrArg (mul (c)) hi
+      rw [←mul_assoc,h,gp_succ] at hh
+      have h1 : mul (mul (mul (gp p k) p) t) inv =
+          mul p (mul (mul (gp p k) t) inv) := by
+        rw [mul_comm (gp p k) p]
+        simp only [mul_assoc]
+      have h2 : mul c (mul p a)=mul p (mul c a) := by
+        rw [←mul_assoc,mul_comm c p,mul_assoc]
+      rw [h1,mul_gadd,mul_one,h2] at hh
+      dsimp [q]
+      rw [mul_gadd,mul_scale]
+      apply geq
+      · have hh' := congrArg G.re hh
+        simp only [gadd,gscale] at hh' ⊢
+        grind
+      · have hh' := congrArg G.im hh
+        simp only [gadd,gscale] at hh' ⊢
+        grind
+    have hq : mul q b=mul (gp p k) t := by
+      apply mul_cancel_left p _ _ hp
+      rw [←mul_assoc,←hc,h,gp_succ,mul_comm (gp p k) p,mul_assoc]
+    obtain ⟨r,hr⟩ := ih q t hq
+    refine ⟨r,?_⟩
+    rw [hc,hr,gp_succ,mul_comm (gp p k) p,mul_assoc]
+
+-- An inverse for every power of the conjugate of U modulo U.
+theorem conjU_inverse (n : Nat) :
+    ∃ a : G, mul (gp (conj U) n) (gp ⟨-1,0⟩ n)=gadd one (mul U a) := by
+  induction n with
+  | zero => exact ⟨⟨0,0⟩,by decide⟩
+  | succ n ih =>
+    obtain ⟨a,ha⟩ := ih
+    refine ⟨gadd (gadd a ⟨-1,-1⟩) (mul U (mul a ⟨-1,-1⟩)),?_⟩
+    change mul (mul (gp (conj U) n) (conj U)) (mul (gp ⟨-1,0⟩ n) ⟨-1,0⟩) = _
+    rw [mul_shuffle,ha]
+    change mul (gadd one (mul U a)) ⟨-2,-1⟩ = _
+    apply geq <;> simp [mul,gadd,one,U] <;> grind
+
+theorem U_relation_height (n : Nat) (d e : G) (hd : d ≠ ⟨0,0⟩)
+    (h : mul d (gp (conj U) n)=mul (gp U n) e) :
+    (5:Int)^n ≤ norm d := by
+  obtain ⟨a,ha⟩ := conjU_inverse n
+  obtain ⟨q,hq⟩ := gaussian_cancel_power U (gp (conj U) n)
+    (gp ⟨-1,0⟩ n) a (by decide) ha n d e h
+  have hn : norm d=(5:Int)^n*norm q := by
+    rw [hq,norm_mul,norm_gp]
+    rfl
+  have hpos := norm_pos d hd
+  exact Int.le_of_dvd hpos ⟨norm q,hn⟩
+
+theorem pow5_le13 (n : Nat) : (5:Int)^n ≤ (13:Int)^n := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    rw [Int.pow_succ,Int.pow_succ]
+    exact Int.le_trans (Int.mul_le_mul_of_nonneg_right ih (by decide))
+      (Int.mul_le_mul_of_nonneg_left (by decide) (Int.pow_nonneg (by decide)))
+
+-- Norm inequality for arbitrary nonzero coefficients of the split vector.
+theorem split_relation_norm_bound (n : Nat) (hn : n % 13 = 6)
+    (he : n % 2 = 0) (c d e : G)
+    (hne : c ≠ ⟨0,0⟩ ∨ d ≠ ⟨0,0⟩ ∨ e ≠ ⟨0,0⟩)
+    (hr : gadd (gscale (n:Int) c)
+          (gadd (mul d (conj (gp A n))) (mul e (gp B n)))=⟨0,0⟩) :
+    (5:Int)^n ≤ norm c ∨ (5:Int)^n ≤ norm d ∨ (5:Int)^n ≤ norm e := by
+  let k := n/2
+  have hk : n=2*k := by dsimp [k]; omega
+  have ha : conj (gp A n)=mul (gp (conj U) n) (gp (conj V) n) := by
+    rw [factorA,conj_mul,gp_conj,gp_conj]
+  have hb : gp B n=mul (gp U n) (gp (conj V) n) := by
+    rw [hk,factorB_even,gp_conj]
+  let q := gadd (mul d (gp (conj U) n)) (mul e (gp U n))
+  have hf : gscale (n:Int) c=mul (gp (conj V) n) (gscale (-1) q) := by
+    rw [ha,hb] at hr
+    have hrr := congrArg G.re hr
+    have hri := congrArg G.im hr
+    dsimp [q]
+    apply geq <;> simp [mul,gadd,gscale] at hrr hri ⊢ <;> grind
+  by_cases hc : c=⟨0,0⟩
+  · have hv : gp (conj V) n ≠ ⟨0,0⟩ := by
+      intro hzero
+      have hnorm : norm (gp (conj V) n)=(13:Int)^n := by rw [norm_gp]; rfl
+      rw [hzero] at hnorm
+      have hp : 0<(13:Int)^n := Int.pow_pos (by decide)
+      simp [norm] at hnorm
+      omega
+    have hq : q=⟨0,0⟩ := by
+      apply mul_cancel_left (gp (conj V) n) _ _ hv
+      have hh := hf
+      rw [hc] at hh
+      apply geq <;> have h1 := congrArg G.re hh <;> have h2 := congrArg G.im hh <;>
+        simp [mul,gscale] at h1 h2 ⊢ <;> grind
+    have hd : d ≠ ⟨0,0⟩ := by
+      intro hzero
+      have he0 : e ≠ ⟨0,0⟩ := by grind
+      have hpow : gp U n ≠ ⟨0,0⟩ := by
+        intro h0
+        have hnorm : norm (gp U n)=(5:Int)^n := by rw [norm_gp]; rfl
+        rw [h0] at hnorm
+        have hp : 0<(5:Int)^n := Int.pow_pos (by decide)
+        simp [norm] at hnorm
+        omega
+      apply he0
+      apply mul_cancel_left (gp U n) _ _ hpow
+      rw [mul_comm (gp U n) e]
+      have h1 := congrArg G.re hq
+      have h2 := congrArg G.im hq
+      dsimp [q] at h1 h2
+      rw [hzero] at h1 h2
+      apply geq <;> simp [gadd,mul] at h1 h2 ⊢ <;> grind
+    have hrel : mul d (gp (conj U) n)=mul (gp U n) (gscale (-1) e) := by
+      have h1 := congrArg G.re hq
+      have h2 := congrArg G.im hq
+      dsimp [q] at h1 h2
+      apply geq <;> simp [gadd,mul,gscale] at h1 h2 ⊢ <;> grind
+    exact Or.inr (Or.inl (U_relation_height n d _ hd hrel))
+  · have hnorm := congrArg norm hf
+    have hs (r : Int) (a : G) : norm (gscale r a)=r*r*norm a := by
+      simp [norm,gscale]
+      grind
+    rw [hs,norm_mul,norm_gp] at hnorm
+    have hV : norm (conj V)=13 := by decide
+    rw [hV] at hnorm
+    have hn' : ((n:Int) % 13)=6 := by omega
+    have hres : ((n:Int)*(n:Int))%13=10 := by
+      rw [Int.mul_emod,hn']
+      decide
+    have hres' : (((n:Int)*(n:Int))*4)%13=1 := by
+      rw [Int.mul_emod,hres]
+      decide
+    have hi : ((n:Int)*(n:Int))*4 = 1+13*((((n:Int)*(n:Int))*4)/13) := by
+      have hdiv := Int.emod_add_mul_ediv (((n:Int)*(n:Int))*4) 13
+      rw [hres'] at hdiv
+      omega
+    have hh : norm c * ((n:Int)*(n:Int)) = (13:Int)^n*norm (gscale (-1) q) := by grind
+    obtain ⟨r,hr⟩ := cancel_int_power 13 ((n:Int)*(n:Int)) 4 _ (by decide) hi n (norm c) _ hh
+    have hbound := Int.le_of_dvd (norm_pos c hc) (show (13:Int)^n ∣ norm c from ⟨r,hr⟩)
+    exact Or.inl (Int.le_trans (pow5_le13 n) hbound)
+
+
+
+-- The second split contact, now at the Gaussian prime U above 5.
+def splitTerm5 (n : Nat) : G :=
+  gadd ⟨(n:Int),0⟩
+    (gadd (gscale 34 (conj (gp A n))) (mul ⟨4,-1⟩ (conj (gp B n))))
+
+theorem split_contact5 (k : Nat) (hz : newer (2*k) = 0) :
+    ∃ c : G, splitTerm5 (2*k) = mul (gp U (2*k)) c := by
+  let u := gp U (2*k)
+  let v := gp V (2*k)
+  refine ⟨gscale (-1) (gadd (gscale 34 v) (mul ⟨4,1⟩ (conj v))),?_⟩
+  have ha : gp A (2*k) = mul u v := factorA _
+  have hb : gp B (2*k) = mul u (conj v) := factorB_even _
+  simp only [newer,ha,hb,mul,conj] at hz
+  apply geq <;> simp only [splitTerm5,gadd,gscale,ha,hb,mul,conj] <;> grind
+
+-- An exact comparison, not a floating-point exponential estimate.
+theorem n_sq_lt_five (n : Nat) : (n:Int)*(n:Int) < (5:Int)^n := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    by_cases hz : n=0
+    · subst n
+      decide
+    · have hp : 0 < (n:Int) := by omega
+      have ha : (n:Int)+1 ≤ 2*(n:Int) := by omega
+      have hb : 0 ≤ (n:Int)+1 := by omega
+      have hc : 0 ≤ 2*(n:Int) := by omega
+      have h1 := Int.mul_le_mul_of_nonneg_right ha hb
+      have h2 := Int.mul_le_mul_of_nonneg_left ha hc
+      have h3 : ((n:Int)+1)*((n:Int)+1) ≤ 4*((n:Int)*(n:Int)) := by
+        have h4 : (2*(n:Int))*(2*(n:Int))=4*((n:Int)*(n:Int)) := by grind
+        omega
+      have hpos : 0 < (5:Int)^n := Int.pow_pos (by decide)
+      have hs : ((n+1:Nat):Int)=(n:Int)+1 := by omega
+      rw [hs,Int.pow_succ]
+      omega
+
+def SmallRelation (n : Nat) : Prop :=
+  ∃ c d e : G,
+    (c ≠ ⟨0,0⟩ ∨ d ≠ ⟨0,0⟩ ∨ e ≠ ⟨0,0⟩) ∧
+    norm c ≤ (n:Int)*(n:Int) ∧ norm d ≤ (n:Int)*(n:Int) ∧
+    norm e ≤ (n:Int)*(n:Int) ∧
+    gadd (gscale (n:Int) c)
+          (gadd (mul d (conj (gp A n))) (mul e (gp B n)))=⟨0,0⟩
+
+theorem no_small_relation_on_gate (n : Nat) (h13 : n%13=6)
+    (he : n%2=0) : ¬ SmallRelation n := by
+  rintro ⟨c,d,e,hne,hc,hd,hf,hr⟩
+  have h := split_relation_norm_bound n h13 he c d e hne hr
+  have hlt := n_sq_lt_five n
+  rcases h with h | h | h <;> omega
+
+theorem zero_no_small_relation (n : Nat) (hz : newer n=0) :
+    ¬ SmallRelation n := by
+  have hg := new_gate n hz
+  exact no_small_relation_on_gate n (split_gates n hz).2 (by omega)
+
+theorem rectangle_no_small_relation (n : Nat) (hg : n%48=4)
+    (hrect : signedWidth n*signedWidth n=(n:Int)*(n:Int)) :
+    ¬ SmallRelation n :=
+  zero_no_small_relation n ((rectangle_iff n hg).mp hrect)
+
+theorem both_split_contacts (n : Nat) (hz : newer n=0) :
+    (∃ c : G, splitTerm5 n=mul (gp U n) c) ∧
+    (∃ c : G, splitTerm n=mul (gp V n) c) := by
+  have hg := new_gate n hz
+  let k := n/2
+  have he : n=2*k := by dsimp [k]; omega
+  rw [he] at hz ⊢
+  exact ⟨split_contact5 k hz,split_contact k hz⟩
+
+-- Conditional bridge: to close the global proof it suffices to construct
+-- this independent small relation from the rectangular zero condition.
+-- The construction is NOT assumed in any preceding theorem.
+theorem global_of_rectangle_relation
+    (bridge : ∀ n : Nat, n%3120=2164 →
+      signedWidth n*signedWidth n=(n:Int)*(n:Int) → SmallRelation n) :
+    ∀ n : Nat, newer n ≠ 0 := by
+  intro n hz
+  have hg := new_gate n hz
+  have hr := (rectangle_iff n hg).mpr hz
+  exact rectangle_no_small_relation n hg hr (bridge n (crt_gate n hz) hr)
+
+
+
+set_option maxHeartbeats 100000
+-- Reflected rectangle: all coordinates remain integer, without radicals.
+def Pcoord (n : Nat) : G := gscale 34 (gp A n)
+def Qcoord (n : Nat) : G := mul ⟨4,1⟩ (gp B n)
+def chord (n : Nat) : Int := (Pcoord n).re+(Qcoord n).re
+def vertMinus (n : Nat) : Int := (Pcoord n).im-(Qcoord n).im
+def vertPlus (n : Nat) : Int := (Pcoord n).im+(Qcoord n).im
+
+theorem chord_width (n : Nat) : signedWidth n=2*chord n := by
+  simp [signedWidth,chord,Pcoord,Qcoord,gscale,mul]
+  grind
+
+theorem reflected_norms (n : Nat) :
+    norm (Pcoord n)=1156*(65:Int)^n ∧ norm (Qcoord n)=17*(65:Int)^n := by
+  have ha : norm (gp A n)=(65:Int)^n := by rw [norm_gp]; rfl
+  have hb : norm (gp B n)=(65:Int)^n := by rw [norm_gp]; rfl
+  constructor
+  · have hs : norm (Pcoord n)=1156*norm (gp A n) := by
+      simp [norm,Pcoord,gscale]
+      grind
+    rw [hs,ha]
+  · unfold Qcoord
+    rw [norm_mul,hb]
+    rfl
+
+theorem reflected_squares (n : Nat) :
+    vertPlus n*vertPlus n-vertMinus n*vertMinus n=
+      4*(Pcoord n).im*(Qcoord n).im := by
+  simp [vertMinus,vertPlus]
+  grind
+
+theorem reflected_circle_sum (n : Nat) :
+    (chord n*chord n+vertMinus n*vertMinus n)+
+      (chord n*chord n+vertPlus n*vertPlus n)=
+      2346*(65:Int)^n+4*(Pcoord n).re*(Qcoord n).re := by
+  have h := reflected_norms n
+  rcases h with ⟨h1,h2⟩
+  simp only [norm] at h1 h2
+  simp only [chord,vertMinus,vertPlus]
+  grind
+
+-- Uniform growth bound. n^4 < 65^n, since n^2 < 5^n.
+theorem pow25_le65 (n : Nat) : (25:Int)^n ≤ (65:Int)^n := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    rw [Int.pow_succ,Int.pow_succ]
+    exact Int.le_trans (Int.mul_le_mul_of_nonneg_right ih (by decide))
+      (Int.mul_le_mul_of_nonneg_left (by decide) (Int.pow_nonneg (by decide)))
+
+theorem power_square (b : Int) (n : Nat) : b^n*b^n=(b*b)^n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    simp only [Int.pow_succ]
+    rw [←ih]
+    grind
+
+theorem square_lt_of_nonneg (a b : Int) (ha : 0≤a) (hab : a<b) :
+    a*a<b*b := by
+  have hdiff : 0<b-a := by omega
+  have hsum : 0<b+a := by omega
+  have h := Int.mul_pos hdiff hsum
+  have he : (b-a)*(b+a)=b*b-a*a := by grind
+  omega
+
+theorem square_le_of_nonneg (a b : Int) (ha : 0≤a) (hab : a≤b) :
+    a*a≤b*b := by
+  by_cases h : a=b
+  · rw [h]
+    omega
+  · exact Int.le_of_lt (square_lt_of_nonneg a b ha (by omega))
+
+theorem n_fourth_lt65 (n : Nat) :
+    ((n:Int)*(n:Int))*((n:Int)*(n:Int)) < (65:Int)^n := by
+  have h := square_lt_of_nonneg ((n:Int)*(n:Int)) ((5:Int)^n)
+      (sq_nonneg_mul (n:Int)) (n_sq_lt_five n)
+  rw [power_square] at h
+  exact Int.lt_of_lt_of_le h (pow25_le65 n)
+
+-- Isolate algebraic identities before using linear inequalities.
+theorem chord_balance (x v n : Int) (h : 2*(x+v)+n=0) :
+    4*x*x+(2*x+4*v)*(2*x+4*v)=2*n*n+8*v*v := by grind
+
+theorem ordinate_balance (y w : Int) :
+    7*((y+w)*(y+w))=6*y*y-42*w*w+(y+7*w)*(y+7*w) ∧
+    7*((y-w)*(y-w))=6*y*y-42*w*w+(y-7*w)*(y-7*w) := by
+  constructor <;> grind
+
+-- At a zero the first ordinate dominates the second. Work with squared
+-- quantities, thus no real-number or square-root library is needed.
+theorem zero_vertical_dominates (n : Nat) (hz : newer n=0) :
+    784*(65:Int)^n < vertMinus n*vertMinus n ∧
+    784*(65:Int)^n < vertPlus n*vertPlus n := by
+  let R : Int := (65:Int)^n
+  let x := (Pcoord n).re
+  let y := (Pcoord n).im
+  let v := (Qcoord n).re
+  let w := (Qcoord n).im
+  have hR : 0 < R := Int.pow_pos (by decide)
+  have h4 := n_fourth_lt65 n
+  change ((n:Int)*(n:Int))*((n:Int)*(n:Int)) < R at h4
+  have hg := new_gate n hz
+  have hn : 0 < (n:Int) := by omega
+  have hn2 : 1 ≤ (n:Int)*(n:Int) := by
+    have hh := Int.mul_le_mul_of_nonneg_left (show 1 ≤ (n:Int) by omega) (show 0 ≤ (n:Int) by omega)
+    omega
+  have hnR : (n:Int)*(n:Int) < R := by
+    have h := Int.mul_le_mul_of_nonneg_left hn2 (sq_nonneg_mul (n:Int))
+    omega
+  have hnrm := reflected_norms n
+  rcases hnrm with ⟨hP,hQ⟩
+  change x*x+y*y=1156*R at hP
+  change v*v+w*w=17*R at hQ
+  have hwidth := chord_width n
+  have hwid := width_relation n
+  rw [hz,hwidth] at hwid
+  change 0=2*(x+v)+(n:Int) at hwid
+  have hv := sq_nonneg_mul v
+  have hw := sq_nonneg_mul w
+  have hvR : v*v≤17*R := by omega
+  have hh := sq_nonneg_mul (2*x+4*v)
+  have hb := chord_balance x v (n:Int) (by omega)
+  simp only [Int.mul_assoc] at hb
+  have hx : x*x≤36*R := by omega
+  have hy : 1120*R≤y*y := by omega
+  have hwy : w*w≤17*R := by omega
+  have hmix1 := sq_nonneg_mul (y+7*w)
+  have hmix2 := sq_nonneg_mul (y-7*w)
+  have ho := ordinate_balance y w
+  simp only [Int.mul_assoc] at ho
+  change 784*R<(y-w)*(y-w) ∧ 784*R<(y+w)*(y+w)
+  omega
+
+-- Exact original half-chord, not an independently chosen width.
+theorem zero_chord (n : Nat) (hz : newer n=0) :
+    2*chord n=-(n:Int) := by
+  have h := width_relation n
+  rw [hz,chord_width] at h
+  omega
+
+theorem zero_arc_scale (n : Nat) (hz : newer n=0)
+    (T : Int) (hT : 0<T)
+    (ht : T*T=vertMinus n*vertMinus n ∨
+          T*T=vertPlus n*vertPlus n) :
+    28*(65:Int)^(n/2)<T := by
+  have hgate := new_gate n hz
+  have hN : n=2*(n/2) := by omega
+  have hr := zero_vertical_dominates n hz
+  have hs : 784*(65:Int)^n<T*T := by
+    rcases ht with ht|ht <;> rw [ht] <;> omega
+  let r : Int := (65:Int)^(n/2)
+  have hp : 0<r := Int.pow_pos (by decide)
+  have he : r*r=(65:Int)^n := by
+    dsimp [r]
+    rw [←Int.pow_add]
+    congr 1
+    omega
+  by_cases h : 28*r<T
+  · exact h
+  · have hh := square_le_of_nonneg T (28*r) (by omega) (by omega)
+    have hscale : (28*r)*(28*r)=784*(r*r) := by grind
+    omega
+
+theorem zero_arc_denominator (n : Nat) (hz : newer n=0)
+    (T X Y q : Int) (hT : 0<T)
+    (ht : T*T=vertMinus n*vertMinus n ∨
+          T*T=vertPlus n*vertPlus n)
+    (harc : ArcLattice.OnArc (-(chord n)) T X Y q) :
+    224*(65:Int)^(n/2)<(n:Int)*(n:Int)*q := by
+  have hscale := zero_arc_scale n hz T hT ht
+  have hden := ArcLattice.denominator _ _ _ _ _ hT harc
+  have hc := zero_chord n hz
+  have hsq : (n:Int)*(n:Int)=4*(-chord n)*(-chord n) := by grind
+  have hprod : (n:Int)*(n:Int)*q=4*((-chord n)*(-chord n)*q) := by
+    rw [hsq]
+    grind
+  omega
+
+
+-- A small rational denominator is impossible at a zero of the original recurrence.
+theorem zero_arc_no_small_q (n : Nat) (hz : newer n=0)
+    (T X Y q : Int) (hT : 0<T)
+    (ht : T*T=vertMinus n*vertMinus n ∨ T*T=vertPlus n*vertPlus n)
+    (harc : ArcLattice.OnArc (-(chord n)) T X Y q) :
+    (n:Int)*(n:Int)<q := by
+  have hg := new_gate n hz
+  let k := n/2
+  have he : (n:Int)=2*(k:Int) := by dsimp [k]; omega
+  have hk := n_fourth_lt65 k
+  have hp : 0<(65:Int)^k := Int.pow_pos (by decide)
+  have hn4 : ((n:Int)*(n:Int))*((n:Int)*(n:Int)) =
+      16*((k:Int)*(k:Int)*((k:Int)*(k:Int))) := by rw [he]; grind
+  have hden := zero_arc_denominator n hz T X Y q hT ht harc
+  change 224*(65:Int)^k<(n:Int)*(n:Int)*q at hden
+  by_cases hh : (n:Int)*(n:Int)<q
+  · exact hh
+  · have hq : q≤(n:Int)*(n:Int) := by omega
+    have hm := Int.mul_le_mul_of_nonneg_left hq (sq_nonneg_mul (n:Int))
+    omega
+
+theorem zero_arc_rational_exists (n : Nat) (hz : newer n=0) (T : Int) (hT : 0<T) :
+    ∃ X Y q : Int, ArcLattice.OnArc (-(chord n)) T X Y q ∧
+      -(-(chord n))*q<X ∧ X<(-(chord n))*q := by
+  have hc := zero_chord n hz
+  have hg := new_gate n hz
+  exact ArcLattice.rational_exists _ T (by omega) hT
+
+-- Conditional closing bridge, no new assumption in any preceding theorem.
+theorem global_of_small_arc
+    (bridge : ∀ n : Nat, n%3120=2164 →
+      signedWidth n*signedWidth n=(n:Int)*(n:Int) →
+      ∃ T X Y q : Int, 0<T ∧
+        (T*T=vertMinus n*vertMinus n ∨ T*T=vertPlus n*vertPlus n) ∧
+        ArcLattice.OnArc (-(chord n)) T X Y q ∧ q≤(n:Int)*(n:Int)) :
+    ∀ n : Nat, newer n≠0 := by
+  intro n hz
+  have hgate := new_gate n hz
+  have hrect := (rectangle_iff n hgate).mpr hz
+  obtain ⟨T,X,Y,q,hT,ht,harc,hq⟩ := bridge n (crt_gate n hz) hrect
+  have h := zero_arc_no_small_q n hz T X Y q hT ht harc
+  omega
+
+
+-- General finite phase propagation for arbitrary starting exponent and period.
+theorem phase_general (p : Int) (a : G) (r L : Nat)
+    (h : Cong p (gp a (r+L)) (gp a r)) (k : Nat) :
+    Cong p (gp a (r+L*k)) (gp a r) := by
+  induction k with
+  | zero => exact ⟨0,0,by simp,by simp⟩
+  | succ k ih =>
+    have he : r+L*(k+1) = (r+L*k)+L := by
+      rw [Nat.mul_succ,Nat.add_assoc]
+    rw [he,gp_add]
+    apply cong_trans p _ (mul (gp a r) (gp a L)) _
+    · exact cong_mul_right p _ _ _ ih
+    · rw [←gp_add]
+      exact h
+
+theorem cong_add (p : Int) (a b c d : G) (ha : Cong p a b) (hc : Cong p c d) :
+    Cong p (gadd a c) (gadd b d) := by
+  obtain ⟨x,y,hx,hy⟩ := ha
+  obtain ⟨r,s,hr,hs⟩ := hc
+  refine ⟨x+r,y+s,?_,?_⟩ <;> simp [gadd,hx,hy] <;> grind
+
+theorem cong_scale (p l : Int) (a b : G) (h : Cong p a b) :
+    Cong p (gscale l a) (gscale l b) := by
+  obtain ⟨x,y,hx,hy⟩ := h
+  refine ⟨l*x,l*y,?_,?_⟩ <;> simp [gscale,hx,hy] <;> grind
+
+theorem cong_mul_left (p : Int) (a b c : G) (h : Cong p a b) :
+    Cong p (mul c a) (mul c b) := by
+  rw [mul_comm c a,mul_comm c b]
+  exact cong_mul_right p a b c h
+
+theorem cong_norm (p : Int) (a b : G) (h : Cong p a b) :
+    ∃ q : Int, norm a=norm b+p*q := by
+  obtain ⟨x,y,hx,hy⟩ := h
+  refine ⟨2*b.re*x+2*b.im*y+p*(x*x+y*y),?_⟩
+  simp only [norm,hx,hy]
+  grind
+
+def bracket5 (n : Nat) : G :=
+  gadd (gscale 34 (gp V n)) (mul ⟨4,1⟩ (gp (conj V) n))
+def bracket13 (n : Nat) : G :=
+  gadd (gscale 34 (gp U n)) (mul ⟨4,-1⟩ (gp (conj U) n))
+
+theorem V25 (k : Nat) : Cong 25 (gp V (4+20*k)) (gp V 4) :=
+  phase_general 25 V 4 20
+    ⟨((gp V 24).re-(gp V 4).re)/25,((gp V 24).im-(gp V 4).im)/25,by decide,by decide⟩ k
+theorem Vbar25 (k : Nat) : Cong 25 (gp (conj V) (4+20*k)) (gp (conj V) 4) :=
+  phase_general 25 (conj V) 4 20
+    ⟨((gp (conj V) 24).re-(gp (conj V) 4).re)/25,((gp (conj V) 24).im-(gp (conj V) 4).im)/25,by decide,by decide⟩ k
+theorem U13 (k : Nat) : Cong 13 (gp U (4+12*k)) (gp U 4) :=
+  phase_general 13 U 4 12
+    ⟨((gp U 16).re-(gp U 4).re)/13,((gp U 16).im-(gp U 4).im)/13,by decide,by decide⟩ k
+theorem Ubar13 (k : Nat) : Cong 13 (gp (conj U) (4+12*k)) (gp (conj U) 4) :=
+  phase_general 13 (conj U) 4 12
+    ⟨((gp (conj U) 16).re-(gp (conj U) 4).re)/13,((gp (conj U) 16).im-(gp (conj U) 4).im)/13,by decide,by decide⟩ k
+
+theorem bracket5_norm_residue (n : Nat) (hg : n%20=4) :
+    norm (bracket5 n)%25=15 := by
+  have he : n=4+20*(n/20) := by omega
+  rw [he]
+  have hc : Cong 25 (bracket5 (4+20*(n/20))) (bracket5 4) :=
+    cong_add 25 _ _ _ _ (cong_scale 25 34 _ _ (V25 (n/20)))
+      (cong_mul_left 25 _ _ ⟨4,1⟩ (Vbar25 (n/20)))
+  obtain ⟨q,hq⟩ := cong_norm 25 _ _ hc
+  have hb : norm (bracket5 4)%25=15 := by decide
+  omega
+
+theorem bracket13_norm_residue (n : Nat) (hg : n%12=4) :
+    norm (bracket13 n)%13=3 := by
+  have he : n=4+12*(n/12) := by omega
+  rw [he]
+  have hc : Cong 13 (bracket13 (4+12*(n/12))) (bracket13 4) :=
+    cong_add 13 _ _ _ _ (cong_scale 13 34 _ _ (U13 (n/12)))
+      (cong_mul_left 13 _ _ ⟨4,-1⟩ (Ubar13 (n/12)))
+  obtain ⟨q,hq⟩ := cong_norm 13 _ _ hc
+  have hb : norm (bracket13 4)%13=3 := by decide
+  omega
+
+-- Exact reflected identities with explicit quotients, rather than mere divisibility.
+theorem contact5_identity (k : Nat) (hz : newer (2*k)=0) :
+    splitTerm5 (2*k)=mul (gp U (2*k)) (gscale (-1) (bracket5 (2*k))) := by
+  let u := gp U (2*k)
+  let v := gp V (2*k)
+  have ha : gp A (2*k) = mul u v := factorA _
+  have hb : gp B (2*k) = mul u (conj v) := factorB_even _
+  simp only [newer,ha,hb,mul,conj] at hz
+  simp only [bracket5,gp_conj]
+  apply geq <;> simp only [splitTerm5,gadd,gscale,ha,hb,mul,conj] <;> grind
+
+theorem contact13_identity (k : Nat) (hz : newer (2*k)=0) :
+    splitTerm (2*k)=mul (gp V (2*k)) (gscale (-1) (bracket13 (2*k))) := by
+  let u := gp U (2*k)
+  let v := gp V (2*k)
+  have ha : gp A (2*k) = mul u v := factorA _
+  have hb : gp B (2*k) = mul u (conj v) := factorB_even _
+  simp only [newer,ha,hb,mul,conj] at hz
+  simp only [bracket13,gp_conj]
+  apply geq <;> simp only [splitTerm,gadd,gscale,ha,hb,mul,conj] <;> grind
+
+theorem norm_neg_scale (a : G) : norm (gscale (-1) a)=norm a := by
+  simp [norm,gscale]
+  grind
+
+-- Norm contact orders exactly n+1 and n, with the remaining unit explicit.
+theorem exact_norm_contacts (n : Nat) (hz : newer n=0) :
+    (∃ q : Int, norm (splitTerm5 n)=(5:Int)^(n+1)*q ∧ q%5=3) ∧
+    (∃ q : Int, norm (splitTerm n)=(13:Int)^n*q ∧ q%13=3) := by
+  have hg := new_gate n hz
+  have hs := split_gates n hz
+  have h20 : n%20=4 := by omega
+  have h12 : n%12=4 := by omega
+  have he : n=2*(n/2) := by omega
+  have hz' : newer (2*(n/2))=0 := by rw [←he]; exact hz
+  have h5 := contact5_identity (n/2) hz'
+  have h13 := contact13_identity (n/2) hz'
+  rw [←he] at h5 h13
+  have h5norm : norm (splitTerm5 n)=(5:Int)^n*norm (bracket5 n) := by
+    rw [h5,norm_mul,norm_gp,norm_neg_scale]
+    rfl
+  have h13norm : norm (splitTerm n)=(13:Int)^n*norm (bracket13 n) := by
+    rw [h13,norm_mul,norm_gp,norm_neg_scale]
+    rfl
+  have hres5 := bracket5_norm_residue n h20
+  have hres13 := bracket13_norm_residue n h12
+  let q := norm (bracket5 n)/5
+  have hq : norm (bracket5 n)=5*q ∧ q%5=3 := by dsimp [q]; omega
+  constructor
+  · refine ⟨q,?_,hq.2⟩
+    rw [h5norm,hq.1,Int.pow_succ]
+    grind
+  · exact ⟨norm (bracket13 n),h13norm,hres13⟩
+
+-- Explicit nondivisibility at the next power (no definition of infinite valuation needed).
+theorem not_next_power (p u : Int) (hp : p≠0) (k : Nat)
+    (hpow : p^k≠0) (hu : u%p≠0) :
+    ¬ (p^(k+1) ∣ p^k*u) := by
+  rintro ⟨q,hq⟩
+  rw [Int.pow_succ,Int.mul_assoc] at hq
+  have he := Int.eq_of_mul_eq_mul_left hpow hq
+  apply hu
+  rw [he,Int.mul_emod]
+  simp
+
+theorem exact_norm_not_next (n : Nat) (hz : newer n=0) :
+    ¬ ((5:Int)^(n+2) ∣ norm (splitTerm5 n)) ∧
+    ¬ ((13:Int)^(n+1) ∣ norm (splitTerm n)) := by
+  obtain ⟨⟨q,hq,hqmod⟩,⟨r,hr,hrmod⟩⟩ := exact_norm_contacts n hz
+  constructor
+  · rw [hq]
+    exact not_next_power 5 q (by decide) (n+1)
+      (by have h : 0<(5:Int)^(n+1) := Int.pow_pos (by decide); omega) (by omega)
+  · rw [hr]
+    exact not_next_power 13 r (by decide) n
+      (by have h : 0<(13:Int)^n := Int.pow_pos (by decide); omega) (by omega)
+
+end Orbital
+#print axioms Orbital.step_separator
+#print axioms Orbital.at_most_one_zero
+#print axioms Orbital.global_iff_remaining
+#print axioms Orbital.zero_certificate
+
+#print axioms Orbital.split_contact
+#print axioms Orbital.new_initial
+
+#print axioms Orbital.split_gates
+#print axioms Orbital.gate_bundle
+#print axioms Orbital.new_recurrence
+#print axioms Orbital.recurrence_equal
+
+#print axioms Orbital.crt_gate
+#print axioms Orbital.rectangle_iff
+#print axioms Orbital.global_iff_remaining_crt
+#print axioms Orbital.recurrence_global_iff
+
+#print axioms Orbital.cancel_int_power
+#print axioms Orbital.gaussian_cancel_power
+#print axioms Orbital.U_relation_height
+#print axioms Orbital.split_relation_norm_bound
+
+#print axioms Orbital.split_contact5
+#print axioms Orbital.n_sq_lt_five
+#print axioms Orbital.no_small_relation_on_gate
+#print axioms Orbital.rectangle_no_small_relation
+#print axioms Orbital.both_split_contacts
+#print axioms Orbital.global_of_rectangle_relation
+
+#print axioms Orbital.reflected_norms
+#print axioms Orbital.reflected_circle_sum
+#print axioms Orbital.zero_vertical_dominates
+
+
+
+
+#print axioms Orbital.zero_arc_scale
+#print axioms Orbital.zero_arc_denominator
+
+#print axioms Orbital.zero_arc_no_small_q
+#print axioms Orbital.zero_arc_rational_exists
+#print axioms Orbital.global_of_small_arc
+#print axioms ArcLattice.arbitrarily_large_denominator
+
+#print axioms Orbital.bracket5_norm_residue
+#print axioms Orbital.bracket13_norm_residue
+#print axioms Orbital.contact5_identity
+#print axioms Orbital.contact13_identity
+#print axioms Orbital.exact_norm_contacts
+#print axioms Orbital.exact_norm_not_next

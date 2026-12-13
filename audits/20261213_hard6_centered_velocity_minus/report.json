@@ -1,0 +1,25 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "step": 48,
+  "cos_A": 0.9510607486337083,
+  "cos_B": 0.9772470358074662,
+  "sin_A": -0.30900396827272353,
+  "sin_B": -0.21210429275599493,
+  "centered_elimination_exact": true,
+  "centered_composition_eliminates_both": true,
+  "mean_upper": 0.23667658456382154,
+  "velocity_lower": 18.91792882677761,
+  "necessary_neighbor_signs_opposite": true,
+  "necessary_neighbor_normalized_abs_gt": 18.5,
+  "exact_identity_checks": 672,
+  "actual_near_null_samples": 0,
+  "elapsed_seconds": 3.0759956003166735,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "On the gate set S(n)=(u_n-n)/65^(n/2), f(n)=u_n/65^(n/2), lambda(n)=n/65^(n/2). Define P=68 Re(A^n)/R, J=68 Im(A^n)/R, Q_B=(8 Re(B^n)-2 Im(B^n))/R, K=(2 Re(B^n)+8 Im(B^n))/R. P^2+J^2=68^2 and Q_B^2+K^2=68. Let E shift n by 48. With c_A=Re(A^48)/65^24 and c_B similarly, L_B=E+E^-1-2c_B eliminates B exactly, giving L_B S=2(c_A-c_B)P. L_A eliminates A, and L_A L_B S=0. Applying to f adds the explicit known lambda terms. This is a linear change of readout, not an implication from f(n)=0 to L_B f(n)=0.",
+    "At |S(n)|<1/1000 the circle constraints give |P|<9, |J|>67.4, |Q_B|,|K|<9. The centered mean is c_A*S+(c_B-c_A)*Q_B, bounded by 0.271, while the central velocity (S(n-48)-S(n+48))/2=sin_A*J+sin_B*K has abs greater than 18.8, using exact rational constants. After adding lambda at neighbors, their signs are opposite and each absolute normalized value exceeds 18.5. Every possible zero lies in the near-null region. n=4 is excluded directly by the original value 228720, so the two neighbors are valid.",
+    "The relaxed real-phase witness with B=(1,0) and P=-8-lambda realizes f=0 while L_B S is nonzero, for all sufficiently small positive lambda. Thus the elimination identities plus real circle geometry alone do not contradict the zero condition. Arithmetic membership in the specific Gaussian powers remains essential."
+  ],
+  "limitations": "The neighboring-value conclusion is conditional on a zero or near-null, not detection of any zero. No actual near-null sample is required for the exact universal inequality; the finite checks verify identities, not the general Skolem claim. No new upper bound. No claim that all uses of difference operators fail; only the direct elimination transfer is invalid. No Lean verification."
+}

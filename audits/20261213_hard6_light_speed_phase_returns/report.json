@@ -1,0 +1,481 @@
+{
+  "speed_of_light_m_s": 299792458,
+  "chosen_radii_m": [
+    68,
+    8.246211251235321
+  ],
+  "gate_duration_ns": 71.25562407438068,
+  "speed_B_m_s": 24734105.657879215,
+  "speed_B_over_c": 0.08250409574305974,
+  "chord_flight_ns": [
+    70.9629838476208,
+    5.8676978588304785
+  ],
+  "frequencies_rad": {
+    "A": 0.3141455689350376,
+    "B": 0.21372774488524424,
+    "minus": 0.10041782404979337,
+    "plus": 0.5278733138202818
+  },
+  "continued_fraction_cap": 1000000000000,
+  "continued_fractions": {
+    "A": [
+      {
+        "p": 0,
+        "q": 1,
+        "error_turns": 0.049997820146426994
+      },
+      {
+        "p": 1,
+        "q": 20,
+        "error_turns": 4.359707146016521e-05
+      },
+      {
+        "p": 1146,
+        "q": 22921,
+        "error_turns": 3.557625307766245e-05
+      },
+      {
+        "p": 1147,
+        "q": 22941,
+        "error_turns": 8.020818382502756e-06
+      },
+      {
+        "p": 5734,
+        "q": 114685,
+        "error_turns": 3.492979547651426e-06
+      },
+      {
+        "p": 12615,
+        "q": 252311,
+        "error_turns": 1.0348592871999051e-06
+      },
+      {
+        "p": 43579,
+        "q": 871618,
+        "error_turns": 3.8840168605171034e-07
+      },
+      {
+        "p": 99773,
+        "q": 1995547,
+        "error_turns": 2.580559150964845e-07
+      },
+      {
+        "p": 143352,
+        "q": 2867165,
+        "error_turns": 1.3034577095522582e-07
+      },
+      {
+        "p": 243125,
+        "q": 4862712,
+        "error_turns": 1.277101441412587e-07
+      },
+      {
+        "p": 386477,
+        "q": 7729877,
+        "error_turns": 2.63562681396713e-09
+      },
+      {
+        "p": 18794021,
+        "q": 375896808,
+        "error_turns": 1.200057070836449e-09
+      },
+      {
+        "p": 37974519,
+        "q": 759523493,
+        "error_turns": 2.3551267229423185e-10
+      },
+      {
+        "p": 208666616,
+        "q": 4173514273,
+        "error_turns": 2.2493709365289747e-11
+      },
+      {
+        "p": 2124640679,
+        "q": 42494666223,
+        "error_turns": 1.0575578641334384e-11
+      },
+      {
+        "p": 4457947974,
+        "q": 89162846719,
+        "error_turns": 1.3425520826209777e-12
+      },
+      {
+        "p": 33330276497,
+        "q": 666634593256,
+        "error_turns": 1.1777140629875403e-12
+      },
+      {
+        "p": 37788224471,
+        "q": 755797439975,
+        "error_turns": 1.6483801963343745e-13
+      }
+    ],
+    "B": [
+      {
+        "p": 0,
+        "q": 1,
+        "error_turns": 0.03401582707437017
+      },
+      {
+        "p": 1,
+        "q": 29,
+        "error_turns": 0.013541014843265108
+      },
+      {
+        "p": 2,
+        "q": 59,
+        "error_turns": 0.006933797387839952
+      },
+      {
+        "p": 3,
+        "q": 88,
+        "error_turns": 0.006607217455425156
+      },
+      {
+        "p": 5,
+        "q": 147,
+        "error_turns": 0.0003265799324147959
+      },
+      {
+        "p": 103,
+        "q": 3028,
+        "error_turns": 7.56188071292379e-05
+      },
+      {
+        "p": 417,
+        "q": 12259,
+        "error_turns": 2.410470389784434e-05
+      },
+      {
+        "p": 1354,
+        "q": 39805,
+        "error_turns": 3.304695435704869e-06
+      },
+      {
+        "p": 9895,
+        "q": 290894,
+        "error_turns": 9.71835847910258e-07
+      },
+      {
+        "p": 31039,
+        "q": 912487,
+        "error_turns": 3.89187891974095e-07
+      },
+      {
+        "p": 71973,
+        "q": 2115868,
+        "error_turns": 1.9346006396206802e-07
+      },
+      {
+        "p": 174985,
+        "q": 5144223,
+        "error_turns": 2.267764049958976e-09
+      },
+      {
+        "p": 14945698,
+        "q": 439374823,
+        "error_turns": 7.001197155550352e-10
+      },
+      {
+        "p": 45012079,
+        "q": 1323268692,
+        "error_turns": 1.6740490329387055e-10
+      },
+      {
+        "p": 194994014,
+        "q": 5732449591,
+        "error_turns": 3.050010237955305e-11
+      },
+      {
+        "p": 1019982149,
+        "q": 29985516647,
+        "error_turns": 1.4904391396105294e-11
+      },
+      {
+        "p": 2234958312,
+        "q": 65703482885,
+        "error_turns": 6.91319587342461e-13
+      }
+    ],
+    "minus": [
+      {
+        "p": 0,
+        "q": 1,
+        "error_turns": 0.015981993072056822
+      },
+      {
+        "p": 1,
+        "q": 62,
+        "error_turns": 0.009116429532476971
+      },
+      {
+        "p": 1,
+        "q": 63,
+        "error_turns": 0.006865563539579853
+      },
+      {
+        "p": 2,
+        "q": 125,
+        "error_turns": 0.0022508659928971177
+      },
+      {
+        "p": 7,
+        "q": 438,
+        "error_turns": 0.00011296556088850022
+      },
+      {
+        "p": 135,
+        "q": 8447,
+        "error_turns": 0.00010452033601561329
+      },
+      {
+        "p": 142,
+        "q": 8885,
+        "error_turns": 8.445224872886928e-06
+      },
+      {
+        "p": 1839,
+        "q": 115067,
+        "error_turns": 3.177637540970155e-06
+      },
+      {
+        "p": 3820,
+        "q": 239019,
+        "error_turns": 2.0899497909466174e-06
+      },
+      {
+        "p": 5659,
+        "q": 354086,
+        "error_turns": 1.087687750023538e-06
+      },
+      {
+        "p": 9479,
+        "q": 593105,
+        "error_turns": 1.0022620409230794e-06
+      },
+      {
+        "p": 15138,
+        "q": 947191,
+        "error_turns": 8.54257091004585e-08
+      },
+      {
+        "p": 175997,
+        "q": 11012206,
+        "error_turns": 6.257924081803604e-08
+      },
+      {
+        "p": 191135,
+        "q": 11959397,
+        "error_turns": 2.2846468282422462e-08
+      },
+      {
+        "p": 558267,
+        "q": 34931000,
+        "error_turns": 1.6886304253191106e-08
+      },
+      {
+        "p": 749402,
+        "q": 46890397,
+        "error_turns": 5.960164029231356e-09
+      },
+      {
+        "p": 2057071,
+        "q": 128711794,
+        "error_turns": 4.965976194728395e-09
+      },
+      {
+        "p": 2806473,
+        "q": 175602191,
+        "error_turns": 9.941878345029613e-10
+      },
+      {
+        "p": 13282963,
+        "q": 831120558,
+        "error_turns": 9.892248567165491e-10
+      },
+      {
+        "p": 16089436,
+        "q": 1006722749,
+        "error_turns": 4.9629777864121495e-12
+      },
+      {
+        "p": 3215080727,
+        "q": 201168947609,
+        "error_turns": 1.5922772205314407e-12
+      },
+      {
+        "p": 9661331617,
+        "q": 604513565576,
+        "error_turns": 1.861461248178273e-13
+      }
+    ],
+    "plus": [
+      {
+        "p": 0,
+        "q": 1,
+        "error_turns": 0.08401364722079716
+      },
+      {
+        "p": 1,
+        "q": 11,
+        "error_turns": 0.07584988057123124
+      },
+      {
+        "p": 1,
+        "q": 12,
+        "error_turns": 0.008163766649565925
+      },
+      {
+        "p": 10,
+        "q": 119,
+        "error_turns": 0.00237598072513791
+      },
+      {
+        "p": 31,
+        "q": 369,
+        "error_turns": 0.0010358244741521948
+      },
+      {
+        "p": 72,
+        "q": 857,
+        "error_turns": 0.0003043317768335207
+      },
+      {
+        "p": 247,
+        "q": 2940,
+        "error_turns": 0.0001228291436516326
+      },
+      {
+        "p": 566,
+        "q": 6737,
+        "error_turns": 5.86734895302555e-05
+      },
+      {
+        "p": 1379,
+        "q": 16414,
+        "error_turns": 5.4821645911215964e-06
+      },
+      {
+        "p": 14356,
+        "q": 170877,
+        "error_turns": 3.8518436190395345e-06
+      },
+      {
+        "p": 15735,
+        "q": 187291,
+        "error_turns": 1.6303209720820624e-06
+      },
+      {
+        "p": 45826,
+        "q": 545459,
+        "error_turns": 5.912016748754095e-07
+      },
+      {
+        "p": 107387,
+        "q": 1278209,
+        "error_turns": 4.479176223312435e-07
+      },
+      {
+        "p": 153213,
+        "q": 1823668,
+        "error_turns": 1.4328405254416592e-07
+      },
+      {
+        "p": 567026,
+        "q": 6749213,
+        "error_turns": 1.806546469874576e-08
+      },
+      {
+        "p": 4122395,
+        "q": 49068159,
+        "error_turns": 1.6825799652945598e-08
+      },
+      {
+        "p": 4689421,
+        "q": 55817372,
+        "error_turns": 1.2396650458001615e-09
+      },
+      {
+        "p": 65084868,
+        "q": 774693995,
+        "error_turns": 7.101540575434997e-10
+      },
+      {
+        "p": 69774289,
+        "q": 830511367,
+        "error_turns": 5.295109882566618e-10
+      },
+      {
+        "p": 134859157,
+        "q": 1605205362,
+        "error_turns": 1.8064306928683795e-10
+      },
+      {
+        "p": 339492603,
+        "q": 4040922091,
+        "error_turns": 1.6822484968298586e-10
+      },
+      {
+        "p": 474351760,
+        "q": 5646127453,
+        "error_turns": 1.2418219603852093e-11
+      },
+      {
+        "p": 6506065483,
+        "q": 77440578980,
+        "error_turns": 6.787994832908637e-12
+      },
+      {
+        "p": 6980417243,
+        "q": 83086706433,
+        "error_turns": 5.6302247709434576e-12
+      },
+      {
+        "p": 13486482726,
+        "q": 160527285413,
+        "error_turns": 1.157770061965179e-12
+      },
+      {
+        "p": 60926348147,
+        "q": 725195848085,
+        "error_turns": 9.991445230827423e-13
+      },
+      {
+        "p": 74412830873,
+        "q": 885723133498,
+        "error_turns": 1.5862553888243653e-13
+      }
+    ]
+  },
+  "joint_return_scan": 100000,
+  "joint_best_h": 46302,
+  "joint_best_distance_turns": 0.0009315801374284748,
+  "joint_phase_distances": [
+    0.0009315801374284748,
+    0.0008251974875502071
+  ],
+  "sumdiff_best_h": 23151,
+  "sumdiff_best_distance_turns": 0.000878388812489341,
+  "sumdiff_original_phase_distances": [
+    0.4995342099312858,
+    0.4995874012562249
+  ],
+  "bw_constant": 14360384937416422588416,
+  "bw_safe_exponent": 1000000000000000000000000,
+  "homogeneous_separation": "dist(k*alpha+l*beta,2*pi*Z) > (24*(abs(k)+abs(l))+2)^(-10^24) for (k,l) != (0,0)",
+  "proof": [
+    "The change of time coordinate t=dt*k, dt=68*alpha/c, maps the original phase pair at each integer gate to exactly the same pair in seconds. With chosen radii 68 and sqrt68 metres the first tangent speed is c and second speed is sqrt68*beta/dt. Straight chord travel time is length/c, not arc travel time. A common positive scaling cannot create or remove a zero.",
+    "The two Gaussian prime valuation vectors of A/conj(A), B/conj(B) are (1,1) and (1,-1) in row convention; determinant -2. Thus no nontrivial integer product is 1, proving rational independence of 1,alpha/(2pi),beta/(2pi). Sum and difference frequencies are independently irrational. The sum/difference transformation has determinant -2, so the two transformed phases equal zero modulo 2pi also at original phase pair (pi,pi); they do not uniquely encode the original pair.",
+    "For nonzero (k,l), reduce -24k log(zeta_A)-24l log(zeta_B) by an integer multiple of 2log(-1) so the imaginary part lies in [-pi,pi]. Its absolute value is the stated angular distance and is nonzero by independence. Coefficients are bounded by 24*(abs(k)+abs(l))+2, since both principal arguments have abs <=pi. All three numbers lie in Q(i), heights bounded by 65 (quadratic equations with leading coefficient <=65), use log(A_i)=6. Apply Baker-Wustholz with m=3,d=2 even if one coefficient is zero, or omit it and use a smaller constant. The bound is weaker than 10^24 in the exponent. This is a fixed-target homogeneous result, not a bound for the original moving Mobius target.",
+    "Certified Arb intervals are used for each continued-fraction floor and each return comparison. Scan of 100000 gaps and convergents with denominators <=10^12 is finite; no extrapolation of observed minimum."
+  ],
+  "elapsed_seconds": 0.9169311998412013,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "limitations": "Light-speed normalization is kinematic bookkeeping, not a claim that massive objects move at c. No actual physical apparatus, new arithmetic condition, or global bound on a single zero of the original recurrence. The fixed-target logarithmic theorem is external and not formalized here.",
+  "sources": [
+    "https://physics.nist.gov/cuu/Constants/Value/c.html",
+    "https://arxiv.org/abs/1307.2779"
+  ]
+}

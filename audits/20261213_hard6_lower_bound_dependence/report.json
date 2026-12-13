@@ -1,0 +1,76 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "input_hashes": {
+    "20261213_hard6_reflection_contact": "b3e5f311a08d9d7ad935e410f95fb8a621c61de748d42952ffdef7c660625e28",
+    "20261213_hard6_geometry_padic_equivalence": "cad4259539261394e6e53c6b2cbd310edbbe38ad2d2725094f94780bbfdba49d",
+    "20261213_hard6_2293_renormalized_crt": "5cd2a9a07bdf552283f0f71c0f102e39b6a36fc9cc9f15dd5ea8d7ab4d3fd1a2",
+    "20261213_hard6_mixed_newton_tail_word": "3a010bf28bf3dba463d4662dd4b3499a0dea70e26e665b4a4a06dccd86b5138b"
+  },
+  "bounds": [
+    {
+      "stage": "old split CRT",
+      "bound_exp": 15561,
+      "modulus_exp": 15563,
+      "modulus_factors": {
+        "2": 4096,
+        "3": 2048,
+        "5": 1024,
+        "7": 732,
+        "13": 1024
+      },
+      "relative_position": 0.20657317365440445
+    },
+    {
+      "stage": "extended split CRT",
+      "bound_exp": 34062,
+      "modulus_exp": 34064,
+      "modulus_factors": {
+        "2": 4096,
+        "3": 2048,
+        "5": 4096,
+        "7": 732,
+        "13": 4096
+      },
+      "relative_position": 0.25942118013860105
+    },
+    {
+      "stage": "phase block",
+      "bound_exp": 34080,
+      "modulus_exp": 34064,
+      "scanned": 65536,
+      "relative_position": 65536.25942118013
+    },
+    {
+      "stage": "mixed Newton CRT",
+      "bound_exp": 37759,
+      "modulus_exp": 37759,
+      "modulus_factors": {
+        "2": 4096,
+        "3": 2048,
+        "5": 4096,
+        "7": 2048,
+        "13": 4096
+      },
+      "relative_position": 0.9945118857723722
+    }
+  ],
+  "first_modulus_multiplier": "65^3072",
+  "first_added_information_bits": 18500.713921623414,
+  "first_index_offset_bits": 18499,
+  "first_offset_fraction": 0.25942118013860105,
+  "last_modulus_multiplier": "7^1316",
+  "last_added_information_bits": 3694.479077427807,
+  "last_index_offset_bits": 3695,
+  "last_offset_fraction": 0.9945118857723722,
+  "geometry_scan_redundant_after_latest_CRT": true,
+  "independent_lower_bound_methods": false,
+  "exact_relation": "old n=r1+j*M1; refined n iff j congruent j2 mod 7^1316; phase scan only j>=65536",
+  "proof": [
+    "If one CRT modulus divides the next, uniqueness of the congruence implies r_new=r_old+j*M_old with 0<=j<M_new/M_old. The progression is nested, not three independent estimates of the same extremum. Here the first refinement adds 3072 digits at both 5 and 13, multiplying the modulus by 65^3072. The latest mixed-base refinement only adds 1316 digits at 7 because the other four primes already had the requisite precision. Its modulus is the previous modulus times 7^1316. The actual increase in the least representative depends on the new residue j, not just the number of bits of the modulus.",
+    "The geometric scan removes the first 65536 members of the earlier CRT progression without changing its modulus. The latest CRT refinement has its least representative beyond this entire block, so the geometric scan does not improve the latest lower bound. It remains a valid independent verification of those particular indices.",
+    "For the latest CRT, every possible solution is r2+k*M2 with k>=0. For any finite refinement this set is infinite. The congruence nesting plus the finite phase scan cannot establish an upper bound or the existence of a zero. The relevant remaining problem is to exclude every k>=0 using a uniform argument. No new candidate is tested or eliminated by this audit."
+  ],
+  "upper_bound_found": false,
+  "lower_bound_increased": false,
+  "lean_verified": false
+}

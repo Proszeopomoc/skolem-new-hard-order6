@@ -1,0 +1,30 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_sha256": "c2e1f39fa955e7a7ac7d2df017fbb64386ec4502f4352ca95aab123c4a2c2daf",
+  "center_difference": [
+    "X=(R1+eps*r)*sin(A*q)+(R2+eps*r)*sin(B*q)",
+    "Y=(R1+eps*r)*cos(A*q)-(R2+eps*r)*cos(B*q)+z-t"
+  ],
+  "q_domain": "[-1,1], simultaneous opposite traversals with equal fractional progress",
+  "midpoint_distance": "D(0)=2*g<r/2",
+  "squared_distance_derivative": "7*a^2*q < d(D^2)/dq < 9*a^2*q for 0<q<=1",
+  "distance_bounds": "D(0)^2+(7/2)*a^2*q^2 < D(q)^2 < D(0)^2+(9/2)*a^2*q^2",
+  "first_contact": "0.9*r/a < |q| at D=2r < 1.1*r/a",
+  "collinear_three_wheel_contact": "1.8*r/a < |q| at D=4r < 2.2*r/a",
+  "zero_necessary_contact_scale": "r/a between n/(156*65^(n/2)) and n/(112*65^(n/2))",
+  "fixed_collinear_three_wheel_contact_interval_possible": false,
+  "actual_identity_checks": 86,
+  "synthetic_derivative_checks": 2048,
+  "synthetic_contact_checks": 256,
+  "upper_bound_found": false,
+  "lower_bound_increased": false,
+  "lean_verified": false,
+  "proof": [
+    "For an original gate index n at a hypothetical zero let R=65^(n/2), a=n/2, and sort the reflected cap heights t,z so 28R<t<z<39R, z-t<10R. The guide radii R1=sqrt(t^2+a^2),R2=sqrt(z^2+a^2) lie below39R. The auxiliary incircle radius r satisfies a^2/(78R)<r<a^2/(56R). Set A=atan(a/t), B=atan(a/z). For equal wheels rolling both externally (eps=+1) or both internally (eps=-1) on fixed circular guides, prescribe synchronized opposite angular progress Aq,-Bq, q in [-1,1]. Their centers are ((R1+eps*r)sin(Aq),(R1+eps*r)cos(Aq)-t) and (-(R2+eps*r)sin(Bq),(R2+eps*r)cos(Bq)-z). These are independent constrained rolling paths, not a physical overlapping-disk motion.",
+    "At q=0 the center distance is D0=(R1-t)-(R2-z)=2g, the earlier gap-disk diameter. The gap-radius bound g<10R*a^2/(4*(28R)^2) implies g/r<10*78/(4*28^2)<1/4. Thus 0<D0<r/2. For q>0 the horizontal separation X increases: each term in X' is between 0.99a and 1.01a, by a/T<1/56, r/a<1/112, atan(x)>=x/(1+x^2), cos(x)>=1-x^2/2, sqrt(1+x^2)<=1+x^2/2. Consequently 1.98a<X'<2.02a and 1.98aq<X<2.02aq. Since |sin v|<=|v|, |Y'|<a^2*q/(13R). Integrating gives |Y-Y(0)|<a^2*q^2/(26R); together with the gap estimate this gives |Y|<a^2/(20R). Using a<R/2 in 2(XX'+YY') yields the exact bounds 7a^2 q<(D^2)'<9a^2 q. D is even, strictly increasing in |q|, with unique minimum at zero. Integration proves the displayed distance bounds.",
+    "D(1)>4r because r/a<1/112. The equations D=2r and D=4r therefore have unique positive solutions, and the distance bounds plus D0<r/2 give the certified intervals for them. The 2r event is first contact when approaching from q=1; continuing the independent trajectories beyond it would make physical disks overlap. A third equal wheel between the centers on their joining segment can be tangent to both only at D=4r. Since D' is strictly nonzero there, this contact cannot persist for any interval under this prescribed motion. A noncollinear third wheel or moving guides would be a different construction, not excluded.",
+    "For physical time tau with q=1-tau/T, T>0, the distance derivative is - (D^2)'/(2DT) on approach until contact; at q=0 it vanishes in the unconstrained mathematical continuation. The contact windows are proportional to r/a, which shrinks exponentially at a hypothetical original zero. No requirement of contact exactly at an integer index or a fixed physical time follows from the original recurrence. The geometry is therefore a new quantitative observable, not an independent arithmetic obstruction. No new indices were excluded."
+  ],
+  "limitations": "Equal radii, fixed guides, equal fractional progress chosen as explicit auxiliary model. No forced third-wheel closure from the original sequence. No effective upper bound and no new lower bound. No Lean formalization.",
+  "elapsed_seconds": 0.08311880007386208
+}

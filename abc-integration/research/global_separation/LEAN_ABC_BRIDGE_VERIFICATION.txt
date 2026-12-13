@@ -1,0 +1,11 @@
+Lean 4.35.0; local compile exit 0
+'GlobalSeparation.hard_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalSeparation.zero_even' depends on axioms: [propext, Quot.sound]
+'GlobalSeparation.primitive_triple' depends on axioms: [propext, Quot.sound]
+'GlobalSeparation.norm_bounds_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalSeparation.height_at_zero' depends on axioms: [propext, Quot.sound]
+'GlobalSeparation.radical_gap_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalSeparation.hard_zero_primitive_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalSeparation.hard_upper_from_abc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalSeparation.hard_initial' does not depend on any axioms
+'GlobalSeparation.hard_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]

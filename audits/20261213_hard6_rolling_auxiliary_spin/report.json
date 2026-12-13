@@ -1,0 +1,31 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "previous_sha256": "3a48f8c2d81ecbc2f77a0b154efa4b5dc08a779515a025fee85797601cacb295",
+  "local_roll_formula": "Delta_spin=(1+R/r)*Delta_theta outside; (1-R/r)*Delta_theta inside",
+  "incircle": "r=2*a^2/(t+z+sqrt(Q)+sqrt(J))",
+  "rolling_ratios": [
+    "(Q+(t+z)*sqrt(Q)+sqrt(QJ))/(2*a^2)",
+    "(J+(t+z)*sqrt(J)+sqrt(QJ))/(2*a^2)"
+  ],
+  "rational_independence": "1,R1/r,R2/r linearly independent over Q",
+  "finite_complete_windings_close": false,
+  "nontrivial_two_arc_accumulated_spin_algebraic_phase": false,
+  "relative_turns_lower_at_zero": "L/(2*pi*r)>112*65^(n/2)/(pi*n) per full minor arc",
+  "fixed_disk_can_roll_through_intersection_inside_gap": false,
+  "actual_controls": 86,
+  "synthetic_controls": 86,
+  "exact_coefficient_checks": 8600,
+  "lower_bound_increased": false,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "On the actual gate, Q,J,QJ are nonsquares by residues modulo3 and11, giving a biquadratic field with basis 1,sqrt(Q),sqrt(J),sqrt(QJ). Let c=t+z>0 after common reflection, a>0. The incircle radius is r=2a^2/(c+sqrt(Q)+sqrt(J)). Multiplication gives the two displayed rolling ratios. Comparing the coefficients of sqrt(Q) and sqrt(J) immediately proves rational linear independence of 1,R1/r,R2/r. It holds for every gate index for which the positive tangent triangle construction exists, including any hypothetical zero.",
+    "For no-slip rolling along an oriented circular guide of radius R, the center of the auxiliary wheel follows an offset circle of radius R+r externally or R-r internally (R>r here). Zero velocity of the contact point forces spin in a fixed frame equal to (1+R/r) times the guide angle externally or (1-R/r) internally. The material rotation relative to the moving normal has absolute value R*abs(angle)/r. A full guide revolution corresponds to angle 2*pi; any nontrivial integer combination of full windings on the two guides with fixed internal/external signs gives a noninteger spin turn count by the rational independence. This concerns accumulation of spin on guides; no connecting path is silently assumed.",
+    "For the minor arcs phi1=2 atan(a/t), phi2=2 atan(a/z), their complex phases are (t+i*a)^2/Q and (z+i*a)^2/J, nonzero algebraic numbers distinct from 1. Set L1=i*phi1,L2=i*phi2, nonzero logarithms. For signed integer arc traversal counts m1,m2 not both zero, the spin relative to the moving normal is Phi=m1*(R1/r)*phi1+m2*(R2/r)*phi2. If exp(i*Phi) were algebraic, L0=i*Phi would be a logarithm of an algebraic number. Choose a rational basis of the span of L0,L1,L2 from among those logs. Baker's qualitative linear independence theorem says those basis logs are also linearly independent over the algebraic numbers. Expand -L0+m1*(R1/r)*L1+m2*(R2/r)*L2=0 in this basis. By rational independence of 1,R1/r,R2/r, every rational coordinate of each active Li must vanish. This contradicts the nonzero active arc logarithm. Thus the accumulated phase exp(i*Phi) is transcendental. The fixed-frame normal correction is an algebraic phase (integer powers of exp(i*phi1),exp(i*phi2)); it cannot change that conclusion. Additional arbitrary connecting paths could change the phase and are not covered. Same-guide forward-backtracking cancels trivially and is excluded by the nonzero signed counts.",
+    "At a zero a=n/2, each minor arc has length at least its chord n, while r<n^2/(224*65^(n/2)). Relative spin in turns on one full minor arc is therefore greater than 112*65^(n/2)/(pi*n). This is a lower bound on revolutions, not an upper bound on the index.",
+    "The auxiliary incircle can roll on either guide as an abstract constrained wheel; it need not fit inside the entire curved gap. A positive-radius disk confined to the gap cannot touch the shared endpoint, because its tangent there would have to coincide with both distinct boundary tangents. The wedge width tends to zero there. Therefore a full traversal between endpoints within the gap at fixed radius is not physically or geometrically possible. No forced rolling closure follows from the original recurrence. The transcendence result concerns a constructed auxiliary motion and is not an exclusion of u_n=0."
+  ],
+  "source": "A. Baker, Linear forms in the logarithms of algebraic numbers, Mathematika 13 (1966), 204-216; qualitative logarithm independence theorem.",
+  "limitations": "No forced closed rolling cycle from the original equation. No bound on n follows, no new lower bound, no Lean verification. Synthetic controls verify algebraic coefficient formulas, not squareclasses for synthetic circles.",
+  "elapsed_seconds": 2.2070796000771224
+}

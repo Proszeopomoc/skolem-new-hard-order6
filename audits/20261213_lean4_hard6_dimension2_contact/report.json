@@ -1,0 +1,19 @@
+{
+  "dimension": 2,
+  "forms": 3,
+  "field_degree": 2,
+  "epsilon": "1/5",
+  "height_of_forms": 0,
+  "hyperplane_log_height_bound_conditional": 144,
+  "integer_base_256": true,
+  "integer_induction_ratio": true,
+  "conditional_upper_cutoff": "2^(E+3)",
+  "E": "2515952626185256977189416993376702686844817049934088339810459499852212267295234125215117525788997880368654827963404081550254637797925898882496000725155315712000000",
+  "E_decimal_digits": 163,
+  "previous_dimension3_exponent": "9025372642543131409994718036337439734460007886347000829635057535839756377186306901456764728298130688864524726126258758238205406698403377746484865310070395381598852358835535872",
+  "lower_bound_increased": false,
+  "unconditional_upper_bound_found": false,
+  "global_proof": false,
+  "external_theorem_status": "announced 2026-12-07; proof not public",
+  "lean_scope": "Gaussian factorization, norm bounds and exact contact; not external theorem or projective height estimates"
+}

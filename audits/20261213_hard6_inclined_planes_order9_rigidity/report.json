@@ -1,0 +1,30 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_sha256": "65a21b50bfe21aa6ff79738d5aa6f573b77853aafadbfa0dfbb39689d6e33070",
+  "original_order": 6,
+  "orbital_order": 4,
+  "squared_order": 9,
+  "thresholded_order": 10,
+  "inclination_embedding": [
+    "P=(x,y,0)",
+    "Q=(v,w*cos(I),w*sin(I))"
+  ],
+  "exact_projection": "2*(P+Q)_x=S(n)",
+  "at_zero_transverse_distance": "norm((P+Q)_perp)>28*65^(n/2), for every inclination I",
+  "rigidity": "Any real nonnegative torus trigonometric polynomial supported on the nine frequencies of S^2 and vanishing on the entire projected zero curve is a nonnegative scalar multiple of S^2.",
+  "consequence": "Within this class of uniform geometric certificates all nine dominant frequencies are indispensable; adding a nonzero lower exponential threshold needs a tenth root. This does not rule out other order-nine constructions.",
+  "actual_spatial_controls": 516,
+  "actual_near_zero_controls": 0,
+  "symbolic_factorization_checks": 3,
+  "lower_bound_increased": false,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "The image motivates two circular planes with common node axis x and inclination I. Set x+iy=34 A^n,v+iw=(4+i)B^n, R=65^(n/2). Embed P=(x,y,0), Q=(v,w cos I,w sin I). Both norms are preserved, and twice their sum projected on the node axis is exactly S(n). The transverse squared norm is y^2+w^2+2yw cos I >= (|y|-|w|)^2. At a hypothetical zero |x+v|=n/2, |v|<=sqrt17 R, n<R, so |x|<5R and |y|>33R, |w|<5R. Thus the transverse norm exceeds28R at every inclination. The projected conjunction is not a three-dimensional collision, even after shifting by n/2 along x. Tilting alone cannot force an independent small transverse observation. Exact rational inclinations and cross-product identities are checked on actual orbits; the conditional bound follows by the displayed inequalities.",
+    "For the positivity reduction rotate the phase of B by the fixed argument of (4+i). The normalized S is then 68 cos(theta)+sqrt68 cos(psi)=68*(x+k*y), where x=cos(theta),y=cos(psi),p=sin(theta),q=sin(psi),k=sqrt17/34. The nine frequencies of the square are (0,0),(+/-2,0),(0,+/-2),(+/-1,+/-1). Every real trigonometric polynomial supported there has unique representation A*x^2+B*y^2+C*x*y+D*x*p+E*y*q+G*y*p+H*x*q+J*p*q+K, using sine-square identities. If it vanishes on the curve x=-k*y, take any -1<y<1 and all four independent signs of p,q, both nonzero. Summing and subtracting the four values gives J=0,G=kD,E=kH,K=0,B=kC-k^2 A. Thus T=(x+k*y)*(A*x+(C-kA)*y+D*p+H*q).",
+    "If T is nonnegative on the whole torus then its second factor must vanish at every point of the zero curve with |y|<1: the first factor changes sign transversely there because p!=0. At x=-ky the second factor is (C-2kA)y+D*p+H*q; independent sine signs imply D=H=0 and C=2kA. Therefore T=A*(x+k*y)^2, A>=0. Every nonzero such T has all nine frequencies because k>0. This rules out deleting a dominant frequency while keeping nonnegativity and vanishing on the complete zero curve within the stated support. It does not rule out all other recurrence transformations. In particular it does not assert that a certificate valid only on the integer orbit must vanish on the entire curve, absent an independent argument.",
+    "The actual normalized phases have dense joint orbit: for the even subsequence the valuations of A^2/65 and B^2/65 at U=2-i and V=3+2i are (1,1) and (1,-1). A multiplicative relation with a root of unity forces both exponents zero. Kronecker density persists on the fixed gate. Consequently a strictly negative value of a continuous dominant trigonometric polynomial on an open torus region precludes eventual positivity. Subtracting a positive constant from the normalized square (absorbing the threshold in the dominant real root) produces just such a negative open region. The actual lower-scale threshold requires a separate tenth root.",
+    "No new root lifting or candidate index scan. The rigidity is a proof about a specific class of positivity constructions, not an effective lower bound on |S|. No upper index bound follows. No Lean formalization."
+  ],
+  "elapsed_seconds": 0.4445422999560833
+}

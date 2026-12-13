@@ -1,0 +1,37 @@
+{
+  "reconstruction": "five samples (center plus four symmetric neighbors)",
+  "exact_reconstruction_and_chord_checks": 420,
+  "weighted_linear_speeds": [
+    21.361898687582556,
+    1.7624441345738533
+  ],
+  "chord_lengths_per_gate": [
+    0.3128554022748903,
+    0.2133211859733288
+  ],
+  "crossing_window_width": 0.8,
+  "normalized_derivative_lower_at_window": 19,
+  "normalized_derivative_upper": 24,
+  "contraction_upper": 0.1,
+  "root_location_error_after_m": "0.4*10^(-m) gate steps",
+  "tested_crossings": 2048,
+  "remaining_integer_candidates": {
+    "0": 1835,
+    "1": 187,
+    "2": 19,
+    "4": 0,
+    "8": 0
+  },
+  "final_direct_candidate_checks": 0,
+  "independent_integer_checks": 20478,
+  "last_checked_original_index": 982900,
+  "elapsed_seconds": 1.202807099558413,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "For normalized real orbit projections P,J,Q,K, S=P+Q. The central mean m=c_A P+c_B Q, central velocity v=s_A J+s_B K, and next centered velocity w=(S(n-96)-S(n+96))/4=c_A s_A J+c_B s_B K form two invertible systems. Thus P=(m-c_B S)/(c_A-c_B), Q=S-P, J=(w-c_B v)/((c_A-c_B)s_A), K=(c_A v-w)/((c_A-c_B)s_B). The inverse weight matrix gives the original Gaussian coordinates as stated; exact integer membership is verified. This reconstructs the known points from samples, not an independent contradiction at a hypothetical zero.",
+    "On the gated interpolation t>=0, n=4+48t, f=68 cos(a0-alpha*t)+8 cos(b0-beta*t)-2 sin(b0-beta*t)+lambda(t). Chord length per unit step is sqrt(2-2cos(step)) for either unit circle. The weighted linear speeds are 68 alpha and sqrt68 beta. The radial correction lambda and its derivative are bounded above by 0.001 and 0.125. The former follows from monotonicity of n/65^(n/2); the latter from the decreasing bound (48+120n)/65^(n/2). For each j>=0, C_j=(a0+(j+1/2)pi)/alpha is a zero of the first projection. Every full zero lies in [C_j-0.4,C_j+0.4], since the first projection dominates the other terms outside these disjoint windows. At endpoints signs differ. Inside each window the first projection has derivative of fixed sign and magnitude at least 68*0.314*(1-(0.315*0.4)^2/2). The others contribute at most 9*0.214+0.125. Hence there is precisely one real crossing per window with absolute slope >19 and <24. Window width <1 gives at most one integer candidate.",
+    "The fixed-point map for s=t-C_j is asin((-1)^j*(projB(C_j+s)+lambda(C_j+s))/68)/alpha. It maps the window into itself and its derivative magnitude is bounded by (9*0.214+0.125)/(68*0.314*(1-(9/68)^2))<0.1. Banach contraction yields error <=0.4*10^(-m) starting from zero. Ball arithmetic certifies finite candidate eliminations. These intervals do not give a lower bound on distance of the true crossing to the integer grid for all j."
+  ],
+  "limitations": "The interpolation is of sampled normalized phases; speeds are in gate steps, not physical velocities. The first reconstruction consumes neighboring values and cannot create extra independent constraints from a single zero. Contraction localizes continuous crossings but does not prove that none ever lands exactly on an integer. Finite tests are not a global upper bound; original recurrence unchanged; no Lean verification or novelty claim."
+}

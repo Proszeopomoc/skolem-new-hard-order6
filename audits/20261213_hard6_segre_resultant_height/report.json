@@ -1,0 +1,30 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_source_sha256": "d483a1ce7be12d81806cd604dfb005ea6de22f8846017f912d2d68a4ee30b3fb",
+  "tensor_identity": "A^n*conj(A)^n=B^n*conj(B)^n=65^n",
+  "two_relation_height_bound": "5^(n/2) <= 4 H^2; hence n < 2+2 log2 H for H>=1",
+  "rank_one_height_bound": "5^(n/2) <= H",
+  "consequence": "At n>=2^15561 at most one independent relation of height H<=2^(2^15480). Any such hyperplane is conjugation-swap invariant and admits coefficients (a,conj(a),b,conj(b)) of height <=2H, with |a|^2 != |b|^2.",
+  "tested_gate_indices": 11,
+  "independent_pairs": 957,
+  "nonzero_resultant_checks": 1628,
+  "resultant_cases": {
+    "11": 671,
+    "01": 143,
+    "10": 143
+  },
+  "rank_one_controls": 132,
+  "real_invariance_controls": 66,
+  "elapsed_seconds": 0.13350610015913844,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "For every even n put X=U^n/conj(U)^n and Y=V^n/conj(V)^n, where U=2-i and V=3+2i. Dividing the four roots in order A,conj(A),B,conj(B) by conj(A)^n gives (XY,1,X,Y). The fractions are primitive in Z[i] since each conjugate pair consists of distinct Gaussian primes. Their reduced denominator moduli are 5^(n/2) and 13^(n/2).",
+    "Let f=aXY+b+cX+dY and g=AXY+B+CX+DY be independent linear relations in the four projective coordinates, with Gaussian integral coefficients of modulus <=H. Eliminate X by taking R_Y=(aY+c)(DY+B)-(AY+C)(dY+b), and analogously eliminate Y to get R_X. Both vanish at the point. If both polynomials are identically zero, their constants and leading coefficients force four of the six coefficient minors to vanish; the sum and difference of their middle coefficients force the other two to vanish (characteristic zero). Then the coefficient rows would be proportional, contradiction. Thus at least one polynomial of degree <=2 is nonzero. Its coefficients have moduli <=4H^2. The Gaussian rational-root theorem forces the primitive denominator of its root to divide its leading nonzero coefficient. Consequently 5^(n/2)<=4H^2. Taking log2 gives n<2+2 log2 H (log2 5>2). This proves the bound for all even positive n, not just finite controls.",
+    "If the matrix of a single bilinear relation has determinant zero, ab=cd. When a!=0, af=(aY+c)(aX+d). A vanishing factor fixes X or Y as a Gaussian ratio with denominator modulus <=H. If a=0, cd=0 and the same result follows from a one-variable linear equation, or a nonzero constant cannot vanish. Thus 5^(n/2)<=H. This eliminates low-height rank-one coefficient matrices.",
+    "Conjugation on coordinates swaps A with conjugate(A) and B with conjugate(B). If a relation f has a conjugate-swapped relation independent of it, the two-relation height bound applies with the same H. Otherwise their span is invariant, and one of f+Jf or i(f-Jf) is a nonzero invariant integral vector of height <=2H. Its coefficients have the form (a,conj(a),b,conj(b)). For such a row the determinant is |a|^2-|b|^2. At the specified n and H, the rank-one bound excludes zero determinant even with height doubled. Exact comparisons use log2 H<=2^15480 and n>=2^15561; H itself is never expanded.",
+    "The results rule out intersections of two bounded-height hyperplanes and rank-one hyperplanes in the specified tail, without Yu. They do not prove that the exceptional subspaces from Schmidt are contained in two bounded-height hyperplanes, nor that their actual heights are bounded. Even a single rank-two real hyperplane can intersect the continuous phase torus; the remaining exact orbit-membership problem is not resolved."
+  ],
+  "external_context": "Evertse-Ferretti, Annals of Mathematics 177 (2013), quantitative Subspace Theorem and interval result, https://annals.math.princeton.edu/2013/177-2/p04. Bounds on number and height intervals do not give an absolute height cap for every exceptional solution.",
+  "limitations": "This is a structural and conditional elimination result, not an upper bound on the index of a zero. The low-height condition remains unproved for the exceptional hyperplanes. The previous Yu argument, if invoked, already excludes all relations under the same cap; the new elementary result independently treats two relations or rank-one matrices and isolates the obstruction in the general geometry. No Lean verification or novelty claim."
+}

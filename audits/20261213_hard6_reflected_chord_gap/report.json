@@ -1,0 +1,52 @@
+{
+  "angular_step_A_interval": [
+    "-0.315",
+    "-0.314"
+  ],
+  "angular_step_B_interval": [
+    "-0.214",
+    "-0.213"
+  ],
+  "full_normalized_branch_lipschitz": 25,
+  "gate_controls": 86,
+  "pairwise_exact_controls": 516,
+  "all_even_n_ge4_four_branch_separation": true,
+  "at_most_one_branch_in_zero_tube": true,
+  "generic_gap": "4*sqrt(2*5^(n/2)-1)/65^(n/2)",
+  "double_reflection_gap": "4*sqrt(2*65^(n/2)-1)/65^(n/2)",
+  "minimum_reflected_crossing_time_distance": "gap/25 (gate steps, conditional on forward zero)",
+  "samples": [
+    {
+      "n": 4,
+      "min_gap_bits": 13,
+      "certified_integer_gap_lower": 28,
+      "simultaneous_tube_excluded": true
+    },
+    {
+      "n": 52,
+      "min_gap_bits": 157,
+      "certified_integer_gap_lower": 6905339660,
+      "simultaneous_tube_excluded": true
+    },
+    {
+      "n": 100,
+      "min_gap_bits": 301,
+      "certified_integer_gap_lower": 1685873940435761268,
+      "simultaneous_tube_excluded": true
+    },
+    {
+      "n": 244,
+      "min_gap_bits": 731,
+      "certified_integer_gap_lower": 24532694666933985303021599561930679553490988,
+      "simultaneous_tube_excluded": true
+    }
+  ],
+  "elapsed_seconds": 0.09538059961050749,
+  "proof": [
+    "For n even let x+iy=U^n,z+iw=V^n, U=2-i,V=3+2i. For u,v in {+1,-1} set S_uv=2(38xz+v*xw-u*yz-30uv*yw). The original is S_++ + n. Single flips have differences 4u*y*(z+30v*w) and 4v*w*(30u*y-x); double flips have difference 4(u*yz-v*xw). The latter imaginary coordinate belongs, up to sign, to A^n or B^n with norm R^2. The single-flip extra integer factors cannot vanish since 901=17*53 would divide the norm power of 5 or 13. Imaginary coordinates never vanish by the stated modular split-prime argument. Since the radii are integers, each nonzero imaginary coordinate has square at least 2*radius-1. This proves all six pair gaps at least 4 sqrt(2*5^(n/2)-1) and the double-reflection gap at least 4 sqrt(2R-1). By induction all exceed 2n. Hence no two branches lie in the same interval [-n,n], including if both were exact zeros after adding n.",
+    "At n=4+48k, normalized A and B have real interpolations using angle increments 48 atan(1/8)-2pi and 48 atan(4/7)-8pi. The Machin formula and alternating arctan series certify the stated rational bounds. Each normalized branch is either 68 cos A + 8 cos B +/-2 sin B or the swapped expression. Its derivative magnitude is <24. Adding lambda(t) costs <1 on t>=0; lambda and 1/R decrease there. At a hypothetical original zero all other full normalized branch values are at least the proved gaps from zero. The mean-value theorem bounds the distance to any continuous zero of those reflected branches by gap/25. This is a relative separation, not a lower bound for the original residual."
+  ],
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "limitations": "No proof that any auxiliary reflected branch must be near zero when the original vanishes; indeed the chord gaps disprove that simple transfer. Reflected branches use +n and are not the natural negative-index recurrence (which has different scaling). No upper bound on the index; no claim of novelty or Lean validation."
+}

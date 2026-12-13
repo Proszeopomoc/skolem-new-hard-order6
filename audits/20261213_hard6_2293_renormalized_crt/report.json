@@ -1,0 +1,565 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_report_sha256": "cad4259539261394e6e53c6b2cbd310edbbe38ad2d2725094f94780bbfdba49d",
+  "crossing_lag": 2293,
+  "integer_gate_lag": 22931,
+  "center_error_gate_steps": -0.0002755663608379224,
+  "first_primary_coherence_failure_scale": 4,
+  "scales": [
+    {
+      "k": 0,
+      "primary_error_turns": 1.3777717347579848e-05,
+      "secondary_error_turns": -0.483069357617662,
+      "primary_coherent": true,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 1,
+      "primary_error_turns": 0.00017911032551853803,
+      "secondary_error_turns": -0.27990164902960607,
+      "primary_coherent": true,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 2,
+      "primary_error_turns": 0.0023284342317409943,
+      "secondary_error_turns": 0.361278562615121,
+      "primary_coherent": true,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 3,
+      "primary_error_turns": 0.030269645012632927,
+      "secondary_error_turns": -0.30337868600342716,
+      "primary_coherent": true,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 4,
+      "primary_error_turns": 0.393505385164228,
+      "secondary_error_turns": 0.05607708195544698,
+      "primary_coherent": false,
+      "secondary_coherent": true,
+      "joint_coherent": false
+    },
+    {
+      "k": 5,
+      "primary_error_turns": 0.11557000713496443,
+      "secondary_error_turns": -0.2709979345791893,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 6,
+      "primary_error_turns": -0.4975899072454625,
+      "secondary_error_turns": 0.47702685047053905,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 7,
+      "primary_error_turns": -0.4686687941910122,
+      "secondary_error_turns": 0.20134905611700785,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 8,
+      "primary_error_turns": -0.0926943244831588,
+      "secondary_error_turns": -0.38246227047889786,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 9,
+      "primary_error_turns": -0.20502621828106432,
+      "secondary_error_turns": 0.027990483774327717,
+      "primary_coherent": false,
+      "secondary_coherent": true,
+      "joint_coherent": false
+    },
+    {
+      "k": 10,
+      "primary_error_turns": 0.3346591623461639,
+      "secondary_error_turns": 0.3638762890662603,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 11,
+      "primary_error_turns": 0.35056911050013084,
+      "secondary_error_turns": -0.26960824213861617,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 12,
+      "primary_error_turns": -0.4426015634982987,
+      "secondary_error_turns": 0.49509285219799004,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 13,
+      "primary_error_turns": 0.24617967452211642,
+      "secondary_error_turns": 0.4362070785738707,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 14,
+      "primary_error_turns": 0.20033576878751347,
+      "secondary_error_turns": -0.32930797853968075,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 15,
+      "primary_error_turns": -0.3956350057623251,
+      "secondary_error_turns": -0.28100372101584975,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 16,
+      "primary_error_turns": -0.14325507491022613,
+      "secondary_error_turns": 0.3469516267939529,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 17,
+      "primary_error_turns": 0.13768402616706021,
+      "secondary_error_turns": -0.4896288516786119,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 18,
+      "primary_error_turns": -0.21010765982821705,
+      "secondary_error_turns": -0.36517507182195474,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 19,
+      "primary_error_turns": 0.26860042223317815,
+      "secondary_error_turns": 0.25272406631458805,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 20,
+      "primary_error_turns": 0.49180548903131627,
+      "secondary_error_turns": 0.2854128620896447,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 21,
+      "primary_error_turns": 0.3934713574071118,
+      "secondary_error_turns": -0.28963279283461885,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 22,
+      "primary_error_turns": 0.11512764629245341,
+      "secondary_error_turns": 0.23477369314995497,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 23,
+      "primary_error_turns": 0.4966594018018943,
+      "secondary_error_turns": 0.05205801094941456,
+      "primary_coherent": false,
+      "secondary_coherent": true,
+      "joint_coherent": false
+    },
+    {
+      "k": 24,
+      "primary_error_turns": 0.4565722234246258,
+      "secondary_error_turns": -0.32324585765761066,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 25,
+      "primary_error_turns": -0.06456109547986517,
+      "secondary_error_turns": -0.20219614954893847,
+      "primary_coherent": true,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 26,
+      "primary_error_turns": 0.16070575876175283,
+      "secondary_error_turns": 0.37145005586379987,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 27,
+      "primary_error_turns": 0.0891748639027867,
+      "secondary_error_turns": -0.17114927377060143,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 28,
+      "primary_error_turns": 0.15927323073622718,
+      "secondary_error_turns": -0.22494055901781865,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 29,
+      "primary_error_turns": 0.07055199957095334,
+      "secondary_error_turns": 0.07577273276835758,
+      "primary_coherent": true,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 30,
+      "primary_error_turns": -0.08282400557760654,
+      "secondary_error_turns": -0.014954474011351391,
+      "primary_coherent": false,
+      "secondary_coherent": true,
+      "joint_coherent": false
+    },
+    {
+      "k": 31,
+      "primary_error_turns": -0.07671207250888498,
+      "secondary_error_turns": -0.19440816214756806,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 32,
+      "primary_error_turns": 0.0027430573844952413,
+      "secondary_error_turns": 0.472693892081615,
+      "primary_coherent": true,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 33,
+      "primary_error_turns": 0.03565974599843814,
+      "secondary_error_turns": 0.145020597060995,
+      "primary_coherent": true,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 34,
+      "primary_error_turns": 0.46357669797969575,
+      "secondary_error_turns": -0.11473223820706518,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 35,
+      "primary_error_turns": 0.026497073736045026,
+      "secondary_error_turns": -0.4915190966918474,
+      "primary_coherent": true,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 36,
+      "primary_error_turns": 0.34446195856858536,
+      "secondary_error_turns": -0.3897482569940162,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 37,
+      "primary_error_turns": 0.4780054613916094,
+      "secondary_error_turns": -0.06672734092221072,
+      "primary_coherent": false,
+      "secondary_coherent": true,
+      "joint_coherent": false
+    },
+    {
+      "k": 38,
+      "primary_error_turns": 0.21407099809092167,
+      "secondary_error_turns": 0.13254456801126055,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 39,
+      "primary_error_turns": -0.21707702481801833,
+      "secondary_error_turns": -0.27692061585361294,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 40,
+      "primary_error_turns": 0.17799867736576175,
+      "secondary_error_turns": 0.4000319939030319,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 41,
+      "primary_error_turns": 0.3139828057549029,
+      "secondary_error_turns": 0.2004159207394146,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 42,
+      "primary_error_turns": 0.0817764748137374,
+      "secondary_error_turns": -0.3945930303876099,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 43,
+      "primary_error_turns": 0.06309417257858616,
+      "secondary_error_turns": -0.12970939503892878,
+      "primary_coherent": true,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 44,
+      "primary_error_turns": -0.17977575647838004,
+      "secondary_error_turns": 0.31377786449392586,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 45,
+      "primary_error_turns": -0.3370848342189406,
+      "secondary_error_turns": 0.07911223842103585,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 46,
+      "primary_error_turns": -0.3821028448462274,
+      "secondary_error_turns": 0.028459099473466087,
+      "primary_coherent": false,
+      "secondary_coherent": true,
+      "joint_coherent": false
+    },
+    {
+      "k": 47,
+      "primary_error_turns": 0.03266301699904361,
+      "secondary_error_turns": 0.36996829315505914,
+      "primary_coherent": true,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 48,
+      "primary_error_turns": 0.42461922098756694,
+      "secondary_error_turns": -0.19041218898423098,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 49,
+      "primary_error_turns": -0.47995012716163005,
+      "secondary_error_turns": -0.4753584567950028,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 50,
+      "primary_error_turns": -0.2393516531011909,
+      "secondary_error_turns": -0.1796599383350365,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 51,
+      "primary_error_turns": -0.11157149031548139,
+      "secondary_error_turns": -0.3355791983554745,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 52,
+      "primary_error_turns": -0.4504293741012581,
+      "secondary_error_turns": -0.36252957862116864,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 53,
+      "primary_error_turns": 0.1444181366836449,
+      "secondary_error_turns": 0.2871154779248077,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 54,
+      "primary_error_turns": -0.12256422311261651,
+      "secondary_error_turns": -0.26749878697750035,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 55,
+      "primary_error_turns": 0.4066650995359853,
+      "secondary_error_turns": -0.47748423070750484,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 56,
+      "primary_error_turns": 0.286646293967809,
+      "secondary_error_turns": -0.20729499919756292,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 57,
+      "primary_error_turns": -0.27359817841848333,
+      "secondary_error_turns": 0.30516501043168215,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 58,
+      "primary_error_turns": 0.44322368055971656,
+      "secondary_error_turns": -0.03285486438813195,
+      "primary_coherent": false,
+      "secondary_coherent": true,
+      "joint_coherent": false
+    },
+    {
+      "k": 59,
+      "primary_error_turns": -0.23809215272368497,
+      "secondary_error_turns": -0.4271132370457153,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 60,
+      "primary_error_turns": -0.09519798540790474,
+      "secondary_error_turns": 0.4475279184057009,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 61,
+      "primary_error_turns": -0.2375738103027615,
+      "secondary_error_turns": -0.1821370607258886,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 62,
+      "primary_error_turns": -0.08845953393589975,
+      "secondary_error_turns": -0.36778178943655154,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    },
+    {
+      "k": 63,
+      "primary_error_turns": -0.14997394116669685,
+      "secondary_error_turns": 0.21883673732482964,
+      "primary_coherent": false,
+      "secondary_coherent": false,
+      "joint_coherent": false
+    }
+  ],
+  "phase_return_rule": "centered error at next scale = centered(13*error); consecutive errors <1/14 force exact multiplication by 13",
+  "phase_shift_index_valuation": "v13(48*22931*13^k)=k",
+  "full_CRT_initial_phase_turns": [
+    -0.011193559593068711,
+    0.004004674087120643
+  ],
+  "full_CRT_step_turns": [
+    0.2985574284425445,
+    0.29561065062649816
+  ],
+  "candidates_excluded": 65536,
+  "phase_positive": 32769,
+  "phase_negative": 32767,
+  "signed_filter_pass_count": 2533,
+  "certified_minimum_abs_normalized_residual": "[0.000568615252254869018666908405046171579720492532212088677381877008397 +/- 6.00e-70]",
+  "minimum_candidate_offset": 60969,
+  "independent_direct_checks": [
+    {
+      "j": 0,
+      "normalized_residual": 75.7790377261521
+    },
+    {
+      "j": 60969,
+      "normalized_residual": -0.000568615252254869
+    },
+    {
+      "j": 65535,
+      "normalized_residual": 70.90894472628851
+    }
+  ],
+  "previous_lower_exponent": 34062,
+  "new_lower_exponent": 34080,
+  "new_exact_lower_bound": "192551831941051812910255833494027849478179673148147305512003616524378449795075524909299921562502837023396979480363553473739833467085884103666492449662751100176886795559406327106072562163328708657116804383040565778664122652309796600995954552493169172338409723464393176451286606888655285305796308774169938411695622398405016041592416559302048788275278341345030400583920881837923595036779977193677847019358081604665009668779252770747766453981975493780018830847264632433825287123682081024067009389529643950165585825215521463075081413996467147636221529144159104460667406021007207774476397853486193273474276627387871211207989321301520193367426465135861553066352366178675401384619891670822116215296066775767903304374497220621285937092890400405993444001717818221345330376590424929791444436659847033724282422550508429469104285643066767755619429107117436438542259299871325851126215266065015910714305647295907525288556327728223984294449126765692959922370911078350825506788901590389452964576201696575716024524135216760904485629676023082139192539386358978538731127142953151963399332346530769783337380604954522672603828032947820567273111937353108189103112023218210392758165455447413068796783123487530442878330680628855178108987776428729460030494316472880380349786537476939685790399131518986034735549034115634195849442034471534544939472114670073247380185836166003239411542956750501386926958069797445255085390152754769990334101741124645608027723973161972013658561067486952917138527101071154863249401050010810723792905240041390167259726727632495821304612683355828910444303434152044763228063482205669342210698082780107316463633983466868142147938157031129905125916383915906930136904624905691733748603034267997576007643243911519680233619530292025544961667296841043847392046231839869636056517202048419397353880784862616593095706503471717987238544627478036683591723669284758065397631464850776772196289935994161237375898876173501414711246470099490493314161674462222607571526871861668985623591513969508999013764803853269146510349507092899669128049201923061637226847444620215411508942758537861703927721715181352435371824236994561767699556427788804973175370060099405263536525832784783876796371603036695083589241473939442063648541677247915806407839757402207474622791433241796780733959149838913235474772129358020780905853155763492038928591228574248902077205206875033843349338023185585965574553592856734656544421087887268261928709195101679839399790531108910182775593747583713529270013556444136906610104246274030710959360026454676670256641633971764430231771112172841894444193123106928273842907679496722260600921254734264817390010722958191682830464812877002073817262801944282294590904145008803058290092160268421733826479975272909950118017155703306225638892607367812631461138080521041407995115125587899213416515416496938426643243123022628153789886165766291052048921105049464776444085713663534981105971270081369688116142564935623849144456629568983465579042336438626859863548918370273523497860661685132349490682747166218468428392138653452264252007994720390777359385733448392313544329638541984022486605853816043362736098833683259649428179227429651174388475643751147752408215198253655167673145650282194627409685643797426939956136771789213895455719863158111569701477364740667404118112144773784760582205624855179685371643748873053499805860532544076258278834746176109439415807988154303383003814018978058446067423442489044244344940181928783914204742828549620478492149933523229578905898939654046672331206464651986846631498223314289375669009404196451805867437993944720433092734513374170977650908802057761093660230661873309189953162330745093839246586555837420663703541370042856482001466969641357531527851343706295713710384255431692969418240034009769101611792217948699138829351963004820922355822293130506325624376151869624531982610582995164506720874876695745094512470536592268124544580481099178842891234395730271995644665212529570719231560211571444723737851309819324181970914460277436377979854666081943603923470107010507899940031118488849587825513458791683082849879541944946944143331037181952486527678859906785561506170346716172329014510887314783617415689302424622264691088618110619160407369293595225550252610741173516803023730605924585898022274236933515745147824639842171614644350064709123362564518297857727625217729710216650307343784610654901448452991774812575270496933460532231354492167435576636220356261438203424930987587833434764415595787808144859454561655739317495080154633041950651902363382325759787825359171343598886872796801980190722711225382855083562490558864393390377119378856698909158728037466858948984515804253881426877124663647643562445266713133910107593227839747213942543055881130114480184022248195421220014347563301411188414276691053285756605577672425075616991778377710056000756931140801086891408523954434617189386054516835874111648901703219396424323678430570673143843525849261236068828023303220479208370614410947066501533031270493221150139366331479072336388641131787603780858325610851976562205422320296648767453182403930826685953156626960377280294119975509036901680483900972185446927781384495587425325826563844186848636832350078265035601116059619105843240780863769604398157812031133539326075435593549713063724312474538194217350317271693390756803853983213191837358087685632977518182083357470586418704187690951415467236621077435784583897945799959568209844673791826728003531354665052993981034139011945235527760723871434056673634741198522533458557943121331482578793547334714587939490983722387671961667257467623607888233949326895466311219892592669183765992555490781915634116214788923039506999029921191746546868391964885386225782567516097287228124374310523071626285896560900070701806316533235810093737859226061347055600566627874448340658685459279844296716903764259143941718060666281490970340341717267604818373527455169771737134993366972111409370408647317066700462261061405191654980434746146695453223702251491954796303161477201346024079758565037945413826373698157784656578868333199040467803056187206175769885856725161972227914997928924347201533303926329044282415069109641497133162786668469203984829527037721455703118175870097444259629219504107233875865953714874507041749780714920110832407828144705459081544685196523463523820775636859027791383992265429510813445284447215123016767097016112386989148533664999201973149616210488398151100016337286510723620091373683097315831090762983336265217940582218809316079867621591137018538684507432614734132629492061705100603119864501627983451216782312596026923708600593205456238154202081016290911289610088388871036681223100204103404576069399762706259040120021468930199481912412919867909217913484155409985802207481258021247481213185893150072394589478765131189391620205022708062642237244924930378940947666382845017478525577604419279810892652507843297590504119064942099014531486564005044355660547395119127658895533766818566926456865908437449503639638563698744669955423784786478458142995888633062271121736106605905667013458580099517359060838634346969411765986952957805009974457115334003226493331252567328963884983944360485237673421083311812077540237384374371344127758718959317719442105332747218289631739314889679216750963419306994275468304378007816399415162730378644010402920300053036313680695714983293304298021433495456868796893103911540570981879062166172607859676412835963651743221262809771147312653774067356237352991502802258518181126663401064267853404683514121867134750514669686192924212269375740819617407121624958809050928202642162038096748022727453890412706548915200475850345795252812131619153023958845141999420687149399458050562794698316094284369246487057059657393296559224387176607814252090142642141396563530517133307901272767528501592484837168745385878000779977221639332637322111830029792985401424470342930219126948908412178024832600440824746535291621488997189980210427183771476714756781011139428040925916259550946796499534670931643983577594865871113611601453640473735283504265182355446815441229940055545727055011786854680372252363987854655237611339261366750195207614988152889409069978392412014481151855703768777155673677380562571043592603531750951114022632781213230880522651057183212242987685489869967440744880213377021304069771445622440960138443401026935551604663489212001973396629283985048248269148787307433329472755028889241750105126196517792334495441240743257610642209743765448172996478490938092492630807988496257758863633284161385118607479673519628707901223779002671494148322611868927644595679819254145852814752923541482035539545815639094125157785951758327089407906440871647441560250655896193725491224536600647919289747748426410511227717238220010498390027017359482815117176106965801091460689635927668679961167642102860723747492831849216541331503067336614821209299561000761520275835933181205906197756529831706426125167736526973697209344192539921094832482154948149859809235056513424714673322154741627012675293111871080294644646901037400674348139712850782518797146784019047187205822604172909237307548445230206514519463612992126758250999512564392982146044762715344842305801664836670294820122126493933934745916953885018537117587688517622144371062940984912624879291687127946831078662285182190497782386016375921133369016810019442346820347417690199644617439246457748233221352101795392053559091480428339542418823443603352840871561210977957125799408944969222147102286657593120673208097171392344102134549955276994128732068072374328383024547627026422747575164952405193612428228310051074548749395063281056798984846690903444765428703866807699788797250432443336400542390834252222907907052740687628172925782085106784672426122561583006974075680198317433404371208588029567380109392675251516582403729607921431642021587538448637502118984021830794185827124872689920635743489709011348114835436120390551903170865748848792244319228618572535552098974493503111324984021619946009157490382889656405035572249962545426061314244289623059436568306528271001949645185871842124137040667666451715446605528802924014643730232473805835232029961298924480854203789226898847030535281907382002343173468328244231212513999389716022684533752840004611648197119955165843150604045787996326758676331169163112786142041339699946410281517755490790139121332106498796302450837977982076990986627256444624224647237514196622731861432339696330646225257313891294052163451767284307760166016508629355227121176084",
+  "new_lower_bound_decimal_digits": 10260,
+  "elapsed_seconds": 0.9486551000736654,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "For gate n=4+48t the phase decrements are alpha and beta. The unperturbed primary crossing spacing T=pi/alpha has near-return h=2293, m=22931. Relative to the simultaneous ideal sign reversal by h*pi, the two phase errors in turns are e_j=(m*omega_j-h*pi)/(2*pi) modulo one. Since 13 is odd, at scale 13^k both errors evolve by multiplication by 13 modulo one. The primary error is tiny but the secondary error is near half a turn, not near zero. As m is not divisible by 13, the physical index shift 48*m*13^k has exact 13-adic valuation k. If two successive centered errors are both strictly below 1/14 in absolute value, then the integer removed in reduction has absolute value <1, so it is zero. Consequently the errors grow by exactly 13 as long as that condition holds, and no nonzero initial error can remain coherent indefinitely. This applies to the specified scaling family, not to all return times.",
+    "The earlier exact CRT certificate states that any zero is n=r+j*M with j>=0. For n>=N the normalized linear term n/65^(n/2)<2^(-2n)<2^(-160). To exclude a finite block of j, compute the fractional turns n*arg(A)/(2*pi), n*arg(B)/(2*pi) using Arb at precision exceeding the bit lengths of r,M by 512, then iterate the centered phase advances at 256-bit precision. Each ball contains the exact algebraic-orbit phase by directed interval arithmetic. The normalized dominant part S=68*cos(theta)+8*cos(psi)-2*sin(psi) is evaluated with balls. If S>2^(-160) or S<-2^(-160), no cancellation by the linear term is possible. All B indices are excluded with this certificate. Hence no zero exists below r+B*M, regardless of the previous finite scan range. Three independent direct evaluations at full precision verify the initial, minimal residual, and final samples.",
+    "The finite phase exclusion is deterministic; it does not rely on equidistribution or a statistical model. It increases the certified lower bound but cannot supply an upper bound because arbitrarily large j are still untested. The scale 2293 does not synchronize both orbits and is not an exact self-similarity of the recurrence."
+  ],
+  "limitations": "The primary drift test covers only the selected 13-power family. The 65536-point CRT scan proves a finite extension of the lower bound, not a global upper bound. No proof of a uniform separation from the exponentially shrinking moving target, no Lean verification, no novelty claim."
+}

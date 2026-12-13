@@ -1,0 +1,389 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_report_sha256": "b3e5f311a08d9d7ad935e410f95fb8a621c61de748d42952ffdef7c660625e28",
+  "valuation_matrix": [
+    [
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      0
+    ]
+  ],
+  "sparse_support_controls": 14,
+  "sparse_relation_height_lower": "H >= 5^(n/2) for support <=3",
+  "yu_constant_majorant": 191213568000000,
+  "uniform_hyperplane_constant": 10000000000000000,
+  "hyperplane_necessary_inequality": "n <= 10^16*(1+log_2 H)*log_2 n (n>=4)",
+  "sufficient_exceptional_hyperplane_height_cap": "H <= 2^(2^15480)",
+  "conditional_tail_exclusion": true,
+  "subspace_inequality": "product |L_v,j(x)|_v = |S_n|^2/65^n < H_relative(x)^(-1/2) at any zero n>=4",
+  "proper_subsums_excluded": 30,
+  "proper_subsum_total": 30,
+  "proper_subsum_controls": [
+    {
+      "mask": 1,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          34,
+          192
+        ]
+      }
+    },
+    {
+      "mask": 2,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          34,
+          64
+        ]
+      }
+    },
+    {
+      "mask": 3,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          68,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 4,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          212,
+          193
+        ]
+      }
+    },
+    {
+      "mask": 5,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          246,
+          129
+        ]
+      }
+    },
+    {
+      "mask": 6,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          246,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 7,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          24,
+          193
+        ]
+      }
+    },
+    {
+      "mask": 8,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          212,
+          63
+        ]
+      }
+    },
+    {
+      "mask": 9,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          246,
+          255
+        ]
+      }
+    },
+    {
+      "mask": 10,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          246,
+          127
+        ]
+      }
+    },
+    {
+      "mask": 11,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          24,
+          63
+        ]
+      }
+    },
+    {
+      "mask": 12,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          168,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 13,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          202,
+          192
+        ]
+      }
+    },
+    {
+      "mask": 14,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          202,
+          64
+        ]
+      }
+    },
+    {
+      "mask": 15,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          236,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 16,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          20,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 17,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          54,
+          192
+        ]
+      }
+    },
+    {
+      "mask": 18,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          54,
+          64
+        ]
+      }
+    },
+    {
+      "mask": 19,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          88,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 20,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          232,
+          193
+        ]
+      }
+    },
+    {
+      "mask": 21,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          10,
+          129
+        ]
+      }
+    },
+    {
+      "mask": 22,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          10,
+          1
+        ]
+      }
+    },
+    {
+      "mask": 23,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          44,
+          193
+        ]
+      }
+    },
+    {
+      "mask": 24,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          232,
+          63
+        ]
+      }
+    },
+    {
+      "mask": 25,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          10,
+          255
+        ]
+      }
+    },
+    {
+      "mask": 26,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          10,
+          127
+        ]
+      }
+    },
+    {
+      "mask": 27,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          44,
+          63
+        ]
+      }
+    },
+    {
+      "mask": 28,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          188,
+          0
+        ]
+      }
+    },
+    {
+      "mask": 29,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          222,
+          192
+        ]
+      }
+    },
+    {
+      "mask": 30,
+      "excluded": true,
+      "evidence": {
+        "modulus": "256",
+        "residue": [
+          222,
+          64
+        ]
+      }
+    }
+  ],
+  "exact_power_controls": 602,
+  "elapsed_seconds": 1.128105300012976,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "For any relation sum c_j root_j^n=0 with nonzero Gaussian integral coefficient vector, let H=max |c_j|>=1. Every support of size at most three has a valuation row with exactly one unit root. The coefficient of that root is divisible by the corresponding prime to exponent n, so H>=5^(n/2).",
+    "For full support, use the prime U above 5. The two nonunit terms are divisible by U^n; the unit roots are conjugate(A), conjugate(B). If n<=2 log H/log5, the claimed bound is immediate. Otherwise all coefficient valuations are <n. The two unit coefficients must have equal valuation t, since otherwise the unique minimum valuation of the four terms precludes a zero. Their two-term sum is nonzero: if it were zero, the distinct root prime supports at V or conjugate(V) would force a coefficient to have modulus >=5^(n/2), impossible. Divide by one unit term to obtain Xi=alpha^n*gamma-1 nonzero, both alpha and gamma local units, with valuation at least n-t. Here alpha is the ratio of the two unit roots, gamma is minus the coefficient ratio. Absolute logarithmic heights satisfy h(alpha)<=log(13)<3 and h(gamma)<=2 log H. These follow from the standard height inequality for quotients of Gaussian integers. In Q(i), zeta4 belongs to the field and e=f=1. The Yu 1999 explicit bound on p.337 applies with l=2, d=2, p=5, h1<=3, h2<=3(1+log H), B=n. Its constant is below K=19*4800^3*13*7. Therefore n<=2 log H/log5 +9K*(1+log H)*log n <= 10^16*(1+log2 H)*log2 n. This includes sparse support and the earlier trivial case.",
+    "For a vector x of the four root powers, the relative projective height Hrel=65^n: at the complex place the maximum squared modulus is 65^n; at every finite place the maximum is 1, by the distinct prime supports. Choose the linear forms at the complex place as S=sum original coefficients*x_j and the other three coordinates; these are linearly independent. At all four split places take coordinate forms. Their product under relative absolute values is |S|^2/65^n, since the four coordinate norms cancel the original product via the product formula. At a hypothetical zero S=-n, the product is < Hrel^(-1/2) by n^4<65^n. The S-arithmetic Subspace Theorem puts these x in finitely many proper K-linear subspaces, each contained in a hyperplane with Gaussian integer coefficients. The theorem does not bound their heights. IF each such subspace has a containing hyperplane of height H<=2^(2^15480), the explicit inequality contradicts n>=2^15561; the integer comparison is certified. This conditional height cap is not proved.",
+    "For each proper nonempty subset of the five original terms, modular evidence in the report excludes cancellation if a nonzero residue is found. At 2,3,7 the roots have periods dividing M at the tested moduli. At split primes 5,13, a root is either a unit with exponent period dividing M, or is zero at the required precision since n>=r>=5. Thus the residues hold for every possible original zero. Exclusions do not prove the full five-term equation impossible. Yu requires two terms after factoring a unit; the remaining n term prevents direct application to the original recurrence."
+  ],
+  "sources": [
+    "https://matwbn.icm.edu.pl/ksiazki/aa/aa89/aa8944.pdf (Yu 1999, p.337 and Theorem 1)",
+    "https://theoretics.episciences.org/17020/pdf (Bacik 2025, Theorem 3.2)",
+    "https://doi.org/10.1017/CBO9780511542879.009",
+    "https://doi.org/10.1007/s40993-025-00692-0"
+  ],
+  "limitations": "The explicit hyperplane inequality is conditional on the published Yu theorem, whose hypotheses are verified, not Lean formalized. The required height cap for the Schmidt exceptional subspaces is not established by the quantitative bound on their number. No global upper index bound, no novelty claim."
+}

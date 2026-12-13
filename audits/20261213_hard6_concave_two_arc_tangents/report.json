@@ -1,0 +1,29 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_report_sha256": "4975d35a6ed8ac8102fd1bff569799e94b11ad5fb87defd84864a5ad93d2b3e3",
+  "shared_chord": "s=Re(34 A^n+(4+i)B^n); t=Im(34 A^n-conjugation adjustment)=y-w; z=y+w",
+  "at_zero": "a=n/2, reflected cap heights t,z after common sign >28*65^(n/2)",
+  "crossed_tangent_vertex": [
+    "a*(t-z)/(t+z)",
+    "2*a^2/(t+z)"
+  ],
+  "tangent_triangle_area": "2*a^3/(t+z)",
+  "necessary_at_zero": "0<height<n^2/(112*65^(n/2)); area<n^3/(224*65^(n/2))<1/2",
+  "height_denominator_lower": "denominator >= (t+z)/(2*a^2)>112*65^(n/2)/n^2",
+  "two_arc_intersection": "Exactly the two chord endpoints, because subtraction of circle equations gives Y=0 for t!=z.",
+  "third_point_forced": false,
+  "actual_tangent_controls": 86,
+  "near_zero_controls": 0,
+  "synthetic_controls": 86,
+  "lower_bound_increased": false,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "Write 34 A^n=x+iy and (4+i)B^n=c+iw. The two reflected chord pairs are s+i(y-w), -s+i(y-w) and s+i(y+w), -s+i(y+w), with s=x+c. At a zero a=|s|=n/2. Since |c|,|w|<=sqrt17 R and n/2<R/2, |x|<5R; then y^2=34^2 R^2-x^2>33^2 R^2, so y-w,y+w have the same sign and absolute values t,z>28R. Translating and possibly reflecting the two pairs puts both chords at A=(-a,0), B=(a,0), with circle centers (0,-t),(0,-z). All translations and reflections preserve the integer lattice.",
+    "The minor cap arcs are graphs f_t(X)=sqrt(t^2+a^2-X^2)-t. They lie between the chord and their tangents. For t<z, f_t(X)>f_z(X) in the open chord because differentiation in t gives a strictly negative derivative. The circle equations subtract to 2(t-z)Y=0; for distinct radii/centers there is no third intersection. If t=z the circles coincide and the previous lattice cap argument still applies.",
+    "The tangent to the first circle at A is tY=a(X+a); the tangent to the second at B is zY=a(a-X). Solving gives the displayed vertex and area aY. Substituting it into the circle equations gives positive squared excess (X+a)^2+Y^2 and (X-a)^2+Y^2, so it is on neither circle. At a zero, t+z>56R, giving 0<Y<n^2/(112R)<1 and aY<n^3/(224R)<1/2. Therefore it is not an integer lattice point. Indeed the reduced denominator of Y is exactly (t+z)/gcd(t+z,2a^2), greater than 112R/n^2. The same small-height bound applies to each of the individual cap arcs. The two tangent constructions force a rational point with exponentially large denominator rather than a third lattice point.",
+    "A triangle with all three sides bowed inward can be constructed inside any nondegenerate straight triangle by choosing sufficiently shallow circular arcs joining its vertices. Its area is the original triangle area minus the three minor segment areas when the removed segments have disjoint interiors. This construction does not by itself constrain the positions of integer vertices: the triangle formed by the two chord endpoints and the tangent intersection already has a nonintegral third vertex. No contradiction follows from its small area.",
+    "The exact rational geometry is tested on available actual orbit pairs with same-sign imaginary coordinates, and on synthetic short chords, not on assumed actual zeros. No candidate exclusion or novelty claim."
+  ],
+  "elapsed_seconds": 1.130650999955833
+}

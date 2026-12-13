@@ -1,0 +1,47 @@
+{
+  "purpose": "common norm divisor diagnostic only, not a zero scan",
+  "rows": [
+    {
+      "n": 2164,
+      "gcd": 1
+    },
+    {
+      "n": 5284,
+      "gcd": 1
+    },
+    {
+      "n": 8404,
+      "gcd": 1
+    },
+    {
+      "n": 11524,
+      "gcd": 1
+    },
+    {
+      "n": 14644,
+      "gcd": 1
+    },
+    {
+      "n": 17764,
+      "gcd": 1
+    },
+    {
+      "n": 20884,
+      "gcd": 1
+    },
+    {
+      "n": 24004,
+      "gcd": 1
+    },
+    {
+      "n": 27124,
+      "gcd": 1
+    },
+    {
+      "n": 30244,
+      "gcd": 1
+    }
+  ],
+  "lower_bound_increased": false,
+  "global_proof": false
+}

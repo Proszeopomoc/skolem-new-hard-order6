@@ -1,0 +1,61 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "baseline_m": 200,
+  "first_tangency_ns": 333.5640951981521,
+  "first_tangency_excluded_for_all_gate_indices": true,
+  "simultaneous_fixed_source_arrival_ns_interval": [
+    387.29362769943464,
+    423.0350281190247
+  ],
+  "inward_uniform_length_difference_lower": "|L_left-L_right| > (11/89)*|X| for X!=0, 0<=v/c<=1",
+  "inward_null_limit_exact": "L_left-L_right = X*(1-Y^2/(D^2-X^2))",
+  "inward_null_limit_coefficient_interval": [
+    0.3916,
+    1.0
+  ],
+  "zero_equivalence": "u_n=0 iff X=0 iff equal lengths (equal arrival times) for all symmetric inward speeds, including formal null limit",
+  "exact_and_ball_controls": 3298,
+  "checked_gate_indices": 86,
+  "example_at_n4": [
+    {
+      "v_over_c": 0.0,
+      "left_path_m": 158.864690324668,
+      "right_path_m": 59.8667297830042,
+      "difference_m": 98.9979605416638
+    },
+    {
+      "v_over_c": 0.5,
+      "left_path_m": 107.5041199201235,
+      "right_path_m": 45.01187521729634,
+      "difference_m": 62.49224470282715
+    },
+    {
+      "v_over_c": 0.9,
+      "left_path_m": 85.91185459088405,
+      "right_path_m": 39.7721812198659,
+      "difference_m": 46.13967337101814
+    },
+    {
+      "v_over_c": 0.99,
+      "left_path_m": 82.25558942293337,
+      "right_path_m": 39.1305140714008,
+      "difference_m": 43.125075351532566
+    },
+    {
+      "v_over_c": 1.0,
+      "left_path_m": 81.86980363010964,
+      "right_path_m": 39.07138775931469,
+      "difference_m": 42.798415870794955
+    }
+  ],
+  "elapsed_seconds": 0.5458426000550389,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "The shifted composite position P=(X,Y) is the sum of vectors of radii 68 and sqrt(68) plus a real shift n/65^(n/2)<.001 on the gate. Triangle and reverse triangle inequalities give 59<|P|<78. With fixed simultaneous launch sites (+/-100,0), equal expanding circles first touch only at the origin at D/c. Later their intersections lie on X=0 at Y=+/-sqrt((ct)^2-D^2). At a sampled zero X=0 the annulus forces 59<|Y|<78, so first tangency is impossible but later transverse intersections are allowed. A sample is held fixed during measurement; for a continuously moving source the same simultaneous-event geometry still applies to its position at the event, not at launch.",
+    "For symmetric inward inertial receivers launched at +/-D and held source sample P, put u=v/c, a=D+/-X. The null-distance equation is (1-u^2)L^2+2uaL=a^2+Y^2. The unique positive root for 0<=u<=1 is (a^2+Y^2)/(sqrt(a^2+(1-u^2)Y^2)+ua). With L0=(D+rho)/(1+u), uL0<D and the receiver distance at L0 is at most D-uL0+|P|<L0. Since the null equation is strictly increasing for L>=0, L<L0. Subtraction gives (L_l-L_r)*[(1-u^2)(L_l+L_r)+2uD]=2X*[2D-u(L_l+L_r)]. The bracket on the left is positive and <=2(D+rho), and the right bracket is >2(D-u*rho)/(1+u)>=D-rho. Thus the sign equals sign X and abs difference > (D-rho)/(D+rho)*abs X =11/89*abs X. Equality of arrivals gives exactly X=0; no ambiguity at the receiver crossing.",
+    "At u=1 the formal null limit is finite, L=(a^2+Y^2)/(2a). Subtracting yields X*(1-Y^2/(D^2-X^2)). Since X^2+Y^2<rho^2<D^2 the multiplier lies in [1-rho^2/D^2,1], which is strictly positive. Hence the limit does not introduce independent arithmetic information. It is not a physically realizable massive receiver.",
+    "At an actual zero the simultaneous fixed-site travel length sqrt(D^2+Y^2) is not forced to be rational or integral by the recurrence. Imposing quantization on that length would add an unsupported assumption. No contradiction with the original zero condition follows."
+  ],
+  "limitations": "The light readout is a reformulation, not an independent arithmetic constraint. Tangency at the origin is strictly stronger than equal arrival at a later transverse intersection. No global index upper bound. No physical experiment, no Lean verification, no novelty claim."
+}

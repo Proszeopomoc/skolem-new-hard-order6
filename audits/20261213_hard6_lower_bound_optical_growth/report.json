@@ -1,0 +1,55 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "prior_report_sha256": "b3e5f311a08d9d7ad935e410f95fb8a621c61de748d42952ffdef7c660625e28",
+  "previous_lower_bound_bits": 15561,
+  "lower_bound_decimal_digits": 4685,
+  "representative_bits": 15562,
+  "representative_modular_rechecks": 5,
+  "sufficient_polynomial_separation_exponent": "2^15548",
+  "required_unproved_inequality": "|S_n|/65^(n/2) >= n^(-2^15548) for every gated n>=2^15561",
+  "qualitative_growth_theorem_applies": true,
+  "effective_threshold_available": false,
+  "optical_squared_length_exact_checks": 428,
+  "optical_difference_at_zero": "unshifted squared-length difference = -400*n/65^(n/2)",
+  "crossing_displacement_bounds": "lambda(t_j)/24 <= |t_j-t_j^0| <= lambda(t_j)/19",
+  "crossing_displacement_ratio_upper": "2^-1294",
+  "crossing_displacement_alternates_sign": true,
+  "sampled_crossings": 64,
+  "samples": [
+    {
+      "crossing": 0,
+      "log2_displacement_lower": -996.2449478231722,
+      "log2_displacement_upper": -995.9079128357793
+    },
+    {
+      "crossing": 1,
+      "log2_displacement_lower": -2383.387584211063,
+      "log2_displacement_upper": -2383.05054922367
+    },
+    {
+      "crossing": 2,
+      "log2_displacement_lower": -3793.3596908884724,
+      "log2_displacement_upper": -3793.0226559010794
+    },
+    {
+      "crossing": 63,
+      "log2_displacement_lower": -92028.84898542565,
+      "log2_displacement_upper": -92028.51195043826
+    }
+  ],
+  "elapsed_seconds": 2.8460079999640584,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "The archived lower-index certificate excludes all indices below 2^15561; the combined representative and its five modular residues are independently checked here. Uniqueness of the representative for hypothetical zeros uses the previous p-adic isometry and lifting proof. To close the proof it would suffice to prove the stated polynomial separation of the unshifted S_n/R on the gate for n>=N. Since 65>64, R>2^(3n); (C+1)*15561<3N exactly, and n/log2(n) is increasing for n>=N. Thus R*n^-C>n throughout that tail. At a hypothetical zero |S_n|=n, contradiction. The separation is a sufficient condition, not established here.",
+    "Fuchs-Heintze (2021), Theorem A.1, applies to S_n, a nonzero nondegenerate integer LRS with four distinct algebraic-integer characteristic roots A,conj(A),B,conj(B). Their distinct Gaussian prime supports imply that no quotient is a root of unity. All roots have modulus sqrt65>1. At epsilon=1/2 the theorem gives |S_n|>=65^(n/4) for all sufficiently large n, which is >n for n>=4. It does not give the starting index. Noubissie (2026) bounds the count of small terms, not their last index. The December 7 Alpoge Lean statements remain statements only, so no unconditional effective upper bound can be imported from them.",
+    "For both optical readouts the squared-length difference is 4D times the horizontal coordinate. With the radial shift lambda=n/R, their difference is exactly 4D lambda. Minus between successive differences yields only 4D*(lambda_next-lambda); it does not supply independent constraints. At a hypothetical zero the unshifted difference is -400 lambda and its magnitude is <2^(9-2n) for n>=4.",
+    "Let t_j^0 and t_j be unshifted and shifted real crossings, respectively, in the same window of width .8. The earlier uniform derivative bounds 19<|f0'|<24 and fixed sign hold in that window. Since f0(t_j)=-lambda(t_j) and f0(t_j^0)=0, the mean value theorem gives the displacement bounds. The derivative signs alternate, hence so do displacement signs. The next shifted crossing lies between 9 and 11 gate steps later. Thus its n parameter grows by >432 and <528, and n>292 implies the ratio of successive n values is <3. By monotonicity of lambda, successive displacement magnitudes have ratio <(24/19)*3*65^-216<2^-1294. Certified interval computations check bounds for 64 crossings without subtracting nearly equal floating point numbers. This does not bound the distance of unshifted crossings to the integer grid."
+  ],
+  "sources": [
+    "https://doi.org/10.1017/S0004972720001094",
+    "https://doi.org/10.1017/S1446788725101171",
+    "https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/#skolem-s-problem-skolemproblem-lean"
+  ],
+  "limitations": "No effective global upper bound. The polynomial separation required for closure is explicitly unproved, and the classical growth theorem gives only existence of a tail. Optical time shifts are mathematically equivalent readouts; no physical measurement or extra constraints. No Lean verification; no novelty claim."
+}

@@ -1,0 +1,32 @@
+# Effective zero bounds for a sixth-order linear recurrence via Gaussian orbital geometry and Effective ABC
+
+Author: Michal Machura. Research publication staging, 2026-12-13. **Partial result; global nonvanishing remains open.**
+
+## Exact target
+
+SKOLEM Tool, "New Hard order-6 (non-simple)", https://skolem.mpi-sws.org/ (retrieved 2026-12-12).
+Initial values: 76, 499, 4134, 37393, 228720, 1799543.
+Recurrence coefficients: 10, -19, 532, -5267, 8970, -4225.
+For n >= 0:
+u(n) = n + 68 Re((8+i)^n) + 2 Re((4+i)(-4+7i)^n).
+The source tool labels the case New Hard; this is not an exhaustive literature priority check.
+The separate earlier order-six publication and the DOAM engine are not part of this publication.
+
+## Evidence and scope
+
+- Formal global reduction: audits/20261213_lean4_hard6_global_reduction/GlobalReduction.lean and its archived verification. The file establishes the recurrence, modular gates, at most one zero, and an equivalence with a remaining exact exclusion proposition. It does not prove that proposition.
+- Latest exact arithmetic lower-bound report: audits/20261213_hard6_mixed_newton_tail_word/report.json. The residue has 11,367 decimal digits (begins 4118097661394198), floor(log2(residue)) = 37759. The reported conclusion is that any zero must be at least that residue, hence at least 2^37759. The CRT/analytic uniqueness argument is not yet fully reflected in Lean. Do not equate this with 5478 decimal digits or with enumerating the prefix. Reproduce the full dependency chain before treating the bound as independently verified.
+- Lower-bound dependency audit: audits/20261213_hard6_lower_bound_dependence/report.json. All four recorded input hashes checked against the pinned source snapshot; all matched.
+- EffectiveABC upper-bound integration: abc-integration/research/global_separation/EffectiveABCAdapter.lean. Verified GitHub Actions run 49129657622, DOAM commit 257710bdb97d38cec28f15d984b8825348930d1f. The theorem hard_explicit_upper excludes all n >= max(2048, heightThreshold(1/10)). The log reports standard Lean axioms only. This is a formal symbolic upper cutoff, not a numerically useful cutoff closing the interval. Upstream OpenAI commit 0a7d702ba75db81ba09de7600adeefcd637588c1; Lean 4.34.1; Mathlib d13f23b7. Independent upstream check: https://math.mit.edu/~drew/abc/.
+- Orbit-specific eight-coordinate encoding: audits/20261213_lean4_abc_orbit_specialization/ABCSpecialization.lean. Archived Lean PASS proves grouped identity and modular replacement, not new EffectiveABC probe estimates. Its README documents the scale obstruction.
+- Improved eta = 143/1250 integration failed in the later DOAM run 49140679006; not presented as verified.
+- All other selected hard6 audit folders are working research evidence, not automatically accepted theorems. Some exploratory scripts reference older comparative studies that are intentionally outside this repository. No claim of general Skolem decidability, priority or global zero exclusion.
+
+## Source provenance
+
+Structure-engine branch research/abc-orbit-specialization, commit 04217978fd92f9ec435a244c1c1f1114c4ad8d9a. Selected target-related audit folders only.
+DOAM exact passing integration commit 257710bdb97d38cec28f15d984b8825348930d1f. Selected proof dependencies, workflow (archived, not activated), and source manifest only.
+Files extracted via git archive from the pinned commits; not copied from mutable working files.
+SHA256SUMS.txt records the staged bytes. See AUDIT_STATUS.md for the release checklist.
+
+This private staging snapshot is not the final public preprint.

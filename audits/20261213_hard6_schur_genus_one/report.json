@@ -1,0 +1,38 @@
+{
+  "schur_exact": true,
+  "schur_eliminates_exponential": false,
+  "exact_orbital_controls": 86,
+  "invariant_controls": 100,
+  "quartic_discriminant_factor": 5030912,
+  "genus_one_for_all_gate_indices": true,
+  "pairwise_distinct_j_invariants": true,
+  "j_limit_numerator": "1514108747088",
+  "j_limit_denominator": "1297321",
+  "sample": [
+    {
+      "n": 4,
+      "lambda_n": 0.0009467455621301775,
+      "j_approx": 1167104.1676565649
+    },
+    {
+      "n": 52,
+      "lambda_n": 3.804136316263454e-46,
+      "j_approx": 1167104.1685812532
+    },
+    {
+      "n": 100,
+      "lambda_n": 2.2611645488616382e-89,
+      "j_approx": 1167104.1685812532
+    }
+  ],
+  "elapsed_seconds": 0.20350959990173578,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "The Schur identity is exact in Z[i]; expansion gives the displayed factorization of F(n). Because z1 is never zero the resulting equation is equivalent to F(n)=0. Its determinant is nonzero and the surviving conjugate power cannot be discarded. The two p-adic inverse functions act in different fields; CRT gives a common finite residue but no cross-derivative relation or equality of their roots as ordinary numbers.",
+    "For even n put R=65^(n/2) and normalize the two circles by R. The real affine equation 68x+b+n=0 together with x^2+y^2=R^2 and b^2+c^2=68R^2 yields the displayed quartic by the rational parametrization of the first circle. On the chart R+x!=0 reconstruction is exact, with b fixed by the affine equation. At a hypothetical zero |x|/R <= (sqrt(68)+n/R)/68 <1, so the chart includes every hypothetical zero. The quartic itself does not encode the requirement that both points are the specified n-th powers.",
+    "Write lambda=n/R, a=68-(lambda-68)^2, b=9384-2lambda^2, c=68-(lambda+68)^2. The quartic has form a*t^4+b*t^2+c up to square scaling. D=ac=lambda^4-9384lambda^2+4556^2>0 and b^2-4D=5030912>0 for 0<lambda<1. Hence it has four distinct complex roots, so its smooth projective model has genus one. The Jacobian j-invariant is 16*(b^2+12D)^3/(D*(b^2-4D)^2)=16*(16D+DELTA)^3/(D*DELTA^2). This standard binary-quartic invariant applies even if the curve has no rational point. D decreases strictly with lambda, whereas the derivative of j as a function of D is positive since 32D>DELTA. Since lambda decreases strictly with n on the gate, j increases strictly. The curves therefore are not birational to a single fixed elliptic curve over C.",
+    "For every real lambda in (0,1), the normalized level equation has real points: take B=(1,0) and x=-(8+lambda)/68, y=sqrt(1-x^2). Thus real circle geometry alone does not exclude the affine level; arithmetic of the synchronized powers is essential."
+  ],
+  "limitations": "No global upper index bound. No uniform rational-point analysis of the varying genus-one family. No claim that all genus-one methods are impossible; distinct j excludes only a fixed birational model. No formal Lean verification of these new results. No novelty claim."
+}

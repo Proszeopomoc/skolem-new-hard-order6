@@ -1,0 +1,28 @@
+{
+  "original": "u_n=68Re(A^n)+8Re(B^n)-2Im(B^n)+n",
+  "input_hashes": {
+    "20261213_hard6_dependency_quartic_scale": "b335fa66ca4a6ef8f9026739279972a9f541bffeae2c69612a7470295d0ebfd9",
+    "20261213_hard6_triangle_inverse": "c43ad6b6c9ce0832d04a9bf64b9b3c0fcc30d9a6ae6bdda22e96240f686c5692",
+    "20261213_hard6_upper_only_subspace_triangle": "65c4d4d34ad1d85fb66840503f9b37813f48ba0cf399e2e03bc6dbcfa6184280"
+  },
+  "circular_propagator": "P_z(h)= [[Re(z^h),-Im(z^h)],[Im(z^h),Re(z^h)]] / 65^(h/2)",
+  "normalized_circular_fg": "p(t+h)=cos(omega*h)*p(t)+sin(omega*h)/omega*p'(t)",
+  "two_observation_inequality": "|S(n)|*H_b+34*|W(n)| >= (13/5)^(n/2)/2, b independent of c",
+  "hypothetical_zero_inequality": "n*H_b+34*|W(n)| >= (13/5)^(n/2)/2",
+  "shift_consequence": "for any hypothetical zero n>=64 and 1<=h<=n/8, |S(n+h)|>(13/5)^(n/2)/136>2*n^2, hence |u_(n+h)|>n^2",
+  "independent_second_measurement_required": true,
+  "actual_propagation_checks": 2040,
+  "actual_two_observation_checks": 510,
+  "lower_bound_increased": false,
+  "upper_bound_found": false,
+  "lean_verified": false,
+  "proof": [
+    "For an integer shift h the raw complex state of each orbit is multiplied exactly by A^h or B^h, and the normalized state by A^h/65^(h/2) or B^h/65^(h/2). Each normalized factor has modulus one. In real coordinates this gives the displayed rotation matrix. Continuous constant-angular-speed interpolation has the circular specialization of Lagrange f,g: f=cos(omega*h), g=sin(omega*h)/omega. On the gate one can use the principal frequencies from earlier audits; no Kepler equation or eccentricity solving is required. The raw sequence is expanding, not a literal physical circular trajectory.",
+    "Set v=(A^n,conj(A)^n,B^n,conj(B)^n), c=(34,34,4+i,4-i), S=c dot v. Let b be any Gaussian-integer coefficient vector linearly independent of c over Q(i), H_b=max |b_j|, W=b dot v. For gate indices S!=0 since S=44 mod48. The vector d=S*b-W*c is a nonzero homogeneous Gaussian-integer relation, since d dot v=0 and independence precludes d=0. Prior triangle-inverse lemma gives max |d_j| >= (13/5)^(n/2)/2. Triangle inequality gives the displayed two-observation inequality. At an original zero S=-n, hence the second inequality.",
+    "In particular take b_j=c_j*z_j^h where z_j are the four Gaussian bases. Then W=S(n+h) and H_b=34*65^(h/2). For h>0 independence follows from A^h != conj(A)^h, since A and conjugate A have different Gaussian prime support and are coprime. If n>=64 even and 8h<=n, the exact inequality (13/5)^8>32*65 implies (13/5)^(n/2)/65^(h/2)>2^(5n/16)>136*n. The last inequality follows by induction from n=64 in increments two, using 2^(5/8)>3/2. Hence n*H_b < (13/5)^(n/2)/4. At a hypothetical zero |S(n+h)|>(13/5)^(n/2)/136. Also (13/5)^(n/2)>2^(n/2)>272*n^2 for even n>=64, by induction. Therefore |u_(n+h)| >= |S(n+h)|-(n+h)>n^2. This holds for all shifts in that range, not just fixed finite tested shifts.",
+    "The general inequality yields a concrete criterion for a future global upper bound: if the zero condition forced a second independent Gaussian-linear observation with both coefficient height and absolute residual at most a polynomial in n, the displayed exponential lower bound would conflict with the polynomial upper bound, giving an effective cutoff. The normalized circular propagator supplies independent observation coefficients, but does not force the second absolute observation to be small. Standard angular closeness or geometric minima alone do not provide this absolute bound: normalization removes an exponential scale. Thus no new upper bound on the location of an isolated zero is established.",
+    "All finite controls check exact Gaussian arithmetic on existing gate samples and several shifts, not a new scan for zero indices. The lower bound on possible zero indices is unchanged. No Lean formalization."
+  ],
+  "source": "Circular specialization of Lagrange coefficients: https://orbital-mechanics.space/time-since-periapsis-and-keplers-equation/the-lagrange-coefficients.html",
+  "elapsed_seconds": 0.924693999812007
+}
