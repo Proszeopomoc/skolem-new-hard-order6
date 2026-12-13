@@ -78,3 +78,6 @@ See STEP7_CLOSURE.md, ClosingCore.lean and NormClosingCore.lean. The new bounded
 
 ## Quadratic orbit and place bridge
 See VOJTA_ORBIT_BRIDGE.md. VojtaOrbitCore.lean is kernel-checked; VojtaPlaceBridge.lean is a candidate pending the pinned Mathlib check. Finite input typecheck passed; actual geometric encoding and valid cut remain missing. DOAM commit e59a015b0e6e83575d43dfa2dd10c8e120fd90cc.
+
+## Local geometry and two-chart input
+See GEOMETRY_LOCAL_BRIDGE.md. GeometryLocalCore.lean passed Lean; VojtaTwoChartCandidate.lean awaits pinned Mathlib verification. The local identities are not a full scheme-level proof. DOAM commit b0fe42d6d0786a21cfb8337d4d2298628db81cc9.
