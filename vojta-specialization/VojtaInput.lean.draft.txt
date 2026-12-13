@@ -1,0 +1,47 @@
+/- DRAFT: concrete payload for the pinned upstream EffectiveVojta solver.
+   Not yet compiled against the complete upstream project.
+   In particular no P.Encoded proof or search result is asserted. -/
+import OAI.NumberTheory.EffectiveVojta.Main
+
+namespace DOAMVojtaInput
+open OAI.NumberTheory.EffectiveVojta
+open AlgebraicGeometry
+
+def Kcode : Coeff := [(1,1),(0,1),(1,1)]
+
+def onePoly : Poly := [([],[(1,1)])]
+def tPoly : Poly := [([0],[(1,1)])]
+
+-- The affine chart Y != 0, with coordinate t=X/Y.
+def affineLine : EqPatch := (1,[])
+
+-- Both O(1) presentations have the generating pair (t,1).
+-- The negative part is the trivial line with generating tuple (1).
+def projectiveCoordinates : Recipe := [(0,[],[],[tPoly,onePoly])]
+def trivialCoordinates : Recipe := [(0,[],[],[onePoly])]
+def heightCode : HeightCode := (projectiveCoordinates,trivialCoordinates)
+
+-- Homogeneous divisor: X*Y*(X+Y)=0.
+-- Variables 0 and 1 are X and Y in the contact embedding.
+def divisorPoly : Poly :=
+  [([0,0,1],[(1,1)]),([0,1,1],[(1,1)])]
+
+-- Homogeneous mode, no excluded finite places.
+def contactCode : ContactCode := ([],true,[(projectiveCoordinates,[divisorPoly])])
+def packet : Packet := (heightCode,heightCode,contactCode)
+
+-- K-rational points, degree bound 1, epsilon 1/6.
+def input : Input := ((Kcode,[(affineLine,packet)]),(1,(1,6)))
+
+-- Actual solver call, not a computed result. Noncomputable proof search.
+noncomputable def proposedCut : Part Cut := prescribe (input,0)
+
+-- The exact proof obligation for the intended projective line remains
+-- to construct P and prove P.Encoded alpha input, with the height and
+-- contact identifications. This wrapper does not supply these.
+theorem cut_exists (P : Problem) (alpha : P.K)
+    (enc : P.Encoded alpha input) (dim : 0 < topologicalKrullDim P.X) :
+    ∃ e ∈ proposedCut, P.Solved alpha e 0 :=
+  algorithms_correct.prescribe_spec input P alpha enc dim 0
+
+end DOAMVojtaInput
