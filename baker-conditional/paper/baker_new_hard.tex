@@ -1,0 +1,268 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\rad}{\operatorname{rad}}
+
+\title{Baker's explicit $abc$ conjecture implies that the\\
+SKOLEM-tool ``New Hard'' order-six recurrence has no zeros:\\
+a Lean~4 formalization}
+\author{Micha{\l} Machura}
+\date{18 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider the non-simple integer linear recurrence of order six
+listed as ``New Hard'' by the SKOLEM tool,
+$u(n)=n+68\,\mathrm{Re}\,(8+i)^n+2\,\mathrm{Re}\big((4+i)(-4+7i)^n\big)$,
+which has four characteristic roots of equal modulus $\sqrt{65}$ and a double
+root $1$. We prove, with a Lean~4 formalization that uses only the standard
+axioms, two statements: (i) unconditionally, $u(n)\neq 0$ for every
+$n<2^{257}$; (ii) if every coprime triple $a+b=c$ with $c\ge 4^{2^{257}}$
+satisfies $c^9<\rad(abc)^{10}$, then $u(n)\ne 0$ for all $n$. A short
+argument using Robin's bound on $\omega(N)$ shows that Baker's explicit
+$abc$ conjecture implies the hypothesis of (ii). Hence Baker's explicit
+$abc$ conjecture implies that New Hard has no zeros. The result is
+conditional; the unconditional question remains open.
+\end{abstract}
+
+\section{Introduction}
+
+The Skolem problem asks whether a given integer linear recurrence sequence
+(LRS) has a zero term. Decidability is known for order at most four
+\cite{MST84,Ver85,Bac25}; conditional decidability is known under the
+exponential local--global principle and the $p$-adic Schanuel conjecture
+for simple LRS \cite{BLNOPW22}, for order five under the Skolem conjecture
+\cite{LLNOPW22}, and in general under a Cram\'er-type hypothesis on gaps
+between ``good'' primes \cite{LOW26}. The survey \cite{Survey26} and the
+SKOLEM tool \cite{SkolemTool} list concrete order-six instances that current
+methods do not settle. In December 2026 several announcements claimed
+decidability of the Skolem problem in general (see e.g.\ \cite{Vojta2612,
+Draft2612}); we have not examined these claims, and nothing below depends on
+them. Explicit bounds of tower type, as obtained from the published explicit
+$abc$ statement in the author's repository, do not reach the range that can
+be checked by computation (Remark~\ref{rem:tower}).
+
+This note concerns the SKOLEM tool's ``New Hard'' order-six example
+\cite{SkolemTool}, with recurrence
+\[
+u_{n+6}=10u_{n+5}-19u_{n+4}+532u_{n+3}-5267u_{n+2}+8970u_{n+1}-4225u_n
+\]
+and initial values $76, 499, 4134, 37393, 228720, 1799543$. Its closed form is
+\begin{equation}\label{eq:closed}
+u(n)=n+S(n),\qquad S(n)=2\,\mathrm{Re}\big(34\,a^n+(4+i)\,b^n\big),\qquad
+a=8+i,\ b=-4+7i.
+\end{equation}
+The four roots $a,\bar a,b,\bar b$ all have modulus $\sqrt{65}$, so there are
+four dominant roots, and the root $1$ is double. This places the sequence
+outside the unconditionally decidable classes above.
+
+\begin{theorem}[unconditional, formalized]\label{thm:lower}
+$u(n)\neq 0$ for every integer $0\le n<2^{257}$.
+\end{theorem}
+
+\begin{theorem}[conditional, formalized]\label{thm:cond}
+Suppose that every pair of coprime positive integers $a,b$ with
+$c=a+b\ge 4^{2^{257}}$ satisfies $c^9<\rad(abc)^{10}$. Then $u(n)\ne 0$ for
+every $n\ge 0$.
+\end{theorem}
+
+Baker's explicit $abc$ conjecture \cite{Bak04}, in the form stated in
+\cite{LS12}, reads: for coprime positive $a+b=c$ with $N=\rad(abc)>2$ and
+$\omega=\omega(N)$,
+\begin{equation}\label{eq:baker}
+c<\tfrac65\,N\,\frac{(\log N)^{\omega}}{\omega!}.
+\end{equation}
+
+\begin{corollary}\label{cor:baker}
+Baker's explicit $abc$ conjecture implies that $u(n)\neq0$ for all $n\ge0$.
+\end{corollary}
+
+The fixed-power consequences of \eqref{eq:baker}, such as $c<N^{1.72}$
+\cite{CSS19}, are too weak here; the corollary uses \eqref{eq:baker} itself
+in a range where $(\log N)^\omega/\omega!$ is a very small power of $N$.
+
+\section{Proof of Theorem~\ref{thm:lower}}
+
+Put $D(k)=2^{k+2}$. For $p\ge1$ and $x\ge0$ let $F(p,x)$ be the least
+non-negative residue of $-S(x)$ modulo $p$, computed in $\mathbb Z[i]/(p)$ by
+fast exponentiation, and define the candidate digits
+\[
+d(0)=0,\qquad d(k+1)=F\big(D(k+1),\,d(k)\big).
+\]
+
+\begin{lemma}[\texttt{BinaryOrbit.exact\_digits}]\label{lem:digits}
+If $u(n)=0$ then $n\equiv d(k)\pmod{D(k)}$ for every $k\ge0$.
+\end{lemma}
+
+\begin{proof}[Sketch]
+Every zero satisfies $n\equiv4\pmod{48}$. The fourth powers of $a$ and $b$
+are $\equiv1\pmod 8$ in $\mathbb Z[i]$, and by induction $a^{D(k)}\equiv
+b^{D(k)}\equiv1\pmod{2D(k)}$. Hence, modulo $D(k+1)$, the values $a^n$ and
+$b^n$ depend only on $n\bmod D(k)$, and $u(n)\equiv0$ determines
+$n\bmod D(k+1)$ from $n\bmod D(k)$ through $F$. The formal proof is in the
+author's repository.
+\end{proof}
+
+If $u(n)=0$ with $n<2^{257}=D(255)<D(256)$, Lemma~\ref{lem:digits} gives
+$d(255)=n=d(256)$. The Lean kernel evaluates both digits and finds
+$d(255)\neq d(256)$, a contradiction. To make the evaluation possible inside
+the kernel we use a fast exponentiation by structural recursion on a fuel
+argument and prove that it agrees with the original one below $2^{260}$.
+The whole check takes about 50 seconds and uses no \texttt{native\_decide}.
+
+\section{Proof of Theorem~\ref{thm:cond}}
+
+Let $u(n)=0$. Then $n$ is even, say $n=2k$, and by Theorem~\ref{thm:lower}
+$n\ge2^{257}$. Factor $a=(2-i)(3+2i)$ and $b=-(2-i)(3-2i)$ in $\mathbb Z[i]$
+and put
+\[
+\alpha=(2-i)^n,\qquad D=34\,\alpha+(4-i)\,\bar\alpha,\qquad \beta=(3+2i)^n .
+\]
+Since $n$ is even, one checks $u(n)=n+2\,\mathrm{Re}(D\beta)$, so
+$D\beta=-k+iw$ with $w\in\mathbb Z$, and
+\[
+k^2+w^2=|D\beta|^2=13^{n}N(D),\qquad 841\cdot5^n\le N(D)\le1521\cdot5^n .
+\]
+Here $w\ne0$ and $|w|\le39\cdot65^k$. Dividing $k^2,w^2,13^nN(D)$ by their
+greatest common divisor $g\le k^2$ gives a coprime triple $a'+b'=c'$ with
+\[
+c'\ge \frac{841\cdot65^n}{k^2}\ge 4^n,\qquad
+\rad(a'b'c')\le 771147\cdot k\cdot65^{k}\cdot5^{n},
+\]
+using only $\rad(xy)\le\rad(x)\rad(y)$, $\rad(x^2)\le x$, $\rad(13^j)\le13$
+and monotonicity under divisibility. For $k\ge1024$ these bounds give
+$\rad(a'b'c')^{10}<c'^9$. Since $c'\ge4^n\ge4^{2^{257}}$, this contradicts
+the hypothesis. This part of the argument was formalized earlier in the
+author's repository (\texttt{HardABCBridge.lean}); the radical enters through
+an explicit interface of five elementary properties, which the natural radical
+satisfies.
+
+\section{Proof of Corollary~\ref{cor:baker}}
+
+Assume \eqref{eq:baker} and let $a+b=c$ be coprime with $c\ge4^{2^{257}}$.
+Write $N=\rad(abc)$ and $L=\log N$. Since $L^{\omega}/\omega!\le e^{L}=N$,
+\eqref{eq:baker} gives $c<\tfrac65N^2$, so
+$L\ge\tfrac12\big(2^{257}\log4-\log\tfrac65\big)$ and $\log L\ge177.77$.
+Robin's theorem \cite{Rob83} gives $\omega\le 1.38402\,L/\log L=:w$ for
+$N\ge3$. As $\omega!\ge(\omega/e)^{\omega}$ and $x\mapsto(eL/x)^x$ is
+increasing for $0<x<L$,
+\[
+\frac{L^\omega}{\omega!}\le\Big(\frac{eL}{w}\Big)^{w}
+=\exp\Big(L\cdot\frac{1.38402\,(1+\log(\log L/1.38402))}{\log L}\Big)
+\le N^{0.0456}.
+\]
+Hence $c<\tfrac65N^{1.0456}<N^{10/9}$, i.e.\ $c^9<N^{10}$. Theorem~\ref{thm:cond}
+applies. This step is not formalized.
+
+\begin{remark}
+The hypothesis of Theorem~\ref{thm:cond} is much weaker than \eqref{eq:baker}:
+any explicit $abc$ inequality $c\le K\,N^{1.1}$ for $c\ge4^{2^{257}}$ with
+$\log K\le10^{76}$ would suffice, by the bounds of Section~3, which give a margin
+of $\log c'-1.1\log\rad(a'b'c')\ge0.2\,k$ with $k\ge2^{256}$. This variant is
+not formalized.
+\end{remark}
+
+\begin{remark}\label{rem:tower}
+Specializing the explicit rational $abc$ statement released in December 2026,
+in the form recorded in the author's repository, gives only $n<2^{E}$ with
+$E\approx1.17\cdot10^{51}$; within that proof's constant structure the
+exponent cannot drop below about $2^{81}$. Such bounds cannot be closed by
+computation, which is why an $abc$ inequality with constants of Baker's size
+is needed for an explicit conclusion.
+\end{remark}
+
+\section{Formalization}
+\sloppy
+
+The Lean~4 development (Lean 4.34.1, no Mathlib) consists of the files
+\texttt{LowerBound257.lean}, \texttt{BakerConditional.lean} and the earlier
+repository files they import. The main declarations are
+\begin{itemize}
+\item \texttt{LowerBound257.no\_zero\_below} : $n<2^{257}\to u(n)\ne0$;
+\item \texttt{BakerConditional.no\_zero\_of\_abc} : for any function
+\texttt{rad} satisfying the interface \texttt{RadicalLaws}, the hypothesis
+\texttt{AbcTenNinths rad (2\textasciicircum257)} implies $\forall n,\ u(n)\ne0$;
+\item \texttt{BakerConditional.is\_new\_hard}: the first six values are
+$76,499,4134,37393,228720,1799543$.
+\end{itemize}
+\texttt{\#print axioms} reports only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound} for the first two and no axioms for the third.
+A script \texttt{build.sh} rebuilds everything in about 70 seconds.
+Not formalized: the implication from \eqref{eq:baker} to the hypothesis of
+Theorem~\ref{thm:cond} (it uses Robin's theorem), and the instantiation of
+\texttt{RadicalLaws} with the natural radical.
+
+\section{Scope}
+
+The result is conditional on Baker's explicit $abc$ conjecture, which is open.
+It does not decide the Skolem problem at order six and does not settle New Hard
+unconditionally. It does show that, for this instance, an $abc$ inequality with
+explicit constants of moderate size would close the problem by a finite,
+machine-checked computation.
+
+\section*{Use of AI and contributions}
+
+This work was carried out in interactive conversations between the author and
+AI assistants; no autonomous agent was run unattended. The author directed the
+research, chose the directions to pursue, and checked the results. ChatGPT
+(OpenAI) assisted in earlier stages recorded in the author's repository,
+including the orbital formulation, the zero triple of Section~3 and its Lean
+formalization, and the binary digit argument behind Lemma~\ref{lem:digits}.
+Claude (Anthropic) suggested applying Baker's explicit conjecture together with
+Robin's bound (Section~4), wrote the new Lean files \texttt{LowerBound257.lean}
+and \texttt{BakerConditional.lean}, ran the builds at the author's request, and
+helped draft this note. The author is responsible for all statements. No
+external peer review is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{Bac25} P.~Bacik, Completing the picture for the Skolem problem on
+order-4 linear recurrence sequences, \emph{TheoretiCS} 4 (2025),
+doi:10.46298/theoretics.25.28.
+\bibitem{Survey26} P.~Bacik, T.~Karimov, F.~Luca, J.~Nieuwveld, J.~Ouaknine,
+D.~Purser, J.~Worrell, A survey of the Skolem and Positivity Problems for
+linear recurrence sequences, 2026,
+\url{https://people.mpi-sws.org/~joel/publications/skolem_and_positivity_survey26.pdf}.
+\bibitem{Bak04} A.~Baker, Experiments on the $abc$-conjecture,
+\emph{Publ.\ Math.\ Debrecen} 65 (2004), 253--260, doi:10.5486/PMD.2004.3348.
+\bibitem{BLNOPW22} Y.~Bilu, F.~Luca, J.~Nieuwveld, J.~Ouaknine, D.~Purser,
+J.~Worrell, Skolem meets Schanuel, MFCS 2022, LIPIcs 241,
+doi:10.4230/LIPIcs.MFCS.2022.20.
+\bibitem{CSS19} K.~C.~Chim, T.~N.~Shorey, S.~B.~Sinha, On Baker's explicit
+$abc$-conjecture, \emph{Publ.\ Math.\ Debrecen} 94 (2019), 435--453,
+doi:10.5486/PMD.2019.8397.
+\bibitem{LS12} S.~Laishram, T.~N.~Shorey, Baker's explicit $abc$-conjecture and
+applications, \emph{Acta Arith.} 155 (2012), no.~4,
+doi:10.4064/aa155-4-6.
+\bibitem{LLNOPW22} R.~J.~Lipton, F.~Luca, J.~Nieuwveld, J.~Ouaknine,
+D.~Purser, J.~Worrell, On the Skolem problem and the Skolem conjecture,
+LICS 2022, doi:10.1145/3531130.3533328.
+\bibitem{LOW26} F.~Luca, J.~Ouaknine, J.~Worrell, Conjectural decidability of
+the Skolem problem, arXiv:2607.15510.
+\bibitem{MST84} M.~Mignotte, T.~N.~Shorey, R.~Tijdeman, The distance between
+terms of an algebraic recurrence sequence, \emph{J.\ Reine Angew.\ Math.}
+349 (1984), 63--76, doi:10.1515/crll.1984.349.63.
+\bibitem{Rob83} G.~Robin, Estimation de la fonction de Tchebychef $\theta$ sur
+le $k$-i\`eme nombre premier et grandes valeurs de la fonction $\omega(n)$
+nombre de diviseurs premiers de $n$, \emph{Acta Arith.} 42 (1983), 367--389.
+\bibitem{SkolemTool} D.~Purser, P.~Bacik, J.~Nieuwveld, SKOLEM tool,
+\url{https://skolem.mpi-sws.org/}, retrieved 12 December 2026.
+\bibitem{Ver85} N.~K.~Vereshchagin, The problem of appearance of a zero in a
+linear recurrence sequence, \emph{Mat.\ Zametki} 38 (1985) (in Russian).
+\bibitem{Vojta2612} Decidability of the Skolem problem from Vojta's
+conjecture, arXiv:2612.25347 (15 December 2026).
+\bibitem{Draft2612} Decidability of the Skolem problem for integer linear
+recurrence sequences, arXiv:2612.20482 (13 December 2026).
+\bibitem{Mac26} M.~Machura, A Lean~4 formalization of the zero-free order-six
+Skolem sequence via discrete orbital axis synchronization, aiXiv 2612.04401
+(2026).
+\end{thebibliography}
+\end{document}
