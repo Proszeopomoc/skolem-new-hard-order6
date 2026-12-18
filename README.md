@@ -2,7 +2,7 @@
 
 Author: Michal Machura. Research publication staging, 2026-12-13. **Partial result; global nonvanishing remains open.**
 
-**Update 2026-12-18 (conditional):** `baker-conditional/` contains a Lean 4 proof, standard axioms only, that an abc bound with exponent 10/9 for c ≥ 4^(2^257), implied by Baker's explicit abc conjecture, gives u(n) ≠ 0 for every n; the range n < 2^257 is excluded by a kernel computation. Global nonvanishing remains open unconditionally.
+**Update 2026-12-18 (conditional):** `baker-conditional/` contains a Lean 4 proof, standard axioms only, that an abc bound with exponent 10/9 for c ≥ 4^(2^257), implied by Baker's explicit abc conjecture, gives u(n) ≠ 0 for every n; the range n < 2^257 is excluded by a kernel computation. Global nonvanishing remains open unconditionally. Published: aiXiv:2612.07002, https://aixiv.online/abs/2612.07002 (18 Dec 2026, CC BY 4.0, AI label ai-derived).
 
 ## Exact target
 

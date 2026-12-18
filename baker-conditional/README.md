@@ -57,3 +57,5 @@ Sources copied from Proszeopomoc/doam-engine, branch research/global-separation
 namespace renamed GlobalSeparation -> AbcSide. Attribution: doam-engine
 research/global_separation/ATTRIBUTION.md (Claude wrote LowerBound257,
 BakerConditional, DescentStep; the rest is the author's work with ChatGPT).
+
+Published: aiXiv:2612.07002, https://aixiv.online/abs/2612.07002 (18 Dec 2026, CC BY 4.0, AI label ai-derived). Public mirror: https://github.com/Proszeopomoc/skolem-order6-lean/tree/new-hard-baker-conditional
