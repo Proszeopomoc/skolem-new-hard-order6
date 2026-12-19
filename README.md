@@ -38,3 +38,11 @@ This private staging snapshot is not the final public preprint.
 ## Combined vector / CRT update (2026-12-13)
 
 All first 256 candidates of the certified latest CRT class have been excluded. New exact lower cutoff r+256M: 11370 digits, floor(log2)=37767, ratio 258.412710358 to the old cutoff. 170 negative Jacobi witnesses, 86 direct residues; a separate original-recurrence verifier independently checks all 256 exclusions. See vector-crt/README.md and report.json. The new finite certificate is not yet reflected in Lean. Global nonvanishing remains open.
+
+## Research history and attribution (added 2026-12-19)
+
+1. **Method check on a solved case (12–13 Dec 2026).** The orbital method was first tested on the *former* hard order-six instance (survey Eq. (13), 12, 49, 374, …), which had already been solved: elementary proof by Tornado guy (TORNADOG69), Zenodo 10.5281/zenodo.25076696, 11 Dec; the SKOLEM tool also lists it as solved by GPT-5.6 Sol. Lean 4 formalization: [skolem-order6-lean](https://github.com/Proszeopomoc/skolem-order6-lean), 13 Dec.
+2. **Open case, New Hard (13 Dec).** In Lean: any zero satisfies n ≡ 2164 (mod 3120), and there is at most one zero. Reduction of a zero to an effective-abc inequality (doam-engine commits 00c8849–257710b, 13 Dec, about 15:56–16:45 CET).
+3. **Conditional result.** "Baker's explicit abc conjecture ⇒ New Hard has no zero" was first stated by TORNADOG69 ([skolem-2520 PR #29](https://github.com/TORNADOG69/skolem-2520), 14 Dec, not formalized). The first Lean formalization of that conditional proof is ours: aiXiv:2612.07002, 18 Dec (branch with the Baker-conditional files).
+
+**How this work was done.** The research was carried out with AI models (ChatGPT, later Claude), which produced the derivations and the Lean code. The author, Michał Machura, chose the problems, the order of steps and the research directions, and required machine verification of every claim. Dates above are git commit times (set by the author) checked against GitHub push and Actions records where available.
